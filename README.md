@@ -23,12 +23,17 @@ Na de eerste keer werkt het ook zonder internet.
   schoorsteen). In de Vastzitwereld zit iedereen aan elkaar vast: de huisjes komen altijd in paren van twee
   (een paars en een blauw), met een korte ketting ertussen. Alleen het blonde meisje met de paarse jurk zit nergens
   aan vast: zij balanceert over de kettingen, gaat erop zitten en springt van het ene huizenpaar naar het andere. Wie getrold wordt,
-  krijgt een ketting om zich heen en zit even vast. Elke wereld heeft zijn eigen huizen.
+  krijgt een ketting om zich heen en zit even vast. In de **K-popwereld** (lichtblauwe lucht met de zon
+  in de hoek, K-POP in de lucht, zwevende muzieknootjes, een songtekstblaadje, een ster, zoeklichten en op het gras
+  lichtstaafjes, speakers en microfoons) bouw je hoge K-poptorens met schuine lichtstrepen, een K-POP-neonbord, een
+  raampje en een strikje. Wie getrold wordt, moet even dansen. Elke wereld heeft zijn eigen huizen.
 - **Bezoekers:** in de Trolwereld lopen het blonde meisje, het regenboogmeisje en de jongen met het tasje;
   in de Heksenwereld het heksje, de hond en de kat (alle drie met een heksenhoed);
   in de WC Poepier Wereld het meisje, de jongen, de ballerina, de hond, de kat en de drolletjemeneer
   (de meisjes, de hond en de kat dragen een haarband met een poepje erop);
   in Snoepland voorlopig dezelfde bezoekers als in de Trolwereld;
+  in de K-popwereld drie meisjes met een lichtblauw zwaard: het meisje met de lange paarse vlecht en paarse tekens
+  op haar lijf, het stoere meisje met het roze haar en het meisje met de bruine knotjes en een waaier van zwaardjes;
   in de Vastzitwereld de tweeling (elk met een vlecht; hun blauwe en paarse paardenstaarten zijn in elkaar gedraaid, met een hartje erboven),
   het kattenpaar (een paarse en een blauwe streepjeskat, rug aan rug, met hun staarten in een knoopje en een hartje erboven) en de bruine kat
   zonder maatje, die opgesloten zit in een kooitje op wieltjes.
@@ -69,6 +74,8 @@ Na de eerste keer werkt het ook zonder internet.
 - `wereld-huis-schets-schets4(snoepwereld).jpg`: Snoepland met het snoephuisje nummer 68 en de lollieboom (ligt op zijn kant)
 - `wereld-huis-schets5(vastzitwereld).jpg`: de Vastzitwereld met twee huisjes aan een ketting en het meisje dat er niet aan vastzit (ligt op zijn kant)
 - `personen-schets4-vastzitwereld.jpg`: de bezoekers van de Vastzitwereld (ligt op zijn kant)
+- `wereld-huis-schets6(kpopwereld).jpg`: de K-popwereld met de K-poptoren (ligt op zijn kop)
+- `personen-schets5-kpopwereld.jpg`: de bezoekers van de K-popwereld (ligt op zijn kop)
 
 ## Nieuwe versie uitbrengen
 

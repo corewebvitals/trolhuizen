@@ -41,11 +41,12 @@ input{-webkit-user-select:text;user-select:text}
 #bg{position:fixed;inset:0;width:100%;height:100%;display:block}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 #scene.flat .scenery{display:none}
-#scene:not([data-world="trol"]) .w-trol, #scene:not([data-world="heks"]) .w-heks, #scene:not([data-world="wc"]) .w-wc, #scene:not([data-world="snoep"]) .w-snoep, #scene:not([data-world="vast"]) .w-vast{display:none}
+#scene:not([data-world="trol"]) .w-trol, #scene:not([data-world="heks"]) .w-heks, #scene:not([data-world="wc"]) .w-wc, #scene:not([data-world="snoep"]) .w-snoep, #scene:not([data-world="vast"]) .w-vast, #scene:not([data-world="kpop"]) .w-kpop{display:none}
 body[data-world="heks"]{background:#cfe6fb}
 body[data-world="wc"]{background:#bfe6fa}
 body[data-world="snoep"]{background:#ddd0ff}
 body[data-world="vast"]{background:#d9ddff}
+body[data-world="kpop"]{background:#c5f6fa}
 .top-left{display:flex;flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none}
 .worlds{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
 .world-btn{font:inherit;font-size:18px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:3px 12px 5px 8px;cursor:pointer;
@@ -232,6 +233,20 @@ body.touch-ui .in-hint{display:none}
 .armwave{transform-box:view-box;transform-origin:162px 168px;animation:armwave .9s ease-in-out infinite alternate}
 @keyframes armwave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 @media (prefers-reduced-motion:reduce){.lolly,.mint,.armwave{animation:none}}
+/* K-popwereld */
+.knote{transform-box:fill-box;animation:knote 3.3s ease-out infinite}
+@keyframes knote{0%{transform:translate(0,30px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(14px,-40px) scale(1.1);opacity:0}}
+.kstripe{animation:kstripe 1.4s ease-in-out infinite}
+@keyframes kstripe{0%,100%{stroke-width:3.4px;opacity:1}50%{stroke-width:6px;opacity:.55}}
+.kneon{animation:kneon 1.8s steps(1) infinite}
+@keyframes kneon{0%{fill:#ff8cc6}50%{fill:#74c0fc}80%{fill:#fff3bf}}
+.kbeam{transform-box:view-box;animation:kbeam 7s ease-in-out infinite alternate}
+@keyframes kbeam{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.kbob{animation:kbob 2.2s ease-in-out infinite alternate}
+@keyframes kbob{from{transform:translateY(-5px) rotate(-4deg)}to{transform:translateY(5px) rotate(4deg)}}
+.notefly{animation:notefly 1.3s ease-out forwards}
+@keyframes notefly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),-70px) scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.knote,.kstripe,.kneon,.kbeam,.kbob{animation:none}}
 /* Vastzitwereld */
 .twinheart{animation:twinheart 1.6s ease-in-out infinite alternate}
 @keyframes twinheart{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
@@ -739,6 +754,78 @@ body.pad4 .touch .dnbtn{display:block}
       <path d="M-4 5 q4 3.5 8 0" stroke="#5c5f99" stroke-width="2" fill="none" stroke-linecap="round"/>
     </g>
 
+    <!-- ======== DE K-POPTOREN (naar de schets van de K-popwereld) ======== -->
+    <symbol id="kpopHouse" viewBox="0 0 200 200" overflow="visible">
+      <g transform="translate(100 196) scale(1.3 1.18) translate(-100 -196)">
+      <!-- muzieknootjes die uit het dak zweven -->
+      <g class="knote"><use href="#noteSingle" transform="translate(118 -44) scale(.9)" fill="#7048e8"/></g>
+      <g class="knote" style="animation-delay:-1.3s"><use href="#noteDouble" transform="translate(76 -40) scale(.8)" fill="#d6336c"/></g>
+      <g class="knote" style="animation-delay:-2.2s"><use href="#noteSingle" transform="translate(98 -48) scale(.75)" fill="#1971c2"/></g>
+      <!-- de hoge toren: wit papier met een turquoise rand -->
+      <path d="M60 196 L64 -30 L140 -34 L142 196 Z" fill="#fff" style="stroke:var(--wall)" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M60 196 L64 -30 L140 -34 L142 196 Z" fill="url(#hatchKpopWall)"/>
+      <!-- K-POP bovenop -->
+      <text x="102" y="-2" text-anchor="middle" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" font-size="27" fill="#1c3f9e" letter-spacing="1">K-POP</text>
+      <!-- de schuine strepen: lichtstrepen die om de beurt oplichten -->
+      <g style="stroke:var(--roof)" stroke-width="3.4" stroke-linecap="round" fill="none">
+        <path class="kstripe" d="M61 66 Q100 80 141 104"/>
+        <path class="kstripe" style="animation-delay:-.35s" d="M61 88 Q100 104 141 128"/>
+        <path class="kstripe" style="animation-delay:-.7s" d="M61 110 Q100 126 141 150"/>
+        <path class="kstripe" style="animation-delay:-1.05s" d="M61 130 Q100 146 141 170"/>
+      </g>
+      <!-- raampje met een ruitjesraam en een strikje ernaast -->
+      <rect x="80" y="20" width="19" height="19" fill="#d0ebff" stroke="#8d6e63" stroke-width="3"/>
+      <path d="M89.5 20 V39 M80 29.5 H99" stroke="#1971c2" stroke-width="2"/>
+      <path d="M121 32 Q109 18 113 13 Q118 10 121 22 Q124 10 129 13 Q133 18 121 32 Z" fill="none" stroke="#3b5bdb" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M121 32 L114 44 M121 32 L128 44" stroke="#3b5bdb" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- het neonbord K-POP dat uitsteekt, zoals links in de tekening -->
+      <path d="M62 28 H54" stroke="#495057" stroke-width="2.4"/>
+      <rect x="16" y="18" width="40" height="20" rx="4" fill="#2b1d6e" stroke="#1d1d1d" stroke-width="1.6"/>
+      <text class="kneon" x="36" y="33" text-anchor="middle" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" font-size="13" fill="#ff8cc6">K-POP</text>
+      <!-- bordje met het huisnummer en de deur -->
+      <rect x="83" y="135" width="22" height="12" rx="2" fill="#fff" stroke="#1c3f9e" stroke-width="1.6"/>
+      <rect x="83" y="150" width="24" height="46" style="fill:var(--door)" stroke="#1c3f9e" stroke-width="2.6"/>
+      <path d="M88 152 L87 194 M93 152 L92 194 M98 152 L97 194 M103 152 L102 194" stroke="rgba(255,255,255,.45)" stroke-width="2.2"/>
+      <circle cx="96" cy="168" r="2.6" fill="#1c3f9e"/>
+      <!-- gras -->
+      <path d="M30 196 Q45 190 60 194 M142 194 Q160 189 178 195" stroke="#40c057" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <!-- K-popwereld: lichtblauwe lucht, groen gras, muziek en lichtstaafjes -->
+    <g id="noteSingle"><ellipse cx="-2" cy="0" rx="6" ry="4.4" transform="rotate(-20 -2 0)"/><rect x="2" y="-27" width="2.6" height="27"/><path d="M4 -27 Q13 -22 13 -12 Q10 -18 4.6 -19 Z"/></g>
+    <g id="noteDouble"><ellipse cx="-2" cy="0" rx="6" ry="4.4" transform="rotate(-20 -2 0)"/><ellipse cx="18" cy="-5" rx="6" ry="4.4" transform="rotate(-20 18 -5)"/><rect x="2" y="-28" width="2.6" height="28"/><rect x="22" y="-33" width="2.6" height="28"/><path d="M2 -28 L24.6 -33 V-27 L2 -22 Z"/></g>
+    <linearGradient id="kpopSkyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-600" x2="0" y2="380">
+      <stop offset="0" stop-color="#3bc9db"/><stop offset=".5" stop-color="#a5ecf5"/><stop offset="1" stop-color="#fff8ef"/>
+    </linearGradient>
+    <linearGradient id="kpopGroundGrad" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="0" y2="1100">
+      <stop offset="0" stop-color="#b2f2bb"/><stop offset=".5" stop-color="#8ce99a"/><stop offset="1" stop-color="#69db7c"/>
+    </linearGradient>
+    <pattern id="hatchTurq" width="120" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-3)">
+      <path d="M0 10 Q60 4 120 11 M10 32 Q60 27 110 33" stroke="rgba(21,170,191,.13)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatchKpopGrass" width="22" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <path d="M6 4 V34 M16 20 V44" stroke="rgba(47,158,68,.16)" stroke-width="4.5" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatchKpopWall" width="10" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <path d="M5 0 V40" stroke="rgba(21,170,191,.07)" stroke-width="4"/>
+    </pattern>
+    <radialGradient id="beamGrad" cx=".5" cy="1" r="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- kleine K-poptorens aan de horizon -->
+    <g id="farTower"><path d="M-12 0 L-11 -62 L12 -64 L13 0 Z" fill="#fff" stroke="#22b8cf" stroke-width="2.2"/><path d="M-11 -40 L12 -30 M-11 -28 L12 -18 M-11 -16 L12 -6" stroke="#7048e8" stroke-width="1.8" opacity=".7"/><rect x="-5" y="-56" width="6" height="6" fill="#74c0fc"/></g>
+    <g id="farTower2"><path d="M-10 0 L-9 -48 L10 -50 L11 0 Z" fill="#fff" stroke="#3bc9db" stroke-width="2.2"/><path d="M-9 -30 L10 -22 M-9 -18 L10 -10" stroke="#e64980" stroke-width="1.8" opacity=".7"/><circle cx="0" cy="-41" r="3" fill="#ffd43b"/></g>
+    <!-- lichtstaafjes van de fans: een stokje met een gloeiend hartje -->
+    <g id="lightstick"><path d="M0 0 V-22" stroke="#343a40" stroke-width="3.4" stroke-linecap="round"/><circle cx="0" cy="-30" r="12" fill="#ffdeeb" opacity=".6"/><path d="M0 -24 C-10 -31 -8 -40 0 -35 C8 -40 10 -31 0 -24 Z" fill="#f06595" stroke="#c2255c" stroke-width="1.2"/></g>
+    <g id="lightstick2"><path d="M0 0 V-22" stroke="#343a40" stroke-width="3.4" stroke-linecap="round"/><circle cx="0" cy="-31" r="12" fill="#d0ebff" opacity=".6"/><circle cx="0" cy="-31" r="7" fill="#4dabf7" stroke="#1971c2" stroke-width="1.2"/><path d="M-3 -34 L3 -28" stroke="#fff" stroke-width="1.6"/></g>
+    <!-- een speaker en een microfoon -->
+    <g id="kSpeaker"><rect x="-11" y="-30" width="22" height="30" rx="3" fill="#343a40"/><circle cx="0" cy="-20" r="4.2" fill="#868e96" stroke="#212529" stroke-width="1.2"/><circle cx="0" cy="-8" r="6" fill="#868e96" stroke="#212529" stroke-width="1.4"/><circle cx="0" cy="-8" r="2" fill="#495057"/></g>
+    <g id="micStand"><path d="M-8 0 L0 -6 L8 0 M0 -6 V-38" stroke="#495057" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="-3" y="-50" width="6" height="12" rx="2" fill="#212529"/><circle cx="0" cy="-51" r="5" fill="#adb5bd" stroke="#495057" stroke-width="1.2"/></g>
+    <g id="tuftGreen"><path d="M0 0 Q-3 -7 -7 -11 M0 0 Q0 -9 1 -15 M0 0 Q3 -6 7 -10" stroke="#37b24d" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+    <!-- het songtekstblaadje en de ster uit de tekening -->
+    <g id="lyricSheet"><path d="M-14 -18 H10 L14 -14 V18 H-14 Z" fill="#fff" stroke="#5f3dc4" stroke-width="2.2" stroke-linejoin="round"/><path d="M-9 -8 q2.5 -2 5 0 q2.5 2 5 0 q2.5 -2 5 0 M-9 0 q2.5 -2 5 0 q2.5 2 5 0 q2.5 -2 5 0 M-9 8 q2.5 -2 5 0 q2.5 2 5 0" stroke="#5f3dc4" stroke-width="1.6" fill="none"/></g>
+
     <symbol id="coin" viewBox="-12 -12 24 24">
       <circle r="10.5" fill="#f5c542" stroke="#a87508" stroke-width="2"/>
       <circle r="7" fill="none" stroke="#e0a91c" stroke-width="1.2"/>
@@ -841,6 +928,18 @@ body.pad4 .touch .dnbtn{display:block}
   <rect x="-4000" y="362" width="9600" height="5000" fill="url(#hatchVastGround)"/>
   <g id="vastDecor"></g>
   </g>
+  <g id="staticKpop" class="scenery w-kpop">
+  <rect x="-4000" y="-4000" width="9600" height="4400" fill="url(#kpopSkyGrad)"/>
+  <rect x="-4000" y="-4000" width="9600" height="4400" fill="url(#hatchTurq)"/>
+  <!-- K-POP in de lucht, zoals in de tekening -->
+  <text x="1080" y="250" transform="rotate(-5 1080 250)" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" font-size="64" fill="#7048e8" opacity=".85">K-POP</text>
+  <path d="M-4000 370 C-1000 370 -200 340 200 336 S 760 356 1040 342 S 1500 334 1800 348 S 2600 358 5600 362 V 600 H -4000 Z" fill="#c3fae8"/>
+  <g id="kpopFar"></g>
+  <path d="M-4000 382 C-500 380 0 362 420 360 S 1000 376 1300 364 S 1900 364 5600 374 V 600 H -4000 Z" fill="#b2f2bb"/>
+  <rect x="-4000" y="362" width="9600" height="5000" fill="url(#kpopGroundGrad)"/>
+  <rect x="-4000" y="362" width="9600" height="5000" fill="url(#hatchKpopGrass)"/>
+  <g id="kpopDecor"></g>
+  </g>
 
   <!-- wat beweegt -->
   <g id="sparkles" class="w-heks"></g>
@@ -849,6 +948,20 @@ body.pad4 .touch .dnbtn{display:block}
     <g transform="translate(1180 150)"><g class="mint"><circle r="62" fill="#fff"/><path d="M0 0 L0.0 -62.0 A62 62 0 0 1 23.7 -57.3 Z" fill="#f03e6e"/><path d="M0 0 L43.8 -43.8 A62 62 0 0 1 57.3 -23.7 Z" fill="#f03e6e"/><path d="M0 0 L62.0 0.0 A62 62 0 0 1 57.3 23.7 Z" fill="#f03e6e"/><path d="M0 0 L43.8 43.8 A62 62 0 0 1 23.7 57.3 Z" fill="#f03e6e"/><path d="M0 0 L0.0 62.0 A62 62 0 0 1 -23.7 57.3 Z" fill="#f03e6e"/><path d="M0 0 L-43.8 43.8 A62 62 0 0 1 -57.3 23.7 Z" fill="#f03e6e"/><path d="M0 0 L-62.0 0.0 A62 62 0 0 1 -57.3 -23.7 Z" fill="#f03e6e"/><path d="M0 0 L-43.8 -43.8 A62 62 0 0 1 -23.7 -57.3 Z" fill="#f03e6e"/><circle r="62" fill="none" stroke="#c2255c" stroke-width="5"/><circle r="15" fill="#fff" stroke="#f03e6e" stroke-width="3"/></g></g>
     <g id="snoepClouds"></g>
     <g id="snoepHearts"></g>
+  </g>
+  <g id="kpopSky" class="w-kpop">
+    <!-- zoeklichten van een concert, achter de heuvels -->
+    <path class="kbeam" style="transform-origin:330px 380px" d="M330 380 L250 -300 L410 -300 Z" fill="url(#beamGrad)" opacity=".55"/>
+    <path class="kbeam" style="transform-origin:1290px 380px;animation-delay:-3.5s" d="M1290 380 L1210 -300 L1370 -300 Z" fill="url(#beamGrad)" opacity=".55"/>
+    <!-- de zon in de hoek -->
+    <g transform="translate(1560 40)">
+      <g class="rays"><circle r="170" fill="none"/><path d="M-60 60 L-150 120 M-30 80 L-80 175 M10 90 L10 190 M-80 20 L-185 40" stroke="#ffd43b" stroke-width="9" stroke-linecap="round"/></g>
+      <circle r="78" fill="url(#sunGrad)" stroke="#f59f00" stroke-width="4"/>
+    </g>
+    <!-- het songtekstblaadje en de ster -->
+    <g transform="translate(420 205)"><g class="kbob"><use href="#lyricSheet" transform="scale(1.5)"/></g></g>
+    <g transform="translate(530 180)"><g class="kbob" style="animation-delay:-1.1s"><path class="twinkle" d="M0 -18 L5 -6 L18 -5 L8 3 L11 16 L0 9 L-11 16 L-8 3 L-18 -5 L-5 -6 Z" fill="none" stroke="#7048e8" stroke-width="3" stroke-linejoin="round"/></g></g>
+    <g id="kpopNotes"></g>
   </g>
   <g id="vastSky" class="w-vast">
     <!-- wolkjes en vogeltjes die aan een touwtje aan elkaar vastzitten -->
@@ -887,6 +1000,7 @@ body.pad4 .touch .dnbtn{display:block}
       <button class="world-btn" data-world="wc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12 V6.5 Q6.5 2.5 12 2.5 Q17.5 2.5 17.5 6.5 V12 Z" fill="#fff" stroke="#2a1846" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="7" r="1.1" fill="#111"/><circle cx="14" cy="7" r="1.1" fill="#111"/><path d="M3.5 11.5 Q12 10 20.5 11.5 Q19.5 17 14 18 L15 21.5 H9 L10 18 Q4.5 17 3.5 11.5 Z" fill="#fff" stroke="#2a1846" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 13 Q12 12 17.5 13 Q16 15.5 12 15.6 Q8 15.5 6.5 13 Z" fill="#1c9ad6"/></svg>WC Poepier Wereld</button>
       <button class="world-btn" data-world="snoep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14 V22.5" stroke="#2a1846" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="8.5" r="7" fill="#ff8cc6" stroke="#2a1846" stroke-width="1.5"/><path d="M12 8.5 a1.3 1.3 0 1 1 2.6 0 a2.9 2.9 0 1 1 -5.4 -1 a4.5 4.5 0 1 1 7.6 3.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Snoepland</button>
       <button class="world-btn" data-world="vast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 11.5 L6 5 L10.5 11.5 Z" fill="#fff" stroke="#7048e8" stroke-width="1.5" stroke-linejoin="round"/><rect x="2.5" y="11.5" width="7" height="9.5" fill="#fff" stroke="#7048e8" stroke-width="1.5"/><path d="M13.5 11.5 L18 5 L22.5 11.5 Z" fill="#fff" stroke="#1c5fd0" stroke-width="1.5" stroke-linejoin="round"/><rect x="14.5" y="11.5" width="7" height="9.5" fill="#fff" stroke="#1c5fd0" stroke-width="1.5"/><path d="M9.5 13.5 Q12 16.5 14.5 13.5" stroke="#5f3dc4" stroke-width="2.4" fill="none" stroke-dasharray="1.6 1.1"/></svg>Vastzitwereld</button>
+      <button class="world-btn" data-world="kpop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22 L5.5 4 L17 3.5 L17.5 22 Z" fill="#fff" stroke="#15aabf" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 11 L17 15 M5.5 15 L17 19" stroke="#1c3f9e" stroke-width="1.4"/><ellipse cx="17.5" cy="10" rx="3" ry="2.2" fill="#7048e8"/><path d="M20 10 V2 L22.5 3" stroke="#7048e8" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>K-popwereld</button>
     </div>
   </div>
   <div class="stats">
@@ -1038,7 +1152,7 @@ function rasterizeScenery() {
 }
 
 /* ---------- decor: bomen, gras, bloemen, wolken ---------- */
-const clouds = [], wcBirds = [], poops = [], snoepClouds = [], vastTrains = [];
+const clouds = [], wcBirds = [], poops = [], snoepClouds = [], vastTrains = [], kpopNotes = [];
 // een poepje begint weer bovenin de lucht (net boven wat je ziet)
 function resetPoop(p, first) {
   const vb = svg.viewBox.baseVal;
@@ -1053,6 +1167,13 @@ function updateSnoepSky(dt) {
     c.x += c.v * dt; if (c.x > 2700) c.x = -1000;
     c.ph += dt;
     c.el.setAttribute('transform', `translate(${c.x.toFixed(1)} ${(c.y + Math.sin(c.ph * .8) * 5).toFixed(1)}) scale(${c.s.toFixed(2)})`);
+  }
+}
+function updateKpopSky(dt) {
+  for (const n of kpopNotes) {
+    n.x += n.v * dt; if (n.x > 2500) n.x = -900;
+    n.ph += dt;
+    n.el.setAttribute('transform', `translate(${n.x.toFixed(1)} ${(n.y + Math.sin(n.ph * 1.3) * 16).toFixed(1)}) rotate(${(Math.sin(n.ph * 2) * 12).toFixed(1)}) scale(${n.s.toFixed(2)})`);
   }
 }
 function updateVastSky(dt) {
@@ -1217,6 +1338,27 @@ function updateWcSky(dt) {
     for (const [x, y] of pts) el('use', { href: '#vastCloud', transform: `translate(${x} ${y})` }, c.el);
     vastTrains.push(c);
   }
+  // K-popwereld: torentjes aan de horizon, en op het gras lichtstaafjes, speakers, microfoons en bloemen
+  for (let i = 0; i < 20; i++) {
+    const x = -900 + r() * 3400, y = 336 + r() * 22, s = .8 + r() * .6;
+    el('use', { href: r() < .5 ? '#farTower' : '#farTower2', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})` }, $('kpopFar'));
+  }
+  const kItems = [];
+  for (let i = 0; i < 240; i++) kItems.push(['#tuftGreen', -1500 + r() * 4600, 370 + Math.pow(r(), .8) * 1300, 1.1]);
+  for (let i = 0; i < 26; i++) kItems.push([r() < .5 ? '#lightstick' : '#lightstick2', -1200 + r() * 4000, 390 + r() * 1000, 1.5]);
+  for (let i = 0; i < 9; i++) kItems.push(['#kSpeaker', -1200 + r() * 4000, 400 + r() * 1000, 1.4]);
+  for (let i = 0; i < 7; i++) kItems.push(['#micStand', -1200 + r() * 4000, 400 + r() * 1000, 1.4]);
+  for (let i = 0; i < 30; i++) kItems.push([r() < .5 ? '#flowerBlue' : '#tulip', -1200 + r() * 4000, 390 + r() * 1000, 1.25]);
+  [[60, 985, 2.2], [1540, 975, 2.2]].forEach(([x, y, k]) => kItems.push(['#lightstick', x, y, k]));
+  kItems.sort((a, b) => a[2] - b[2]).forEach(([ref, x, y, k]) => {
+    el('use', { href: ref, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(scaleAt(y) * k).toFixed(3)})` }, $('kpopDecor'));
+  });
+  // zwevende muzieknootjes (zoals rechts in de tekening)
+  for (let i = 0; i < 7; i++) {
+    const n = { x: r() * 2600 - 600, y: 60 + r() * 200, s: 1.2 + r() * 1, v: 14 + r() * 16, ph: r() * 6 };
+    n.el = el('use', { href: i % 2 ? '#noteSingle' : '#noteDouble', fill: ['#7048e8', '#d6336c', '#1971c2'][i % 3] }, $('kpopNotes'));
+    kpopNotes.push(n);
+  }
   // vogeltjes die samen aan één touwtje vliegen
   for (let i = 0; i < 2; i++) {
     const c = { x: r() * 2400 - 500, y: 120 + r() * 120, s: 0.9 + r() * 0.4, v: 28 + r() * 18, ph: r() * 6, f: 1.6, a: 10 };
@@ -1252,6 +1394,10 @@ const WORLDS = {
     walls: ['#ffc9de', '#ffb3d1', '#fcc2d7', '#f8b4d9', '#ffd6e7'], roofs: ['#ffffff', '#fff0f6', '#d3f9d8', '#d0ebff', '#fff3bf'], doors: ['#ffffff', '#ffe3ec', '#e5dbff', '#c5f6fa'],
     namesA: ['Huize', 'Villa', 'Paleis', 'Hutje', 'Kasteel'], namesB: ['Snoepje', 'Suikerspin', 'Lolly', 'Zuurstok', 'Kauwgom', 'Spekkie', 'Dropje', 'Marshmallow', 'Hagelslag'],
     sketch: 'assets/snoep-schets-klein.jpg', caption: 'ontwerp: Snoepland', bubbleY: -182, numPos: [5, -94.5], tagline: 'bouw je snoephuisje en trol iedereen die langskomt' },
+  kpop: { name: 'K-popwereld', sym: '#kpopHouse', house: 'K-poptoren', people: ['paarsevlecht', 'rozehaar', 'knotjes'],
+    walls: ['#15aabf', '#22b8cf', '#1098ad', '#3bc9db'], roofs: ['#1c3f9e', '#5f3dc4', '#d6336c', '#1971c2'], doors: ['#3bc9db', '#66d9e8', '#99e9f2', '#a5d8ff'],
+    namesA: ['Studio', 'Toren', 'Podium', 'Huize', 'Paleis'], namesB: ['K-pop', 'Saranghae', 'Hwaiting', 'Lalala', 'Superster', 'Popster', 'Microfoon', 'Glitter', 'Hartje'],
+    sketch: 'assets/kpop-schets-klein.jpg', caption: 'ontwerp: K-popwereld', bubbleY: -300, numPos: [-7.8, -58.5], tagline: 'bouw je K-poptoren en laat iedereen die langskomt dansen' },
   vast: { name: 'Vastzitwereld', sym: '#vastHouse', house: 'huizenpaar', people: ['tweeling', 'kattenpaar', 'kooikat'], solo: ['kooikat'],
     walls: ['#7048e8', '#6741d9', '#5f3dc4', '#7950f2'], walls2: ['#1c5fd0', '#1971c2', '#364fc7', '#3b5bdb'], roofs: ['#ffffff', '#f8f6ff', '#f4f7ff', '#fbfaff'], doors: ['#ffffff', '#f3f0ff', '#edf2ff'], pair: true,
     namesA: ['Huize', 'Villa', 'Hutje', 'Paleis', 'Kasteel'], namesB: ['Vastgeplakt', 'Hand-in-hand', 'Ketting', 'Knoopje', 'Samen', 'Klitteband', 'Plakkertje', 'Touwtje', 'Schakel'],
@@ -1671,6 +1817,89 @@ const LOOKS = {
     P(b, 'M-8.5 -33 L-3 -31 M8.5 -33 L3 -31', { stroke: '#1d1d1d', 'stroke-width': 1.7, 'stroke-linecap': 'round' });
     w.bubbleY = -80;
   },
+  // K-POPWERELD (personen-schets 5): het meisje met de lange paarse vlecht en paarse tekens op haar lijf, met een zwaard
+  paarsevlecht(b, w) {
+    // de lange vlecht hangt tot over haar knieën
+    for (let i = 0; i < 9; i++) el('ellipse', { cx: (13 + i * .5).toFixed(1), cy: -64 + i * 6.4, rx: 5.2 - i * .2, ry: 4.4, fill: '#9775fa', stroke: '#7048e8', 'stroke-width': 1.2 }, b);
+    P(b, 'M17 -8 l-3 7 M17 -8 l0 8 M17 -8 l3 7', { stroke: '#9775fa', 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+    legs(b, w, '#1d1d1d');
+    for (const l of [w.legL, w.legR]) {
+      P(l, 'M0 2 q2 2 0 3.5 q-2 2 0 3.5 q2 2 0 3.5', { stroke: '#7048e8', 'stroke-width': 1.5, fill: 'none', 'stroke-linecap': 'round' });   // paarse tekens
+      el('rect', { x: -3.6, y: 13, width: 7.2, height: 10, rx: 1.5, fill: '#1d1d1d' }, l);   // zwarte laarzen
+    }
+    // turquoise broekje met een donker randje
+    P(b, 'M-9.5 -37 L-10 -25 L-1 -25 L-.5 -35 Z M9.5 -37 L10 -25 L1 -25 L.5 -35 Z', { fill: '#15aabf' });
+    P(b, 'M-10 -26 H-1 M1 -26 H10', { stroke: '#0b7285', 'stroke-width': 2.4 });
+    arms(b, w, SKIN);
+    for (const a of [w.armL, w.armR]) P(a, 'M0 3 q2 2 0 3.5 q-2 2 0 3.5', { stroke: '#7048e8', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round' });
+    sword(w.armR, { rot: -112, len: 30 });
+    // wit topje met donkere bandjes
+    el('rect', { x: -9, y: -50, width: 18, height: 14, rx: 2, fill: '#fff', stroke: '#495057', 'stroke-width': 1.2 }, b);
+    P(b, 'M-8 -50 V-37 M8 -50 V-37', { stroke: '#343a40', 'stroke-width': 2.6 });
+    head(b); face(b, w);
+    P(b, FRINGE, { fill: '#7048e8' });
+    P(b, 'M-13.5 -62 Q-15 -54 -13 -48', { stroke: '#7048e8', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M-10 -58 q1.5 1.5 0 3 M10.5 -59 q-1.5 1.5 0 3 M-5 -72 q1.5 1.5 0 3', { stroke: '#9775fa', 'stroke-width': 1.3, fill: 'none', 'stroke-linecap': 'round' });   // tekens op haar gezicht
+  },
+  // K-POPWERELD: het meisje met het roze haar en een stoer gezicht, met een zwaard
+  rozehaar(b, w) {
+    P(b, 'M-15 -64 Q-16 -80 0 -80 Q16 -80 15 -64 L16 -42 L-16 -42 Z', { fill: '#faa2c1', stroke: '#f783ac', 'stroke-width': 1 });
+    legs(b, w, '#495057');
+    for (const l of [w.legL, w.legR]) {
+      el('rect', { x: -4, y: 9, width: 8, height: 14, rx: 1.6, fill: '#495057' }, l);   // grijze laarzen
+      el('ellipse', { cx: 0, cy: 16.5, rx: 2.2, ry: 3.4, fill: '#f03e3e' }, l);         // met rode lichtjes
+    }
+    // geel franjerokje met donkergroene lijntjes
+    P(b, 'M-9 -38 L-16 -20 L-13 -23 L-11 -19 L-8 -23 L-5 -19 L-2 -23 L1 -19 L4 -23 L7 -19 L10 -23 L13 -19 L16 -21 L9 -38 Z', { fill: '#ffe066', stroke: '#fab005', 'stroke-width': 1 });
+    P(b, 'M-6 -36 Q-11 -30 -13 -22 M3 -37 Q8 -33 10 -27', { stroke: '#5c940d', 'stroke-width': 1.8, fill: 'none', 'stroke-linecap': 'round' });
+    arms(b, w, SKIN);
+    P(w.armL, 'M-3.5 16.5 L3.5 16.5 M0 16 V19.5', { stroke: SKIN, 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+    sword(w.armR, { rot: -95, len: 30, curve: true });
+    // topje: grijs randje, lichtblauw met paars
+    el('rect', { x: -9.5, y: -51, width: 19, height: 14, rx: 2.5, fill: '#a5d8ff', stroke: '#495057', 'stroke-width': 2 }, b);
+    P(b, 'M-8 -40 l2 -5 l2 4 l2 -6 l2 5 l2 -5 l2 5 l2 -4 l2 5', { stroke: '#845ef7', 'stroke-width': 2.4, fill: 'none', 'stroke-linejoin': 'round' });
+    head(b); face(b, w);
+    w.eyesHappy.setAttribute('d', 'M-8.5 -66 L-2.5 -63.5 M8.5 -66 L2.5 -63.5 M-5.5 -61.5 h.1 M5.5 -61.5 h.1');   // stoere wenkbrauwen
+    w.eyesHappy.setAttribute('stroke-width', 2.4);
+    w.calmMouth = 'M-3.5 -55.5 h7';
+    w.mouth.setAttribute('d', w.calmMouth); w.mouth.setAttribute('stroke-width', 2);
+    P(b, FRINGE, { fill: '#faa2c1' });
+  },
+  // K-POPWERELD: het meisje met de twee bruine knotjes en een wijde blauw-gele broek, met een waaier van zwaardjes
+  knotjes(b, w) {
+    P(b, 'M-14 -64 Q-15 -78 0 -78 Q15 -78 14 -64 L14 -50 L-14 -50 Z', { fill: '#8d5524', stroke: '#6b3e16', 'stroke-width': 1 });
+    // wijde broek: blauw met gele vlekken, en grote gestreepte schoenen
+    w.legL = limb(b, -5, -27, 22, '#1971c2', 2);
+    w.legR = limb(b, 5, -27, 22, '#1971c2', 2);
+    for (const l of [w.legL, w.legR]) {
+      P(l, 'M-4.5 0 L-7 21 L7 21 L4.5 0 Z', { fill: '#1971c2', stroke: '#1864ab', 'stroke-width': 1 });
+      el('ellipse', { cx: -2, cy: 7, rx: 2.4, ry: 3.2, fill: '#ffd43b' }, l);
+      el('ellipse', { cx: 2.5, cy: 15, rx: 2.2, ry: 3, fill: '#ffd43b' }, l);
+      P(l, 'M-7 21 Q-8 26 0 26 Q9 26 8 21 Z', { fill: '#1c7ed6', stroke: '#1864ab', 'stroke-width': 1 });
+      P(l, 'M-5 22 l2 3.5 M-1 22 l2 3.5 M3 22 l2 3.5', { stroke: '#ffd43b', 'stroke-width': 1.4 });
+    }
+    arms(b, w, SKIN);
+    for (const a of [w.armL, w.armR]) el('rect', { x: -2.6, y: 3, width: 5.2, height: 3, rx: 1.2, fill: '#1c3f9e' }, a);   // armbandjes
+    P(w.armL, 'M-3.5 16.5 L3.5 16.5 M0 16 V19.5', { stroke: SKIN, 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+    for (const r of [-70, -100, -130]) sword(w.armR, { rot: r, len: 11, small: true });
+    // turquoise topje met een donker golfrandje
+    el('rect', { x: -9.5, y: -50, width: 19, height: 14, rx: 2.5, fill: '#3bc9db' }, b);
+    P(b, 'M-9 -37 q2.2 -3 4.5 0 q2.2 -3 4.5 0 q2.2 -3 4.5 0 q2.2 -3 4.5 0', { stroke: '#0b7285', 'stroke-width': 1.8, fill: 'none' });
+    head(b); face(b, w);
+    w.eyesHappy.setAttribute('d', 'M-4.5 -62.5 h.1 M4.5 -62.5 h.1');   // open oogjes
+    w.eyesHappy.setAttribute('stroke-width', 3.2);
+    w.calmMouth = 'M-5 -57.5 q5 5 10 0';
+    w.mouth.setAttribute('d', w.calmMouth); w.mouth.setAttribute('stroke-width', 2);
+    el('ellipse', { cx: -8.5, cy: -57.5, rx: 3, ry: 2, fill: '#f783ac', opacity: .6 }, b);
+    el('ellipse', { cx: 8.5, cy: -57.5, rx: 3, ry: 2, fill: '#f783ac', opacity: .6 }, b);
+    P(b, 'M-13.5 -62 Q-14 -77 0 -77 Q14 -77 13.5 -62 Q8 -70 2 -70 Q-6 -71 -13.5 -62 Z', { fill: '#8d5524' });
+    P(b, 'M-6 -71 Q-11 -64 -9.5 -55', { stroke: '#8d5524', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' });   // een lok over haar gezicht
+    // twee knotjes met een krulletje
+    for (const x of [-10, 10]) {
+      el('circle', { cx: x, cy: -79, r: 6.5, fill: '#8d5524', stroke: '#6b3e16', 'stroke-width': 1 }, b);
+      P(b, `M${x} -79 m-2.5 0 a2.5 2.5 0 1 1 2.5 2.5`, { stroke: '#6b3e16', 'stroke-width': 1.2, fill: 'none' });
+    }
+  },
   // VASTZITWERELD (personen-schets 4): de tweeling; hun paardenstaarten zijn in het midden in elkaar gedraaid, met een hartje erboven
   tweeling(b, w) {
     const A = twinGirl(b, { x: -30, side: 1, hair: '#1c3f9e', top: '#1c3f9e', shoe: '#1c5fd0', band: '#15aabf', dress: 'blue' });
@@ -1824,6 +2053,18 @@ function pairCat(b, o) {
   return s;
 }
 
+// een zwaard in de hand: een gouden handvat en een lichtblauw, gloeiend lemmet (o.rot = richting t.o.v. de arm)
+function sword(arm, o = {}) {
+  const g = el('g', { transform: `translate(0 17) rotate(${o.rot ?? -110})` }, arm);
+  const L = o.len ?? 30, h = o.small ? 3 : 6;
+  P(g, `M0 -2 V${h}`, { stroke: '#fab005', 'stroke-width': o.small ? 2 : 3, 'stroke-linecap': 'round' });
+  if (!o.small) P(g, `M-4.5 ${h} H4.5`, { stroke: '#e67700', 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+  const d = o.curve ? `M0 ${h + 1} q4 ${L * .5} 0 ${L}` : `M0 ${h + 1} V${h + 1 + L}`;
+  P(g, d, { stroke: '#a5f3fc', 'stroke-width': o.small ? 5 : 9, opacity: .45, fill: 'none', 'stroke-linecap': 'round' });   // gloed
+  P(g, d, { stroke: '#74c0fc', 'stroke-width': o.small ? 2.4 : 4, fill: 'none', 'stroke-linecap': 'round' });
+  if (!o.small) P(g, d, { stroke: '#fff', 'stroke-width': 1.2, fill: 'none', opacity: .8, transform: 'translate(-.8 0)' });
+}
+
 const POOP_D = 'M-26 0 Q-28 -12 -14 -13 Q-18 -26 -2 -26 Q-8 -38 6 -40 Q14 -32 9 -26 Q24 -26 18 -13 Q30 -12 26 0 Z';
 // een zwarte haarband met een poepje erop (personen-schets 3)
 function poopBand(b, cx, cy, r) {
@@ -1903,7 +2144,7 @@ function updateWalker(w, dt) {
     if (w.timer <= 0) { w.state = 'walk'; w.target = randomTarget(); }
   } else if (w.state === 'shock') {
     w.timer -= dt;
-    if (w.timer <= 0) { w.state = 'flee'; w.timer = 1.6; w.stuck = false; }
+    if (w.timer <= 0) { w.state = 'flee'; w.timer = 1.6; w.stuck = false; w.dance = false; }
   } else if (w.state === 'flee') {
     w.timer -= dt;
     w.x += w.flee.x * w.speed * 3.2 * s * dt;
@@ -1918,10 +2159,11 @@ function updateWalker(w, dt) {
   }
   if (moving) w.phase += dt * (w.state === 'flee' ? 20 : 9);
   const sw = moving ? Math.sin(w.phase) * 24 : 0;
-  if (w.state === 'shock') applyPose(w, sw, -sw, 150, -150);
+  if (w.state === 'shock' && w.dance) { const d = Math.sin(w.timer * 13) * 28; applyPose(w, d * .7, d * .7, 150 + d, -150 + d); }   // dansje!
+  else if (w.state === 'shock') applyPose(w, sw, -sw, 150, -150);
   else applyPose(w, sw, -sw, w.armBase - sw * 0.5, -w.armBase - sw * 0.5);
   let lift = moving ? -Math.abs(Math.sin(w.phase)) * 2.5 : 0;
-  if (w.state === 'shock') lift = w.stuck ? -Math.abs(Math.sin(w.timer * 16)) * 5 : -Math.sin(clamp(1 - w.timer / 0.6, 0, 1) * Math.PI) * 30;
+  if (w.state === 'shock') lift = w.dance ? -Math.abs(Math.sin(w.timer * 6.5)) * 14 : w.stuck ? -Math.abs(Math.sin(w.timer * 16)) * 5 : -Math.sin(clamp(1 - w.timer / 0.6, 0, 1) * Math.PI) * 30;
   w.lift.setAttribute('transform', `translate(0 ${lift.toFixed(1)})`);
   w.body.setAttribute('transform', `scale(${w.dir} 1)`);
   if (w.wheels) for (const wh of w.wheels) setRot(wh, w.x * 2.2 * w.dir);   // de wieltjes van de kooi rollen mee
@@ -1984,6 +2226,15 @@ const SNOEP_PRANKS = [
   { house: 'Zuurtje!', walker: 'Zuuuuuur!' },
   { house: 'Knuffel!', walker: 'Help, een plakknuffel!' },
 ];
+const KPOP_PRANKS = [
+  { house: 'Saranghae!', walker: 'Ik moet dansen!', dance: true },
+  { house: 'Hwaiting!', walker: 'Mijn benen dansen vanzelf!', dance: true },
+  { house: 'Annyeong!', walker: 'Hallo? Wat zeg je?' },
+  { house: 'Lalalala!', walker: 'Ik krijg dat liedje niet uit mijn hoofd!', dance: true },
+  { house: 'Vingerhartje!', walker: 'Wil je een handtekening?' },
+  { house: 'Muziek aan!', walker: 'Te hard! Te hard!', dance: true },
+  { house: 'Zing mee!', walker: 'Oeh-oeh-oeh!', dance: true },
+];
 const VAST_PRANKS = [
   { house: 'Vastgeplakt!', walker: 'Ik zit vast!', stuck: true },
   { house: 'Hou je vast!', walker: 'Waaaah!' },
@@ -1994,8 +2245,8 @@ const VAST_PRANKS = [
   { house: 'Klitteband!', walker: 'Mijn haar plakt!' },
 ];
 function prank(v, w) {
-  const wld = worldOf(v.h), heks = wld === 'heks', wc = wld === 'wc', snoep = wld === 'snoep', vast = wld === 'vast';
-  const p = pick(heks ? HEKS_PRANKS : wc ? WC_PRANKS : snoep ? SNOEP_PRANKS : vast ? VAST_PRANKS : PRANKS);
+  const wld = worldOf(v.h), heks = wld === 'heks', wc = wld === 'wc', snoep = wld === 'snoep', vast = wld === 'vast', kpop = wld === 'kpop';
+  const p = pick(heks ? HEKS_PRANKS : wc ? WC_PRANKS : snoep ? SNOEP_PRANKS : vast ? VAST_PRANKS : kpop ? KPOP_PRANKS : PRANKS);
   const reward = (w.rare ? RARE_REWARD : REWARD) + v.h.rooms.length;
   v.cool = rnd(5, 8); w.immune = 9;
   w.state = 'shock'; w.timer = 0.6;
@@ -2011,10 +2262,21 @@ function prank(v, w) {
     kooikat: ['Miauw... ik heb geen maatje', 'Wil jij mijn maatje zijn?', 'Laat me eruit!'] };
   const line = w.rare ? pick(RARE_LINES) : ANIMAL_LINES[w.type] ? pick(ANIMAL_LINES[w.type]) : p.walker;
   bubble(w.bub, line, w.bubbleY || -100, w.rare ? '#fff3bf' : '#fff', w.s);
-  bubble(v.bub, p.house, v.bubbleY, heks ? '#e5dbff' : wc ? '#d0ebff' : snoep ? '#ffdeeb' : vast ? '#e5e9ff' : '#ffe3f1', v.s);
+  bubble(v.bub, p.house, v.bubbleY, heks ? '#e5dbff' : wc ? '#d0ebff' : snoep ? '#ffdeeb' : vast ? '#e5e9ff' : kpop ? '#e3fafc' : '#ffe3f1', v.s);
   if (snoep) for (const c of ['#ff8cc6', '#fcc419', '#4dabf7', '#69db7c', '#9775fa']) puffs(v.h.x + rnd(-50, 50) * v.s, v.h.y - rnd(90, 140) * v.s, v.s, 3, c);   // hagelslag!
   if (heks) puffs(v.h.x + 80 * v.s, v.h.y - 166 * v.s, v.s, 9, '#ffe066');
   if (wc) puffs(v.h.x, v.h.y - 92 * v.s, v.s, 10, '#4dabf7');   // plons, het water spat uit de wc
+  if (kpop) {
+    // muzieknootjes vliegen uit de toren, en wie moet dansen, danst even
+    for (let i = 0; i < 6; i++) {
+      const g = el('g', { transform: `translate(${(v.h.x + rnd(-30, 30) * v.s).toFixed(1)} ${(v.h.y - rnd(150, 230) * v.s).toFixed(1)}) scale(${(v.s * rnd(.9, 1.4)).toFixed(2)})` }, fxLayer);
+      const n = el('use', { href: i % 2 ? '#noteSingle' : '#noteDouble', class: 'notefly', fill: ['#7048e8', '#d6336c', '#1971c2', '#f59f00'][i % 4] }, g);
+      n.style.setProperty('--dx', `${rnd(-60, 60).toFixed(0)}px`);
+      n.style.animationDelay = `${(i * .08).toFixed(2)}s`;
+      setTimeout(() => g.remove(), 1800);
+    }
+    if (p.dance) { w.dance = true; w.timer = 1.6; }
+  }
   if (vast) {
     // het huisje gooit een ketting om de bezoeker heen: even vastzitten!
     const R = ringPos(v.h, Math.sign(w.x - v.h.x) || 1), wx = w.x, wy = w.y - 34 * w.s, hold = p.stuck ? 1.5 : .7;
@@ -3830,7 +4092,7 @@ function renderAvatars() {
   const box = $('avatars');
   box.replaceChildren();
   const wld = worldOf(IN.h);
-  const VIEW = { heksje: '-36 -114 72 120', hond: '-58 -104 100 108', kat: '-58 -104 100 108', wcmeisje: '-36 -102 72 108', ballerina: '-38 -92 76 98', wchond: '-58 -104 100 108', wckat: '-58 -104 100 108', drolmeneer: '-40 -76 80 82', tweeling: '-64 -118 128 124', kattenpaar: '-92 -112 184 118', kooikat: '-44 -124 88 130' };
+  const VIEW = { heksje: '-36 -114 72 120', hond: '-58 -104 100 108', kat: '-58 -104 100 108', wcmeisje: '-36 -102 72 108', ballerina: '-38 -92 76 98', wchond: '-58 -104 100 108', wckat: '-58 -104 100 108', drolmeneer: '-40 -76 80 82', tweeling: '-64 -118 128 124', kattenpaar: '-92 -112 184 118', kooikat: '-44 -124 88 130', paarsevlecht: '-44 -92 88 98', rozehaar: '-44 -92 88 98', knotjes: '-40 -96 80 102' };
   for (const t of [...WORLDS[wld].people, 'zeldzaam']) {
     const locked = t === 'zeldzaam' && !state.rareTrolled;
     const b = document.createElement('button');
@@ -4510,6 +4772,7 @@ state.avatars = state.avatars || { trol: state.avatar || 'blond', heks: 'heksje'
 if (!['zeldzaam', ...WORLDS.wc.people].includes(state.avatars.wc)) state.avatars.wc = 'wcmeisje';
 state.avatars.snoep = state.avatars.snoep || 'regenboog';
 if (!['zeldzaam', ...WORLDS.vast.people].includes(state.avatars.vast)) state.avatars.vast = 'tweeling';
+if (!['zeldzaam', ...WORLDS.kpop.people].includes(state.avatars.kpop)) state.avatars.kpop = 'paarsevlecht';
 delete state.avatar;
 state.world = state.world || 'trol';
 state.houses.forEach(h => { h.rooms = h.rooms || []; h.best = h.best || {}; h.world = h.world || 'trol'; });
@@ -4535,6 +4798,14 @@ if (!state.snoepDemo) {
   Object.assign(d, { name: 'Huize Snoepje', num: 68, wall: '#ffb3d1', roof: '#ffffff', door: '#ffffff', rooms: ['trampoline'] });
   state.houses.push(d);
   state.snoepDemo = true;
+  save();
+}
+if (!state.kpopDemo) {
+  // de K-poptoren uit de tekening, met nummer 68 en een danskamer
+  const d = newHouse(760, 650, 'kpop');
+  Object.assign(d, { name: 'Studio Saranghae', num: 68, wall: '#22b8cf', roof: '#1c3f9e', door: '#3bc9db', rooms: ['dans'] });
+  state.houses.push(d);
+  state.kpopDemo = true;
   save();
 }
 if (!state.vastDemo) {
@@ -4565,6 +4836,7 @@ function frame(now) {
   if (state.world === 'wc') updateWcSky(dt);
   if (state.world === 'snoep') updateSnoepSky(dt);
   if (state.world === 'vast') updateVast(dt);
+  if (state.world === 'kpop') updateKpopSky(dt);
   spawnTimer -= dt;
   if (!rareOnField()) rareCooldown -= dt;
   const want = clamp(3 + views.size * 2, 4, 16);
