@@ -247,6 +247,11 @@ body.touch-ui .in-hint{display:none}
 .notefly{animation:notefly 1.3s ease-out forwards}
 @keyframes notefly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),-70px) scale(1.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.knote,.kstripe,.kneon,.kbeam,.kbob{animation:none}}
+/* K-popkamers */
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .45s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scaleY(.75)}to{transform:scaleY(1.15)}}
+.smell{animation:floatUp 1.3s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
 /* Vastzitwereld */
 .twinheart{animation:twinheart 1.6s ease-in-out infinite alternate}
 @keyframes twinheart{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
@@ -2464,8 +2469,12 @@ const ROOMS = {
   teken:      { name: 'Tekenen',    price: 0,  desc: 'Teken je eigen weg naar de trampoline!', width: 1800, deco: { window: false, picture: false } },
   doolhof:    { name: 'Doolhof',    price: 0,  desc: 'Pak de 3 snoepjes en vind de uitgang!', width: 1300, deco: { window: false, picture: false, titleY: 200 } },
   dans:       { name: 'Dansen',     price: 2,  desc: 'Tik de pijltjes na en maak een dansje!', width: 1700, deco: { window: false, picture: false } },
+  noedels:    { name: 'Noedels',    price: 5,  desc: 'Pak zoveel mogelijk noedels, minstens 10!', width: 1700, deco: { window: false, picture: false } },
+  demon:      { name: 'Demon',      price: 6,  desc: 'Kies niet de kant van de slechte demon!', width: 1500, deco: { window: false, picture: false } },
+  gerecht:    { name: 'Gerecht',    price: 4,  desc: 'Ja of nee? Je moet kiezen voor je het ziet!', width: 1500, deco: { window: false, picture: false } },
+  stem:       { name: 'Stem',       price: 8,  desc: 'Zing het liedje zo goed mogelijk na', width: 1500, deco: { window: false, picture: false } },
 };
-const ROOM_ORDER = ['hindernis', 'trampoline', 'weg', 'touw', 'spinnen', 'schommel', 'hoed', 'ogen', 'drank', 'pballon', 'fris', 'scheet', 'teken', 'doolhof', 'dans'];
+const ROOM_ORDER = ['hindernis', 'trampoline', 'weg', 'touw', 'spinnen', 'schommel', 'hoed', 'ogen', 'drank', 'pballon', 'fris', 'scheet', 'teken', 'doolhof', 'dans', 'noedels', 'demon', 'gerecht', 'stem'];
 const ROOM_ICONS = {
   hindernis: '<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="none" stroke="#7048e8" stroke-width="3"><circle cx="9" cy="19" r="7"/><circle cx="24" cy="18" r="8"/><circle cx="39" cy="19" r="7"/><circle cx="53" cy="20" r="6"/></g><path d="M0 28 H60" stroke="#7048e8" stroke-width="2.5"/></svg>',
   trampoline: '<svg viewBox="0 0 60 30" aria-hidden="true"><g stroke="#7048e8" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M23 0 V17 M37 0 V17"/><path d="M12 9 H4 l4 -4 M4 9 l4 4 M48 9 H56 l-4 -4 M56 9 l-4 4"/></g><rect x="16" y="16" width="28" height="7" rx="3.5" fill="#5f3dc4"/></svg>',
@@ -2481,6 +2490,10 @@ const ROOM_ICONS = {
   teken: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 26 Q18 10 34 20" stroke="#e64980" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 26 Q18 10 34 20" stroke="#fff" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/><path d="M33 19 L46 6 L51 11 L38 24 Z" fill="#ffd43b" stroke="#2a1846" stroke-width="1.4" stroke-linejoin="round"/><path d="M33 19 L38 24 L31 26 Z" fill="#2a1846"/><rect x="40" y="22" width="18" height="5" rx="2" fill="#7048e8"/></svg>',
   doolhof: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="8" y="2" width="44" height="26" rx="3" fill="#fff0f6" stroke="#7048e8" stroke-width="2.4"/><path d="M8 10 H22 V20 M30 2 V12 H42 M16 28 V20 H30 V28 M38 20 H52 M42 12 V20" stroke="#7048e8" stroke-width="2.4" fill="none"/><circle cx="12" cy="24" r="2.5" fill="#e64980"/><circle cx="47" cy="7" r="2.5" fill="#fcc419"/></svg>',
   dans: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 0 V5" stroke="#868e96" stroke-width="1.5"/><circle cx="30" cy="10" r="5.5" fill="#ced4da" stroke="#495057" stroke-width="1.2"/><g fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 H2 M5 19 L2 22 L5 25"/><path d="M50 22 H58 M55 19 L58 22 L55 25"/><path d="M22 27 V19 M19 22 L22 19 L25 22"/><path d="M38 19 V27 M35 24 L38 27 L41 24"/></g></svg>',
+  noedels: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 13 L40 1 M33 14 L44 4" stroke="#c08a4a" stroke-width="2" stroke-linecap="round"/><path d="M19 13 q2.5 -6 5 0 q2.5 -6 5 0 q2.5 -6 5 0 q2.5 -6 5 0" stroke="#f2c14e" stroke-width="2.6" fill="none"/><path d="M16 13 L20 29 H40 L44 13 Z" fill="#fff" stroke="#f783ac" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="20" r="3.5" fill="#f9b98c"/><path d="M6 4 v8 M3 9 l3 3 l3 -3 M54 6 v8 M51 11 l3 3 l3 -3" stroke="#7048e8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  demon: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="0" y="0" width="60" height="30" rx="5" fill="#1c3f9e"/><path d="M5 29 V12 Q5 4 13 4 Q21 4 21 12 V29 Z M39 29 V12 Q39 4 47 4 Q55 4 55 12 V29 Z" fill="#7048e8" stroke="#2b1a66" stroke-width="1.5"/><circle cx="44" cy="26" r="1.6" fill="#ff2a2a"/><circle cx="50" cy="26" r="1.6" fill="#ff2a2a"/><path d="M26 15 H34 M29 12 L26 15 L29 18 M31 12 L34 15 L31 18" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M25 29 q2 -6 5 -9 q3 3 5 9 Z" fill="#fd7e14"/></svg>',
+  gerecht: '<svg viewBox="0 0 60 30" aria-hidden="true"><text x="7" y="13" font-size="11" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#7048e8" text-anchor="middle">nee</text><text x="53" y="13" font-size="11" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#7048e8" text-anchor="middle">ja</text><rect x="15" y="22" width="30" height="7" rx="1.5" fill="#c08a4a" stroke="#8d5524" stroke-width="1.2"/><path d="M18 22 Q18 7 30 7 Q42 7 42 22 Z" fill="#ced4da" stroke="#495057" stroke-width="1.6"/><circle cx="30" cy="5" r="2.2" fill="#364fc7"/><text x="30" y="20" font-size="10" text-anchor="middle" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#495057">?</text></svg>',
+  stem: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="9" y="12" width="5" height="16" rx="2" fill="#212529"/><circle cx="11.5" cy="9" r="6" fill="#adb5bd" stroke="#495057" stroke-width="1.4"/><text x="38" y="14" font-size="12" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#7048e8" text-anchor="middle">la la</text><path d="M22 24 q4 -6 8 0 q4 6 8 0 q4 -6 8 0 q4 6 8 0" stroke="#f06595" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
   scheet: '<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="#8ce99a"><circle cx="9" cy="17" r="6"/><circle cx="17" cy="11" r="5"/><circle cx="18" cy="21" r="5"/></g><path d="M38 10 L33 3 M46 10 L51 3" stroke="#e03131" stroke-width="2.4" stroke-linecap="round"/><path d="M31 27 Q30 21 35 21 Q33 15 39 15 Q37 10 42 8 Q46 11 45 15 Q51 15 48 21 Q54 21 53 27 Z" fill="#8a5a2b" stroke="#4a2c12" stroke-width="1.2"/><circle cx="39" cy="20" r="1.6" fill="#111"/><circle cx="45" cy="20" r="1.6" fill="#111"/></svg>',
 };
 const FLOOR = 820, CEIL = 130, PS = 1.7, HW = 18;
@@ -3627,6 +3640,788 @@ function danceTilt(p) {
   return 0;
 }
 
+/* ---------- de K-popkamers: Noedels, Demon, Gerecht en Stem (naar kamerschets 6) ---------- */
+// spelletjes waarbij je poppetje stilstaat en kiest: p.mode = 'spel', de kamer zelf regelt de rest
+function startSpel(room, x, focusX) {
+  const p = IN.p;
+  Object.assign(p, { mode: 'spel', spel: room, x, y: FLOOR, vy: 0, onGround: true, dir: 1, focusX, walkT: 0, cheerT: 0, scareT: 0, singT: 0, goX: null });
+  IN.taps.length = 0;
+}
+function endSpel() {
+  const p = IN.p;
+  setFace(IN.fig.f, false);
+  Object.assign(p, { mode: 'normal', spel: null, focusX: null, onGround: true, y: FLOOR, ground: { type: 'floor' }, cheerT: 0, scareT: 0, singT: 0 });
+}
+// het poppetje loopt in een spelletje vanzelf naar p.goX
+function spelWalk(dt) {
+  const p = IN.p;
+  p.cheerT = Math.max(0, p.cheerT - dt); p.scareT = Math.max(0, p.scareT - dt); p.singT = Math.max(0, p.singT - dt);
+  if (p.goX == null) { p.walkT = 0; return; }
+  const d = p.goX - p.x, step = RUN * .8 * dt;
+  if (Math.abs(d) <= step) { p.x = p.goX; p.goX = null; p.walkT = 0; }
+  else { p.x += Math.sign(d) * step; p.dir = Math.sign(d); p.walkT = 1; }
+}
+// een knop op de muur die je ook met je muis of vinger kunt aanraken
+function tapZone(g, fn) {
+  g.style.cursor = 'pointer';
+  g.addEventListener('pointerdown', e => { if (IN.p && IN.p.mode === 'spel') { e.stopPropagation(); fn(); } });
+}
+// het meisje met het lange paarse haar uit de tekening (o.side: aan welke kant haar haar hangt)
+function hostGirl(parent, x, y, k, o = {}) {
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${k})` }, parent), f = {};
+  const s = o.side ?? -1;
+  // lang paars haar tot op de grond, met een vlecht
+  P(g, `M${13 * s} -70 Q${20 * s} -40 ${15 * s} -10 Q${14 * s} 0 ${16 * s} 4`, { stroke: '#5f3dc4', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' });
+  for (let i = 0; i < 10; i++) el('ellipse', { cx: (15 + Math.sin(i) * 1.2) * s, cy: -58 + i * 6.4, rx: 4.4, ry: 3.8, fill: 'none', stroke: '#7048e8', 'stroke-width': 1.4 }, g);
+  legs(g, f, o.shoe || '#7048e8');
+  if (o.pants) P(g, 'M-9.5 -37 L-10 -24 L-1 -24 L-.5 -33 Z M9.5 -37 L10 -24 L1 -24 L.5 -33 Z', { fill: o.pants });
+  arms(g, f, SKIN);
+  el('rect', { x: -10, y: -50, width: 20, height: 15, rx: 3, fill: o.top || '#ffd43b' }, g);
+  if (o.belt) el('rect', { x: -10, y: -38, width: 20, height: 4, fill: o.belt }, g);
+  head(g); face(g, f);
+  P(g, FRINGE, { fill: '#5f3dc4' });
+  P(g, 'M-13 -64 Q-14 -79 0 -80 Q14 -79 13 -64', { stroke: '#5f3dc4', 'stroke-width': 3, fill: 'none' });
+  P(g, `M${-6 * s} -77 q${3 * s} 4 ${-1 * s} 9`, { stroke: '#9775fa', 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round' });
+  applyPose(f, 0, 0, f.armBase, -f.armBase);
+  return { g, f };
+}
+
+// NOEDELS: pak zoveel mogelijk vallende noedelbekers; vanaf 10 gaat het hek open, bij 20 lacht het smileytje
+const NOODLE_TIME = 22, NOODLE_NEED = 10, NOODLE_TOP = 20;
+const NOODLE_COLORS = ['#f783ac', '#9775fa', '#8d5524'];
+function drawNoodleCup(g, color, sticks) {
+  if (sticks) P(g, 'M6 -50 L26 -92 M13 -49 L36 -88', { stroke: '#c08a4a', 'stroke-width': 4, 'stroke-linecap': 'round' });   // stokjes
+  P(g, 'M-20 -52 q5 -14 10 0 q5 -14 10 0 q5 -14 10 0 q5 -14 10 0', { stroke: '#ffe8a3', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' });
+  P(g, 'M-20 -52 q5 -14 10 0 q5 -14 10 0 q5 -14 10 0 q5 -14 10 0', { stroke: '#f2c14e', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' });
+  P(g, 'M-28 -52 L-20 0 H20 L28 -52 Z', { fill: '#fff', stroke: color, 'stroke-width': 4.5, 'stroke-linejoin': 'round' });
+  el('rect', { x: -31, y: -58, width: 62, height: 10, rx: 3, fill: color }, g);
+  // het plaatje met een gezichtje op de beker, net als in de tekening
+  el('rect', { x: -12, y: -42, width: 24, height: 26, rx: 3, fill: '#fff4e6', stroke: color, 'stroke-width': 2 }, g);
+  el('circle', { cx: 0, cy: -30, r: 7, fill: '#f9b98c' }, g);
+  P(g, 'M-7 -31 Q-7 -39 0 -39 Q7 -39 7 -31 Q3 -35 -7 -31 Z', { fill: '#6b3e16' });
+  P(g, 'M-3 -30 h.1 M3 -30 h.1', { stroke: '#1d1d1d', 'stroke-width': 2, 'stroke-linecap': 'round' });
+  P(g, 'M-2.5 -27 q2.5 2 5 0', { stroke: '#1d1d1d', 'stroke-width': 1.2, fill: 'none' });
+  P(g, 'M-8 -17 q8 -7 16 0 Z', { fill: '#1971c2' });
+}
+BUILDERS.noedels = function (L, bg, dyn, ox, w, ri) {
+  // de meter uit de tekening: onderaan jij, de oranje streep is genoeg, bovenaan het smileytje
+  const mx = ox + 170, my0 = FLOOR - 120, my1 = CEIL + 120;
+  P(bg, `M${mx} ${my0 + 30} V${my1}`, { stroke: '#b197fc', 'stroke-width': 10, 'stroke-linecap': 'round' });
+  P(bg, `M${mx - 36} ${my0 + 30} H${mx + 36}`, { stroke: '#f03e3e', 'stroke-width': 9, 'stroke-linecap': 'round' });
+  const midY = my0 + (my1 - my0) * NOODLE_NEED / NOODLE_TOP;
+  P(bg, `M${mx - 50} ${midY} H${mx + 50}`, { stroke: '#fd7e14', 'stroke-width': 9, 'stroke-linecap': 'round' });
+  txt(bg, mx + 80, midY + 10, `${NOODLE_NEED}`, 34, WALL_TEXT);
+  el('circle', { cx: mx, cy: my1 - 40, r: 34, fill: '#fff', stroke: '#9775fa', 'stroke-width': 6 }, bg);
+  P(bg, `M${mx - 12} ${my1 - 48} v.1 M${mx + 12} ${my1 - 48} v.1 M${mx - 14} ${my1 - 32} Q${mx} ${my1 - 18} ${mx + 14} ${my1 - 32}`, { stroke: '#7048e8', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' });
+  // een paar bekers op de muur, als voorbeeld
+  [[ox + w * .72, 520, 0, -8], [ox + w * .86, 600, 1, 6], [ox + w * .3, 600, 2, 10]].forEach(([x, y, c, r]) =>
+    drawNoodleCup(el('g', { transform: `translate(${x} ${y}) rotate(${r}) scale(1.2)`, opacity: .55 }, bg), NOODLE_COLORS[c], c === 1));
+  const nr = { room: ri, ox, w, x0: ox + 260, x1: ox + w - 170, mx, my0, my1, cupsG: el('g', {}, dyn), token: el('g', {}, dyn), cups: [] };
+  nr.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(nr.barrier);
+  L.noedels.push(nr);
+  resetNoedels(nr);
+};
+function resetNoedels(nr) {
+  Object.assign(nr, { active: false, done: false, over: false, got: 0, time: NOODLE_TIME, spawn: .2, shown: null, cups: [] });
+  nr.cupsG.replaceChildren();
+  nr.token.replaceChildren();
+  el('circle', { r: 26, fill: '#fff', stroke: '#7048e8', 'stroke-width': 4 }, nr.token);
+  nr.tokenFig = el('g', { transform: 'translate(0 18) scale(.45)' }, nr.token);
+  nr.tokenY = nr.my0;
+  nr.token.setAttribute('transform', `translate(${nr.mx} ${nr.my0})`);
+  setBarrier(nr.barrier, false);
+}
+function noodleEnd(nr) {
+  nr.over = true; nr.active = false;
+  $('pTimer').hidden = true;
+  for (const c of nr.cups) c.g.remove();
+  nr.cups = [];
+  if (nr.got >= NOODLE_TOP) toast(`Wauw, ${nr.got} noedels! Het smileytje lacht naar je.`);
+  else toast(`Je hebt ${nr.got} noedels gepakt!`);
+}
+function updateNoedels(dt) {
+  const p = IN.p;
+  for (const nr of IN.L.noedels) {
+    // de meter laat jouw poppetje zien
+    if (nr.tokenFig.dataset.av !== state.avatars[worldOf(IN.h)]) {
+      nr.tokenFig.replaceChildren();
+      nr.tokenFig.dataset.av = state.avatars[worldOf(IN.h)];
+      LOOKS[nr.tokenFig.dataset.av](nr.tokenFig, {});
+    }
+    const ty = nr.my0 + (nr.my1 - nr.my0) * Math.min(nr.got, NOODLE_TOP) / NOODLE_TOP;
+    nr.tokenY += (ty - nr.tokenY) * Math.min(1, dt * 6);
+    nr.token.setAttribute('transform', `translate(${nr.mx} ${nr.tokenY.toFixed(1)})`);
+    if (!nr.active && !nr.over && p.mode === 'normal' && p.x > nr.x0 && p.x < nr.ox + nr.w) {
+      nr.active = true;
+      toast(`Pak de noedels! Minstens ${NOODLE_NEED}, en zoveel mogelijk.`);
+    }
+    if (!nr.active) continue;
+    if (p.mode === 'dead') continue;
+    nr.time -= dt;
+    // nieuwe bekers vallen uit het plafond
+    nr.spawn -= dt;
+    if (nr.spawn <= 0) {
+      nr.spawn = rnd(.42, .68);
+      const ci = Math.floor(rnd(0, 3));
+      const g = el('g', {}, nr.cupsG);
+      drawNoodleCup(el('g', { transform: 'scale(1.25)' }, g), NOODLE_COLORS[ci], ci === 1);
+      // vaak vlak bij je, zodat je ze ook echt kunt halen
+      const x = clamp(Math.random() < .4 ? p.x + rnd(-480, 480) : rnd(nr.x0, nr.x1), nr.x0, nr.x1);
+      nr.cups.push({ g, x, y: CEIL + 10, vy: rnd(170, 300), rot: rnd(-20, 20), rv: rnd(-60, 60), state: 'fall', t: 0 });
+    }
+    for (const c of nr.cups) {
+      if (c.state === 'fall') {
+        c.vy += 220 * dt; c.y += c.vy * dt; c.rot += c.rv * dt;
+        if (Math.abs(c.x - p.x) < 58 && c.y > p.y - 200 && c.y - 70 < p.y) {
+          c.state = 'got'; c.t = 0; nr.got++;
+          floatText(nr.got === NOODLE_NEED ? 'Genoeg! Het hek is open!' : nr.got === NOODLE_TOP ? 'Super!' : pick(['mmm', 'mmm!', 'Noedels!', 'Slurp!']), c.x, c.y - 90);
+          puffs(c.x, c.y - 30, .8, 5, '#ffe066', lvlFx);
+          if (nr.got === NOODLE_NEED) { nr.done = true; setBarrier(nr.barrier, true); }
+        } else if (c.y >= FLOOR) {
+          c.state = 'splat'; c.t = 0; c.y = FLOOR; c.rot = c.rv > 0 ? 80 : -80;
+          puffs(c.x, FLOOR - 10, .6, 4, '#ffe8a3', lvlFx);
+        }
+      } else c.t += dt;
+      if (c.state === 'got') {   // de beker vliegt naar je mond en verdwijnt
+        c.x += (p.x - c.x) * Math.min(1, dt * 10); c.y += (p.y - 150 - c.y) * Math.min(1, dt * 10);
+        c.g.setAttribute('opacity', Math.max(0, 1 - c.t * 3).toFixed(2));
+      } else if (c.state === 'splat') c.g.setAttribute('opacity', Math.max(0, 1 - c.t * 1.3).toFixed(2));
+      c.g.setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.rot.toFixed(1)})`);
+    }
+    nr.cups = nr.cups.filter(c => c.state === 'fall' || c.t < (c.state === 'got' ? .35 : .8) || (c.g.remove(), false));
+    const key = `${nr.got}|${Math.ceil(nr.time)}`;
+    if (key !== nr.shown && p.x < nr.ox + nr.w + 40) { nr.shown = key; showPTimer('noedels', `${nr.got}`, `${nr.done ? '' : `/${NOODLE_NEED} · `}${Math.max(0, Math.ceil(nr.time))} sec`, !nr.done && nr.time < 5); }
+    if (nr.time <= 0 || (nr.done && p.x > nr.ox + nr.w)) {
+      if (nr.done) noodleEnd(nr);
+      else { nr.active = false; die('tijd', 'noedels'); toast(`De tijd is op! Je had er ${nr.got}, je hebt er ${NOODLE_NEED} nodig.`); }
+    }
+  }
+}
+
+// DEMON: twee deuren. Achter één deur zit de slechte demon. Kies de andere kant!
+// tip: bij de demon gloeien soms even twee rode oogjes onder de deur
+const DEMON_WINS = 3;
+function drawDemon(g) {
+  // het grijze lijf met het grote zwaard, het bruine vierkante hoofd met de open mond
+  P(g, 'M-34 -10 L-26 -96 H26 L34 -10 Z', { fill: '#adb5bd', stroke: '#495057', 'stroke-width': 4, 'stroke-linejoin': 'round' });
+  P(g, 'M-20 -10 V40 M20 -10 V40', { stroke: '#868e96', 'stroke-width': 14, 'stroke-linecap': 'round' });
+  const sw = el('g', { transform: 'translate(40 -60) rotate(30)' }, g);
+  P(sw, 'M0 -10 V-96', { stroke: '#dee2e6', 'stroke-width': 13, 'stroke-linecap': 'round' });
+  P(sw, 'M0 -10 V-96', { stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', transform: 'translate(-3 0)' });
+  P(sw, 'M-22 -8 H22 M0 -8 V18', { stroke: '#868e96', 'stroke-width': 9, 'stroke-linecap': 'round' });
+  P(g, 'M-28 -78 L-58 -40 M28 -78 L46 -58', { stroke: '#adb5bd', 'stroke-width': 13, 'stroke-linecap': 'round' });
+  el('rect', { x: -40, y: -186, width: 80, height: 86, rx: 6, fill: '#ced4da', stroke: '#8d5524', 'stroke-width': 6 }, g);
+  el('circle', { cx: -15, cy: -160, r: 7, fill: '#e03131' }, g);
+  el('circle', { cx: 15, cy: -160, r: 7, fill: '#e03131' }, g);
+  P(g, 'M-14 -142 L14 -142 L22 -126 L12 -108 H-12 L-22 -126 Z', { fill: '#3b1a0a', stroke: '#8d5524', 'stroke-width': 5, 'stroke-linejoin': 'round' });
+}
+BUILDERS.demon = function (L, bg, dyn, ox, w, ri) {
+  const cx = ox + w / 2, D = 330;
+  // de donkerblauwe kamer uit de tekening, met krasjes
+  el('rect', { x: cx - 560, y: 360, width: 1120, height: FLOOR - 360, rx: 30, fill: '#1c3f9e', stroke: '#1d1d1d', 'stroke-width': 5 }, bg);
+  let d = '';
+  for (let x = cx - 540; x < cx + 540; x += 16) d += `M${x} ${380 + (x * 7 % 40)} l${(x % 3) * 4 - 4} ${FLOOR - 420 - (x * 13 % 60)} `;
+  P(bg, d, { stroke: '#2b56c4', 'stroke-width': 7, opacity: .7, 'stroke-linecap': 'round' });
+  const dr = { room: ri, ox, w, cx, startX: cx - 120, doors: [] };
+  for (const side of [-1, 1]) {
+    const x = cx + side * D;
+    const door = { side, x, g: el('g', {}, dyn) };
+    el('rect', { x: x - 90, y: FLOOR - 300, width: 180, height: 300, rx: 70, fill: '#0b1b4d' }, door.g);   // donker gat achter de deur
+    door.inside = el('g', {}, door.g);
+    door.eyes = el('g', { opacity: 0 }, door.g);
+    door.panel = el('g', {}, door.g);
+    const pnl = el('g', {}, door.panel);
+    P(pnl, `M${x - 80} ${FLOOR} V${FLOOR - 220} Q${x - 80} ${FLOOR - 292} ${x} ${FLOOR - 292} Q${x + 80} ${FLOOR - 292} ${x + 80} ${FLOOR - 220} V${FLOOR} Z`, { fill: '#5f3dc4', stroke: '#2b1a66', 'stroke-width': 6 });
+    P(pnl, `M${x - 52} ${FLOOR - 30} V${FLOOR - 200} M${x} ${FLOOR - 30} V${FLOOR - 250} M${x + 52} ${FLOOR - 30} V${FLOOR - 200}`, { stroke: '#4c2a9e', 'stroke-width': 6 });
+    el('circle', { cx: x - side * 50, cy: FLOOR - 130, r: 9, fill: '#fcc419', stroke: '#1d1d1d', 'stroke-width': 2 }, pnl);
+    door.hinge = x - side * 80; door.o = 0; door.target = 0;
+    // de rode oogjes die onder de deur door gluren
+    el('rect', { x: x - 70, y: FLOOR - 26, width: 140, height: 22, rx: 8, fill: '#000', opacity: .7 }, door.eyes);
+    el('circle', { cx: x - 16, cy: FLOOR - 15, r: 6, fill: '#ff2a2a' }, door.eyes);
+    el('circle', { cx: x + 16, cy: FLOOR - 15, r: 6, fill: '#ff2a2a' }, door.eyes);
+    // het pijltjesbordje boven de deur (zoals in de tekening)
+    const sg = el('g', {}, dyn);
+    el('ellipse', { cx: x, cy: FLOOR - 360, rx: 58, ry: 40, fill: '#fff', stroke: '#7048e8', 'stroke-width': 6 }, sg);
+    drawArrow(el('g', { transform: `translate(${x} ${FLOOR - 360})` }, sg), side < 0 ? 'left' : 'right', 52, '#7048e8', 9);
+    tapZone(door.g, () => pickDemon(dr, side));
+    tapZone(sg, () => pickDemon(dr, side));
+    dr.doors.push(door);
+  }
+  // het vuur onder het meisje, met een rooster erover
+  const fire = el('g', {}, bg);
+  for (let i = 0; i < 9; i++) {
+    const fx = cx - 96 + i * 24, h = 40 + (i * 37 % 30);
+    const f = P(fire, `M${fx - 13} ${FLOOR} Q${fx - 9} ${FLOOR - h * .6} ${fx} ${FLOOR - h} Q${fx + 9} ${FLOOR - h * .6} ${fx + 13} ${FLOOR} Z`, { class: 'flame', fill: i % 2 ? '#fd7e14' : '#f03e3e' });
+    f.style.animationDelay = `${(i * .17).toFixed(2)}s`;
+  }
+  el('rect', { x: cx - 110, y: FLOOR - 8, width: 220, height: 12, rx: 4, fill: '#495057', stroke: '#212529', 'stroke-width': 3 }, dyn);
+  dr.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(dr.barrier);
+  L.demons.push(dr);
+  resetDemon(dr);
+};
+function resetDemon(dr) {
+  Object.assign(dr, { active: false, done: false, wins: 0, phase: 'idle', t: 0, shown: null });
+  for (const door of dr.doors) { door.inside.replaceChildren(); door.target = door.o = 0; door.panel.removeAttribute('transform'); door.eyes.setAttribute('opacity', 0); }
+  setBarrier(dr.barrier, false);
+}
+function demonRound(dr) {
+  dr.bad = Math.random() < .5 ? -1 : 1;
+  dr.phase = 'choose'; dr.t = 0; dr.peek = rnd(.8, 2); dr.choice = null;
+  for (const door of dr.doors) {
+    door.inside.replaceChildren(); door.target = 0; door.eyes.setAttribute('opacity', 0);
+    const ig = el('g', { transform: `translate(${door.x} ${FLOOR - 10})` }, door.inside);
+    if (door.side === dr.bad) { door.demon = el('g', { transform: 'scale(.9)' }, ig); drawDemon(el('g', { transform: 'translate(0 -42)' }, door.demon)); }
+    else { P(ig, starD(0, -150, 46, 20), { fill: '#fcc419', stroke: '#e67700', 'stroke-width': 4, 'stroke-linejoin': 'round' }); el('circle', { cy: -150, r: 70, fill: '#fff3bf', opacity: .25 }, ig); }
+  }
+  showPTimer('goed gekozen', `${dr.wins}/${DEMON_WINS}`, '', false);
+}
+function pickDemon(dr, side) {
+  const p = IN.p;
+  if (p.spel !== dr || dr.phase !== 'choose') return;
+  dr.choice = side; dr.phase = 'walk'; dr.t = 0;
+  p.goX = dr.cx + side * 150;
+  for (const door of dr.doors) door.eyes.setAttribute('opacity', 0);
+}
+function updateDemonSpel(dr, dt) {
+  const p = IN.p;
+  spelWalk(dt);
+  dr.t += dt;
+  // de deuren draaien open en dicht
+  for (const door of dr.doors) {
+    door.o += (door.target - door.o) * Math.min(1, dt * 9);
+    door.panel.setAttribute('transform', `translate(${door.hinge} 0) scale(${(1 - door.o * .9).toFixed(3)} 1) translate(${-door.hinge} 0)`);
+  }
+  for (const d of IN.taps) if (d === 'left' || d === 'right') { pickDemon(dr, d === 'left' ? -1 : 1); break; }
+  if (dr.phase === 'choose') {
+    // soms gluren de rode oogjes even onder de deur door
+    const bad = dr.doors.find(d => d.side === dr.bad);
+    const on = dr.t > dr.peek && dr.t < dr.peek + .45;
+    bad.eyes.setAttribute('opacity', on ? 1 : 0);
+    if (dr.t > dr.peek + 3.2) dr.peek = dr.t + rnd(.5, 1.5);
+  } else if (dr.phase === 'walk' && p.goX == null) {
+    const door = dr.doors.find(d => d.side === dr.choice);
+    door.target = 1;
+    dr.phase = 'open'; dr.t = 0;
+    if (dr.choice === dr.bad) {
+      p.scareT = 1.4; p.dir = -dr.choice;
+      setFace(IN.fig.f, true);
+      IN.falls++;
+      floatText('BOE!', door.x, FLOOR - 430);
+      toast(pick(['Daar zat de slechte demon! Getrold!', 'BOE! Verkeerde kant!', 'Oei, de demon!']));
+    } else {
+      dr.wins++; p.cheerT = 1.2;
+      floatText(pick(['Pfieuw!', 'Goed gekozen!', 'Veilig!']), door.x, FLOOR - 430);
+      puffs(door.x, FLOOR - 160, 1.3, 8, '#ffe066', lvlFx);
+    }
+  } else if (dr.phase === 'open') {
+    const door = dr.doors.find(d => d.side === dr.choice);
+    if (dr.choice === dr.bad && door.demon) {   // de demon springt naar voren
+      const u = clamp(dr.t / .35, 0, 1);
+      door.demon.setAttribute('transform', `translate(${(-door.side * 60 * u).toFixed(1)} 0) scale(${(.9 + u * .35).toFixed(2)})`);
+      if (dr.t > .3 && dr.t < .5 && p.goX == null) p.goX = dr.cx;
+    }
+    if (dr.t > 1.5) {
+      if (p.goX == null && dr.choice === dr.bad) p.goX = dr.cx;
+      setFace(IN.fig.f, false);
+      if (dr.wins >= DEMON_WINS) winDemon(dr);
+      else { p.goX = dr.cx; dr.phase = 'back'; }
+    }
+  } else if (dr.phase === 'back' && p.goX == null) { p.dir = 1; demonRound(dr); }
+}
+function winDemon(dr) {
+  dr.done = true; dr.active = false;
+  $('pTimer').hidden = true;
+  setBarrier(dr.barrier, true);
+  for (const door of dr.doors) door.target = 0;
+  endSpel();
+  IN.p.x = dr.cx;
+  toast('Je bent de demon steeds ontlopen! Het hek is open.');
+}
+
+// GERECHT: kies van tevoren ja of nee. Pas daarna zie je wat er onder de deksel zit
+// ja + lekker = smullen, nee + vies = gelukkig! Maar ja + vies moet je opeten, en nee + lekker is jammer
+const DISH_WINS = 3;
+const DISHES = [
+  { name: 'bosbessentaartje', good: true, draw(g) {
+    P(g, 'M-36 0 L-30 -26 H30 L36 0 Z', { fill: '#e8b06a', stroke: '#8d5524', 'stroke-width': 3 });
+    for (const [x, y] of [[-16, -32], [0, -36], [16, -32], [-8, -40], [8, -40], [0, -28]]) el('circle', { cx: x, cy: y, r: 7, fill: '#364fc7', stroke: '#1d1d1d', 'stroke-width': 1.5 }, g);
+  } },
+  { name: 'een bak noedels', good: true, draw(g) {
+    P(g, 'M-24 -20 q6 -16 12 0 q6 -16 12 0 q6 -16 12 0 q6 -16 12 0', { stroke: '#f2c14e', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' });
+    P(g, 'M-40 -22 Q-36 4 0 4 Q36 4 40 -22 Z', { fill: '#f783ac', stroke: '#c2255c', 'stroke-width': 3 });
+    P(g, 'M10 -24 L34 -66 M18 -22 L44 -60', { stroke: '#c08a4a', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  } },
+  { name: 'een ijsje', good: true, draw(g) {
+    P(g, 'M-14 -28 L0 6 L14 -28 Z', { fill: '#e8b06a', stroke: '#8d5524', 'stroke-width': 3 });
+    el('circle', { cx: -8, cy: -36, r: 14, fill: '#ffc9e3', stroke: '#e64980', 'stroke-width': 2.5 }, g);
+    el('circle', { cx: 9, cy: -38, r: 14, fill: '#d0bfff', stroke: '#7048e8', 'stroke-width': 2.5 }, g);
+    el('circle', { cx: 0, cy: -56, r: 13, fill: '#fff3bf', stroke: '#f08c00', 'stroke-width': 2.5 }, g);
+    el('circle', { cx: 0, cy: -72, r: 5, fill: '#e03131' }, g);
+  } },
+  { name: 'wormensoep', good: false, draw(g) {
+    P(g, 'M-42 -22 Q-38 6 0 6 Q38 6 42 -22 Z', { fill: '#94d82d', stroke: '#2b8a3e', 'stroke-width': 3 });
+    P(g, 'M-24 -24 q4 -16 10 -4 q6 10 10 -8 M6 -24 q6 -18 12 -2 q4 8 8 -6', { stroke: '#f783ac', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' });
+  } },
+  { name: 'een stinksok', good: false, draw(g) {
+    P(g, 'M-10 -60 H12 V-22 Q12 -4 -6 -4 H-30 Q-40 -4 -40 -14 Q-40 -24 -28 -24 H-10 Z', { fill: '#dee2e6', stroke: '#495057', 'stroke-width': 3 });
+    P(g, 'M-10 -52 H12 M-10 -44 H12', { stroke: '#e03131', 'stroke-width': 3 });
+    for (const [x, y] of [[-24, -14], [2, -30]]) el('circle', { cx: x, cy: y, r: 5, fill: '#868e96' }, g);
+  } },
+  { name: 'spruitjes', good: false, draw(g) {
+    for (const [x, y] of [[-22, -12], [0, -14], [22, -12], [-11, -30], [11, -30]]) {
+      el('circle', { cx: x, cy: y, r: 12, fill: '#74b816', stroke: '#2b8a3e', 'stroke-width': 2.5 }, g);
+      P(g, `M${x - 6} ${y - 2} q6 -6 12 0`, { stroke: '#2b8a3e', 'stroke-width': 2, fill: 'none' });
+    }
+  } },
+];
+BUILDERS.gerecht = function (L, bg, dyn, ox, w, ri) {
+  const cx = ox + w / 2;
+  // nee links en ja rechts, net als in de tekening, en je kunt erop tikken
+  const gr = { room: ri, ox, w, cx, startX: cx - 330, standX: cx - 170 };
+  for (const [word, side] of [['nee', -1], ['ja', 1]]) {
+    const x = cx + side * 520, sg = el('g', {}, dyn);
+    el('rect', { x: x - 100, y: 380, width: 200, height: 130, rx: 22, fill: '#fff', stroke: '#7048e8', 'stroke-width': 6, transform: `rotate(${side * 3} ${x} 445)` }, sg);
+    txt(sg, x, 452, word, 72, { fill: '#5f3dc4' });
+    P(sg, `M${x - 50} 484 q50 ${side * 10 - 8} 100 0`, { stroke: '#5f3dc4', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' });
+    drawArrow(el('g', { transform: `translate(${x} 548)` }, sg), side < 0 ? 'left' : 'right', 46, '#fff', 9);
+    tapZone(sg, () => pickDish(gr, side > 0));
+    gr[word] = sg;
+  }
+  // het meisje met het lange paarse haar houdt een dienblad vast
+  gr.hostX = cx + 200;
+  const host = hostGirl(dyn, gr.hostX, FLOOR, 3.2, { side: 1, top: '#ffd43b', shoe: '#f9b98c' });
+  applyPose(host.f, 0, 0, 72, -25);
+  gr.host = host;
+  const tray = el('g', { transform: `translate(${gr.hostX - 118} ${FLOOR - 128}) scale(.85)` }, dyn);
+  el('rect', { x: -90, y: -6, width: 180, height: 60, rx: 6, fill: '#c08a4a', stroke: '#8d5524', 'stroke-width': 5 }, tray);
+  P(tray, 'M-70 0 V48 M-40 0 V48 M-10 0 V48 M20 0 V48 M50 0 V48', { stroke: '#a0612b', 'stroke-width': 4 });
+  gr.dishG = el('g', { transform: 'translate(0 -6)' }, tray);
+  gr.smell = el('g', {}, tray);
+  gr.lid = el('g', {}, tray);
+  el('ellipse', { cx: 0, cy: -6, rx: 80, ry: 9, fill: '#868e96' }, gr.lid);
+  P(gr.lid, 'M-74 -8 Q-74 -96 0 -96 Q74 -96 74 -8 Z', { fill: '#ced4da', stroke: '#495057', 'stroke-width': 4 });
+  P(gr.lid, 'M-46 -30 Q-46 -70 -10 -80', { stroke: '#fff', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', opacity: .8 });
+  el('circle', { cx: 0, cy: -102, r: 10, fill: '#495057' }, gr.lid);
+  // de blauwe bessen op het deksel, uit de tekening
+  for (const [x, y] of [[-8, -112], [8, -112], [0, -120]]) el('circle', { cx: x, cy: y, r: 7, fill: '#364fc7' }, gr.lid);
+  gr.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(gr.barrier);
+  L.gerechten.push(gr);
+  resetGerecht(gr);
+};
+function resetGerecht(gr) {
+  Object.assign(gr, { active: false, done: false, wins: 0, phase: 'idle', t: 0, last: null });
+  gr.lid.setAttribute('transform', '');
+  gr.dishG.replaceChildren(); gr.smell.replaceChildren();
+  setBarrier(gr.barrier, false);
+}
+function dishRound(gr) {
+  let d;
+  do d = pick(DISHES); while (d === gr.last);
+  gr.dish = gr.last = d;
+  gr.dishG.replaceChildren(); gr.smell.replaceChildren();
+  d.draw(gr.dishG);
+  gr.lid.setAttribute('transform', '');
+  gr.phase = 'choose'; gr.t = 0; gr.sniff = rnd(1, 2.2);
+  showPTimer('goed gekozen', `${gr.wins}/${DISH_WINS}`, '', false);
+}
+function pickDish(gr, yes) {
+  if (IN.p.spel !== gr || gr.phase !== 'choose') return;
+  gr.yes = yes; gr.phase = 'lift'; gr.t = 0;
+  replay(yes ? gr.ja : gr.nee, 'cardshake');
+  gr.smell.replaceChildren();
+  floatText(yes ? 'Ja!' : 'Nee!', IN.p.x, IN.p.y - 250);
+}
+// heel even ruik je iets: hartjes bij iets lekkers, groene stinkwolkjes bij iets vies
+function dishSmell(gr) {
+  const g = el('g', { class: 'smell' }, gr.smell);
+  for (const dx of [-30, 0, 30]) {
+    if (gr.dish.good) drawHeart(g, dx, -112 - Math.abs(dx) * .3, 3, '#f06595');
+    else P(g, `M${dx} -100 q-8 -10 0 -20 q8 -10 0 -20`, { stroke: '#69db7c', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
+  }
+  setTimeout(() => g.remove(), 1300);
+}
+function updateGerechtSpel(gr, dt) {
+  const p = IN.p;
+  spelWalk(dt);
+  gr.t += dt;
+  for (const d of IN.taps) if (d === 'left' || d === 'right') { pickDish(gr, d === 'right'); break; }
+  if (gr.phase === 'choose') {
+    if (gr.t > gr.sniff) { dishSmell(gr); gr.sniff = gr.t + rnd(3.5, 5); }
+  } else if (gr.phase === 'lift') {
+    const u = clamp(gr.t / .5, 0, 1);
+    gr.lid.setAttribute('transform', `translate(${(70 * u).toFixed(1)} ${(-150 * u).toFixed(1)}) rotate(${(30 * u).toFixed(1)})`);
+    if (gr.t > .7) {
+      const d = gr.dish, good = gr.yes === d.good;
+      gr.phase = 'result'; gr.t = 0;
+      if (good) { gr.wins++; p.cheerT = 1.3; }
+      else { IN.falls++; p.scareT = 1.4; setFace(IN.fig.f, true); }
+      if (gr.yes && d.good) { floatText('Mmm, lekker!', p.x, p.y - 260); toast(`Smullen: ${d.name}!`); for (let i = 0; i < 4; i++) drawHeart(el('g', { class: 'floater', transform: `translate(${rnd(-60, 60).toFixed(0)} ${rnd(-300, -230).toFixed(0)})` }, el('g', { transform: `translate(${p.x} ${p.y})` }, lvlFx)), 0, 0, 4, '#f06595'); }
+      else if (gr.yes) { floatText('BAH!', p.x, p.y - 260); toast(`Bah! Je moet ${d.name} opeten. Getrold!`); puffs(p.x, p.y - 150, 1.2, 8, '#8ce99a', lvlFx); }
+      else if (d.good) { floatText('Jammer!', p.x, p.y - 260); toast(`Oh nee, het was ${d.name}! Dat mag je nu niet opeten.`); }
+      else { floatText('Pfieuw!', p.x, p.y - 260); toast(`Gelukkig! Het was ${d.name}.`); }
+      if (gr.yes) { gr.eatT = 0; }
+    }
+  } else if (gr.phase === 'result') {
+    if (gr.yes) gr.dishG.setAttribute('transform', `translate(0 -6) scale(${Math.max(0, 1 - gr.t * .9).toFixed(2)})`);
+    if (gr.t > 1.8) {
+      gr.dishG.setAttribute('transform', 'translate(0 -6)');
+      setFace(IN.fig.f, false);
+      if (gr.wins >= DISH_WINS) winGerecht(gr); else dishRound(gr);
+    }
+  }
+  // het meisje wiebelt een beetje met het dienblad
+  gr.host.g.setAttribute('transform', `translate(${gr.hostX} ${FLOOR}) scale(3.2) rotate(${(Math.sin(IN.t * 2) * 1.2).toFixed(2)})`);
+}
+function winGerecht(gr) {
+  gr.done = true; gr.active = false;
+  $('pTimer').hidden = true;
+  gr.lid.setAttribute('transform', '');
+  gr.dishG.replaceChildren();
+  setBarrier(gr.barrier, true);
+  endSpel();
+  toast('Drie keer goed gekozen! Het hek is open.');
+}
+
+// STEM: het meisje zingt een liedje van la's. Zing het zo goed mogelijk na (de microfoon luistert)
+// geen microfoon? Tik dan de la's na: ▲ hoog, ◀ of ▶ midden, ▼ laag
+const STEM_LEN = [3, 4, 5], STEM_PASS = 60;
+const LA_MIDI = [60, 64, 69], LA_DUR = .42, LA_GAP = .14;
+let audioCtx = null;
+function getAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx) { try { audioCtx = new AC(); } catch (e) { return null; } }
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+// een gezongen "laa": een zaagtand met trilling, door de klinkerfilters van een a, met een l ervoor
+function singLa(t0, midi, dur, bright = 1) {
+  const ac = getAudio();
+  if (!ac) return;
+  const f = 440 * 2 ** ((midi - 69) / 12);
+  const osc = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), amp = ac.createGain();
+  osc.type = 'sawtooth'; osc.frequency.setValueAtTime(f * .97, t0); osc.frequency.linearRampToValueAtTime(f, t0 + .06);
+  lfo.frequency.value = 5.6; lg.gain.value = f * .012;
+  lfo.connect(lg); lg.connect(osc.frequency);
+  amp.gain.setValueAtTime(0, t0); amp.gain.linearRampToValueAtTime(.9, t0 + .05);
+  amp.gain.setValueAtTime(.9, t0 + dur - .09); amp.gain.linearRampToValueAtTime(0, t0 + dur);
+  for (const [F, Q, gv] of [[820, 6, 1.6], [1180, 8, 1], [2800 * bright, 10, .5]]) {
+    const bp = ac.createBiquadFilter(), gg = ac.createGain();
+    bp.type = 'bandpass'; bp.Q.value = Q; gg.gain.value = gv;
+    bp.frequency.setValueAtTime(F, t0);
+    if (F === 820) { bp.frequency.setValueAtTime(330, t0); bp.frequency.linearRampToValueAtTime(820, t0 + .08); }
+    osc.connect(bp); bp.connect(gg); gg.connect(amp);
+  }
+  amp.connect(ac.destination);
+  osc.start(t0); lfo.start(t0); osc.stop(t0 + dur + .05); lfo.stop(t0 + dur + .05);
+}
+// de microfoon: toonhoogte zoeken met autocorrelatie
+const MIC = { stream: null, an: null, buf: null, asked: false, ok: false };
+async function micOn() {
+  if (MIC.ok) return true;
+  if (MIC.asked) return false;
+  MIC.asked = true;
+  const ac = getAudio();
+  if (!ac || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+  try {
+    MIC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
+  } catch (e) { return false; }
+  if (!IN.active) { micOff(); return false; }
+  MIC.an = ac.createAnalyser(); MIC.an.fftSize = 2048;
+  ac.createMediaStreamSource(MIC.stream).connect(MIC.an);
+  MIC.buf = new Float32Array(MIC.an.fftSize);
+  MIC.ok = true;
+  return true;
+}
+function micOff() {
+  if (IN.L) for (const st of IN.L.stemmen || []) stemQuiet(st);
+  if (MIC.stream) for (const t of MIC.stream.getTracks()) t.stop();
+  Object.assign(MIC, { stream: null, an: null, ok: false, asked: false });
+}
+function micPitch() {
+  if (!MIC.ok) return null;
+  const b = MIC.buf, n = b.length, sr = audioCtx.sampleRate;
+  MIC.an.getFloatTimeDomainData(b);
+  let rms = 0;
+  for (let i = 0; i < n; i++) rms += b[i] * b[i];
+  rms = Math.sqrt(rms / n);
+  if (rms < .012) return null;
+  const minL = Math.floor(sr / 1000), maxL = Math.min(Math.floor(sr / 75), n >> 1), W = n - maxL;
+  let best = -1, bestL = 0, prev = 1, rising = false;
+  let e0 = 0;
+  for (let i = 0; i < W; i++) e0 += b[i] * b[i];
+  for (let L = minL; L <= maxL; L++) {
+    let c = 0, e1 = 0;
+    for (let i = 0; i < W; i++) { c += b[i] * b[i + L]; e1 += b[i + L] * b[i + L]; }
+    const r = c / Math.sqrt(e0 * e1 + 1e-9);
+    if (r > prev) rising = true;
+    if (rising && r > best) { best = r; bestL = L; }
+    if (rising && best > .9 && r < best - .1) break;   // de eerste hoge top is de goede
+    prev = r;
+  }
+  if (best < .75 || !bestL) return null;
+  return 69 + 12 * Math.log2(sr / bestL / 440);
+}
+BUILDERS.stem = function (L, bg, dyn, ox, w, ri) {
+  const cx = ox + w / 2;
+  // het bord met de la's: paarse bolletjes zijn het liedje, de roze lijn is jouw stem
+  const bx0 = cx - 470, bx1 = cx + 150, by0 = 380, by1 = 600;
+  el('rect', { x: bx0 - 20, y: by0 - 20, width: bx1 - bx0 + 40, height: by1 - by0 + 40, rx: 20, fill: '#fff', stroke: '#5f3dc4', 'stroke-width': 6 }, bg);
+  for (let i = 0; i < 3; i++) {
+    const y = by1 - 30 - i * ((by1 - by0 - 60) / 2);
+    P(bg, `M${bx0} ${y} H${bx1}`, { stroke: '#e5dbff', 'stroke-width': 3, 'stroke-dasharray': '10 10' });
+    txt(bg, bx0 + 30, y + 10, ['▼', '◀▶', '▲'][i], 24, { fill: '#b197fc' });
+  }
+  const st = { room: ri, ox, w, cx, startX: cx - 330, standX: cx - 260, bx0: bx0 + 70, bx1, by0, by1,
+    notesG: el('g', {}, dyn), lineG: el('g', {}, dyn), scoreG: el('g', {}, dyn) };
+  // het zingende meisje met de microfoon
+  const host = hostGirl(dyn, cx + 330, FLOOR, 2.8, { side: 1, top: '#e64980', belt: '#3bc9db', pants: '#1c3f9e', shoe: '#1d1d1d' });
+  applyPose(host.f, 0, 0, 160, -30);
+  const mic = el('g', { transform: 'translate(0 17) rotate(180)' }, host.f.armL);
+  el('rect', { x: -2, y: -2, width: 4, height: 12, rx: 1.5, fill: '#212529' }, mic);
+  el('circle', { cx: 0, cy: -4, r: 4, fill: '#adb5bd', stroke: '#495057', 'stroke-width': 1 }, mic);
+  st.host = host;
+  st.lala = el('g', {}, dyn);
+  st.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(st.barrier);
+  L.stemmen.push(st);
+  resetStem(st);
+};
+function resetStem(st) {
+  stemQuiet(st);
+  Object.assign(st, { active: false, done: false, round: 0, phase: 'idle', t: 0, tune: null, track: [], taps: [] });
+  st.notesG.replaceChildren(); st.lineG.replaceChildren(); st.scoreG.replaceChildren(); st.lala.replaceChildren();
+  setFace(st.host.f, false);
+  setBarrier(st.barrier, false);
+}
+const laY = (st, m) => st.by1 - 30 - (m - LA_MIDI[0]) / (LA_MIDI[2] - LA_MIDI[0]) * (st.by1 - st.by0 - 60);
+function stemTuneLen(st) { return st.tune.length * (LA_DUR + LA_GAP); }
+function stemNoteX(st, i, n) { return st.bx0 + (i + .5) * (st.bx1 - st.bx0) / n; }
+function stemRound(st, again) {
+  stemQuiet(st);
+  if (!again) {
+    st.round++;
+    const n = STEM_LEN[st.round - 1];
+    do st.tune = Array.from({ length: n }, () => Math.floor(rnd(0, 3)));
+    while (new Set(st.tune).size < 2 || st.tune.some((v, i) => i > 1 && v === st.tune[i - 1] && v === st.tune[i - 2]));
+  }
+  st.notesG.replaceChildren(); st.lineG.replaceChildren(); st.scoreG.replaceChildren();
+  st.dots = st.tune.map((lv, i) => el('circle', { cx: stemNoteX(st, i, st.tune.length), cy: laY(st, LA_MIDI[lv]), r: 20, fill: '#9775fa', stroke: '#5f3dc4', 'stroke-width': 4, opacity: .25 }, st.notesG));
+  st.phase = 'sing'; st.t = -.5; st.sung = -1;
+  st.track = []; st.taps = []; st.heard = 0; st.quiet = 0;
+  const ac = getAudio();
+  if (ac) st.tune.forEach((lv, i) => singLa(ac.currentTime + .5 + i * (LA_DUR + LA_GAP), LA_MIDI[lv], LA_DUR));
+  showPTimer('liedje', `${st.round}/${STEM_LEN.length}`, '', false);
+}
+// jezelf terughoren: tijdens het nazingen neemt de microfoon je op
+function recStart(st) {
+  st.rec = null; st.recChunks = [];
+  if (!MIC.ok || !window.MediaRecorder) return;
+  try {
+    const r = new MediaRecorder(MIC.stream);
+    r.ondataavailable = e => { if (e.data && e.data.size) st.recChunks.push(e.data); };
+    r.start();
+    st.rec = r;
+  } catch (e) { st.rec = null; }
+}
+function recStop(st, done) {
+  const r = st.rec;
+  st.rec = null;
+  if (!r || r.state === 'inactive') { if (done) done(null); return; }
+  r.onstop = () => {
+    if (!done) return;
+    new Blob(st.recChunks, { type: r.mimeType }).arrayBuffer()
+      .then(ab => new Promise((ok, bad) => audioCtx.decodeAudioData(ab, ok, bad)))
+      .then(buf => done(buf), () => done(null));
+  };
+  try { r.stop(); } catch (e) { if (done) done(null); }
+}
+// opname en terugspelen stoppen
+function stemQuiet(st) {
+  if (st.rec) recStop(st);
+  if (st.playSrc) { try { st.playSrc.stop(); } catch (e) { /* was al klaar */ } st.playSrc = null; }
+}
+function stemPlayback(st, score) {
+  st.phase = 'playback'; st.t = 0; st.score = score; st.playT0 = null;
+  const t0 = st.track[0].t, t1 = st.track[st.track.length - 1].t;
+  st.marker = el('circle', { r: 15, fill: '#fff', stroke: '#f06595', 'stroke-width': 6, opacity: 0 }, st.lineG);
+  st.scoreG.replaceChildren();
+  txt(st.scoreG, st.cx + 330, FLOOR - 330, 'Zo klonk jij:', 48, WALL_TEXT);
+  recStop(st, buf => {
+    if (st.phase !== 'playback' || !IN.active) return;
+    if (!buf) { stemResult(st, score); return; }
+    const off = Math.max(0, t0 - .3), dur = Math.max(.3, Math.min(buf.duration - off, t1 - t0 + .8));
+    const src = audioCtx.createBufferSource(), gain = audioCtx.createGain();
+    src.buffer = buf; gain.gain.value = 1.6;
+    src.connect(gain); gain.connect(audioCtx.destination);
+    src.start(audioCtx.currentTime + .05, off, dur);
+    st.playSrc = src; st.playOff = off; st.playT0 = st.t + .05; st.playEnd = st.t + .05 + dur + .2;
+  });
+}
+function stemListen(st) {
+  st.phase = 'listen'; st.t = 0;
+  recStart(st);
+  st.youPath = P(st.lineG, 'M0 0', { stroke: '#f06595', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  toast(MIC.ok ? 'Jouw beurt! Zing het na, la la la!' : 'Jouw beurt! Tik de la\'s na: ▲ hoog, ◀ ▶ midden, ▼ laag.');
+}
+// hoe goed lijkt jouw lijn op het liedje? Hoe hoog je zingt maakt niet uit, het gaat om omhoog en omlaag
+function stemScore(st) {
+  const tr = st.track.map(q => q.m);
+  if (tr.length < 6) return null;
+  const sm = tr.map((_, i) => { const w = tr.slice(Math.max(0, i - 2), i + 3).sort((a, b) => a - b); return w[w.length >> 1]; });
+  const N = 40, U = Array.from({ length: N }, (_, i) => sm[Math.floor(i * sm.length / N)]);
+  const T = Array.from({ length: N }, (_, i) => LA_MIDI[st.tune[Math.floor(i * st.tune.length / N)]]);
+  const med = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
+  const mu = med(U), mt = med(T);
+  // de lijnen een beetje laten schuiven (DTW), want niemand zingt precies op tijd
+  const D = Array.from({ length: N + 1 }, () => Array(N + 1).fill(Infinity)), C = Array.from({ length: N + 1 }, () => Array(N + 1).fill(0));
+  D[0][0] = 0;
+  for (let i = 1; i <= N; i++) for (let j = Math.max(1, i - 8); j <= Math.min(N, i + 8); j++) {
+    const cost = Math.min(6, Math.abs((U[i - 1] - mu) - (T[j - 1] - mt)));
+    const opts = [[D[i - 1][j - 1], C[i - 1][j - 1]], [D[i - 1][j], C[i - 1][j]], [D[i][j - 1], C[i][j - 1]]].sort((a, b) => a[0] - b[0]);
+    D[i][j] = opts[0][0] + cost; C[i][j] = opts[0][1] + 1;
+  }
+  const dev = D[N][N] / C[N][N];
+  // steeds even hoog zingen telt niet: je stem moet ook omhoog en omlaag gaan
+  const spread = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length * .9)] - s[Math.floor(s.length * .1)]; };
+  const shape = clamp(spread(U) / (spread(T) * .6), .5, 1);
+  return clamp(Math.round((100 - dev * 17) * shape), 0, 100);
+}
+function stemResult(st, score) {
+  st.phase = 'result'; st.t = 0;
+  st.scoreG.replaceChildren();
+  const p = IN.p, pass = score >= STEM_PASS;
+  const stars = score >= 85 ? 3 : score >= 70 ? 2 : pass ? 1 : 0;
+  const sx = st.cx + 330, sy = FLOOR - 330;
+  txt(st.scoreG, sx, sy, `${score}% goed`, 56, WALL_TEXT);
+  for (let i = 0; i < 3; i++) P(st.scoreG, starD(sx - 60 + i * 60, sy + 45, 22, 9), { fill: i < stars ? '#fcc419' : '#e9ecef', stroke: '#495057', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  if (pass) { p.cheerT = 1.4; floatText(pick(['Mooi gezongen!', 'Net een popster!', 'Wauw!']), p.x, p.y - 260); }
+  else { IN.falls++; p.scareT = 1; floatText('Nog een keer!', p.x, p.y - 260); toast('Dat klonk nog niet hetzelfde. Luister goed, ze zingt het nog een keer.'); }
+  st.pass = pass;
+}
+function updateStemSpel(st, dt) {
+  const p = IN.p;
+  spelWalk(dt);
+  st.t += dt;
+  const n = st.tune ? st.tune.length : 0;
+  if (st.phase === 'wait') { if (st.t > 8) stemRound(st, false); return; }   // geen antwoord op de microfoonvraag: dan maar tikken
+  if (st.phase === 'sing') {
+    // het bolletje van de la die ze nu zingt licht op
+    const i = Math.floor(st.t / (LA_DUR + LA_GAP));
+    const on = i >= 0 && i < n && st.t - i * (LA_DUR + LA_GAP) < LA_DUR;
+    st.host.f.mouth.setAttribute('d', on ? SHOCK_MOUTH : HAPPY_MOUTH);
+    st.host.f.mouth.setAttribute('fill', on ? '#6b1f1f' : 'none');
+    if (on && i !== st.sung) {
+      st.sung = i;
+      st.dots[i].setAttribute('opacity', 1);
+      const t = txt(el('g', { class: 'floater' }, el('g', { transform: `translate(${st.cx + 290 + rnd(-30, 30)} ${FLOOR - 270})` }, lvlFx)), 0, 0, 'la', 46, { fill: '#7048e8', stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
+      setTimeout(() => t.parentNode.parentNode.remove(), 1300);
+    }
+    if (st.t > n * (LA_DUR + LA_GAP) + .2) stemListen(st);
+    return;
+  }
+  if (st.phase === 'listen') {
+    // tikken kan altijd: elke tik is een la
+    for (const d of IN.taps) {
+      const lv = d === 'up' ? 2 : d === 'down' ? 0 : 1;
+      st.taps.push(lv);
+      singLa(getAudio() ? audioCtx.currentTime : 0, LA_MIDI[lv] + 12, .3, 1.3);
+      el('circle', { cx: stemNoteX(st, st.taps.length - 1, n), cy: laY(st, LA_MIDI[lv]), r: 13, fill: '#f06595', stroke: '#a61e4d', 'stroke-width': 3 }, st.lineG);
+      p.singT = .3;
+      if (st.taps.length >= n) {
+        stemQuiet(st);
+        const right = st.taps.filter((v, i) => v === st.tune[i]).length;
+        stemResult(st, Math.round(right / n * 100) === 100 ? 100 : Math.round(right / n * 59));
+        return;
+      }
+    }
+    if (st.taps.length) return;
+    // zingen: de roze lijn tekent jouw stem
+    const m = micPitch();
+    if (m != null) {
+      st.heard += dt; st.quiet = 0; p.singT = .2;
+      if (!st.track.length) st.t0 = st.t;
+      st.track.push({ t: st.t, m });
+      // jouw eerste la komt op de hoogte van de eerste la van het liedje, de rest beweegt mee
+      const base = st.track[Math.min(2, st.track.length - 1)].m - LA_MIDI[st.tune[0]];
+      const span = stemTuneLen(st) * 1.15;
+      st.pts = st.track.map(q => ({ t: q.t, x: st.bx0 + clamp((q.t - st.t0) / span, 0, 1) * (st.bx1 - st.bx0), y: clamp(laY(st, q.m - base), st.by0 - 10, st.by1 + 10) }));
+      const d = st.pts.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' ');
+      st.youPath.setAttribute('d', d);
+    } else if (st.track.length) st.quiet += dt;
+    const long = st.track.length && st.t - st.t0 > stemTuneLen(st) * 1.6 + 1;
+    if ((st.heard > .35 && st.quiet > .9) || long) {
+      const score = stemScore(st);
+      if (score == null) { toast('Ik hoorde bijna niks. Zing nog eens!'); stemRound(st, true); }
+      else if (st.rec) stemPlayback(st, score);
+      else stemResult(st, score);
+    } else if (!st.track.length && st.t > (MIC.ok ? 7 : 12)) {
+      toast(MIC.ok ? 'Ik hoor niks. Zing het na, of tik de la\'s na met ▲ ◀ ▶ ▼.' : 'Tik de la\'s na: ▲ hoog, ◀ ▶ midden, ▼ laag.');
+      stemRound(st, true);
+    }
+    return;
+  }
+  if (st.phase === 'playback') {
+    // je hoort jezelf terug, en het bolletje loopt mee over jouw roze lijn
+    if (st.playT0 == null) { if (st.t > 3) { st.marker.remove(); stemResult(st, st.score); } return; }
+    const u = st.playOff + st.t - st.playT0;
+    let q = st.pts[0];
+    for (const r of st.pts) { if (r.t > u) break; q = r; }
+    st.marker.setAttribute('opacity', u >= st.pts[0].t - .05 ? 1 : 0);
+    st.marker.setAttribute('cx', q.x.toFixed(1)); st.marker.setAttribute('cy', q.y.toFixed(1));
+    p.singT = .2;
+    if (st.t > st.playEnd) { st.playSrc = null; st.marker.remove(); stemResult(st, st.score); }
+    return;
+  }
+  if (st.phase === 'result' && st.t > 2.2) {
+    st.scoreG.replaceChildren();
+    if (!st.pass) stemRound(st, true);
+    else if (st.round < STEM_LEN.length) stemRound(st, false);
+    else winStem(st);
+  }
+}
+function startStem(st) {
+  st.active = true; st.phase = 'wait'; st.t = 0;
+  startSpel(st, st.standX, st.cx - 80);
+  setPad4(true);
+  toast('Luister goed naar het liedje!');
+  // eerst de microfoon vragen, dan begint ze te zingen
+  micOn().then(() => { if (st.active && st.phase === 'wait') stemRound(st, false); });
+}
+function winStem(st) {
+  st.done = true; st.active = false;
+  $('pTimer').hidden = true;
+  setBarrier(st.barrier, true);
+  setPad4(false);
+  micOff();
+  endSpel();
+  st.host.f.mouth.setAttribute('d', HAPPY_MOUTH); st.host.f.mouth.setAttribute('fill', 'none');
+  toast('Wat een mooie stem! Het hek is open.');
+}
+
+function updateKpopRooms(dt) {
+  const p = IN.p;
+  updateNoedels(dt);
+  if (p.mode === 'normal' && p.onGround) {
+    for (const dr of IN.L.demons) if (!dr.active && !dr.done && Math.abs(p.x - dr.startX) < 60) {
+      dr.active = true; startSpel(dr, p.x, dr.cx); p.goX = dr.cx; demonRound(dr);
+      toast('Achter één deur zit de slechte demon. Kies met ◀ of ▶!');
+    }
+    for (const gr of IN.L.gerechten) if (!gr.active && !gr.done && Math.abs(p.x - gr.startX) < 60) {
+      gr.active = true; startSpel(gr, p.x, gr.cx); p.goX = gr.standX; dishRound(gr);
+      toast('Wil je het eten? Kies eerst: ◀ nee of ja ▶. Pas daarna zie je wat het is!');
+    }
+    for (const st of IN.L.stemmen) if (!st.active && !st.done && Math.abs(p.x - st.startX) < 60) startStem(st);
+  }
+  if (p.mode !== 'spel') return;
+  if (IN.L.demons.includes(p.spel)) updateDemonSpel(p.spel, dt);
+  else if (IN.L.gerechten.includes(p.spel)) updateGerechtSpel(p.spel, dt);
+  else if (IN.L.stemmen.includes(p.spel)) updateStemSpel(p.spel, dt);
+}
+
 /* ---------- toverhek: dicht tot je de kamer hebt opgelost ---------- */
 function makeBarrier(dyn, x) {
   const g = el('g', {}, dyn);
@@ -4039,7 +4834,7 @@ function spiderHit(p) {
 
 function buildLevel(h) {
   lvlBg.replaceChildren(); lvlDyn.replaceChildren(); lvlFx.replaceChildren(); lvlFront.replaceChildren();
-  const L = { pits: [], balls: [], tramps: [], planks: [], ropes: [], spiders: [], swings: [], scissors: [], hats: [], girls: [], potions: [], prooms: [], fris: [], scheet: [], teken: [], mazes: [], dansen: [], barriers: [], checkpoints: [{ x: 300, room: -1 }], rooms: [] };
+  const L = { pits: [], balls: [], tramps: [], planks: [], ropes: [], spiders: [], swings: [], scissors: [], hats: [], girls: [], potions: [], prooms: [], fris: [], scheet: [], teken: [], mazes: [], dansen: [], noedels: [], demons: [], gerechten: [], stemmen: [], barriers: [], checkpoints: [{ x: 300, room: -1 }], rooms: [] };
   const START_W = 800, END_W = 1000;
   L.width = START_W + h.rooms.reduce((a, k) => a + ROOMS[k].width, 0) + END_W;
   drawShell(lvlBg, L.width, h.wall);
@@ -4117,6 +4912,7 @@ function enterHouse(id) {
   if (!h || !h.rooms.length) return;
   select(null);
   IN.active = true; IN.h = h;
+  if (h.rooms.includes('stem')) getAudio();   // geluid mag alleen beginnen na een klik
   try { history.pushState({ inside: true }, ''); } catch (e) { /* file:// mag soms geen history */ }
   document.body.classList.add('inside-mode');
   $('inside').hidden = false;
@@ -4140,6 +4936,7 @@ function closeHouse() {
   IN.active = false;
   keys.left = keys.right = keys.jump = false;
   $('inside').hidden = true; $('finish').hidden = true; $('balance').hidden = true; $('pTimer').hidden = true;
+  micOff();
   document.body.classList.remove('inside-mode');
   lvlBg.replaceChildren(); lvlDyn.replaceChildren(); lvlPlayer.replaceChildren(); lvlFx.replaceChildren(); lvlFront.replaceChildren();
   updateUI();
@@ -4174,6 +4971,10 @@ function resetPlanks(fromRoom = -1) {
   for (const tk of L.teken) if (tk.room >= fromRoom) resetTeken(tk, fromRoom < 0);
   for (const mz of L.mazes) if (mz.room >= fromRoom) resetMaze(mz);
   for (const ds of L.dansen) if (ds.room >= fromRoom) resetDans(ds);
+  for (const nr of L.noedels) if (nr.room >= fromRoom) resetNoedels(nr);
+  for (const dr of L.demons) if (dr.room >= fromRoom) resetDemon(dr);
+  for (const gr of L.gerechten) if (gr.room >= fromRoom) resetGerecht(gr);
+  for (const st of L.stemmen) if (st.room >= fromRoom) resetStem(st);
   for (const s of IN.L.planks) { s.state = 'ok'; s.dy = 0; s.vy = 0; s.rot = 0; s.g.removeAttribute('transform'); s.g.removeAttribute('opacity'); }
   for (const s of IN.L.swings) { s.cut = false; s.boarded = false; s.timer = 0; s.rot = 0; }
   for (const sc of IN.L.scissors) { sc.state = 'idle'; sc.bub.replaceChildren(); }
@@ -4256,6 +5057,9 @@ function die(kind = 'slijm', extra) {
   } else if (kind === 'pan') {
     p.deadT = 1.6; p.panPot = extra; p.panFrom = { x: p.x, y: p.y }; p.splashed = false;
     toast('Blub! Je zit in de toverpan!');
+  } else if (kind === 'tijd' && extra === 'noedels') {
+    p.deadT = 1.4;
+    $('pTimer').hidden = true;
   } else if (kind === 'tijd' && extra === 'fris') {
     p.deadT = 1.4;
     $('pTimer').hidden = true;
@@ -4417,6 +5221,25 @@ function renderPlayer(dt) {
       applyPose(f, 0, 0, f.armBase, -f.armBase);
       lift = -Math.abs(Math.sin(t * 4)) * 4;
     }
+  } else if (p.mode === 'spel') {
+    if (p.walkT > 0) {
+      p.phase += dt * 12;
+      const s2 = Math.sin(p.phase) * 28;
+      applyPose(f, s2, -s2, f.armBase - s2 * .5, -f.armBase - s2 * .5);
+      lift = -Math.abs(Math.sin(p.phase)) * 3;
+    } else if (p.scareT > 0) {
+      const wv = Math.sin(IN.t * 22) * 22;
+      applyPose(f, 10, -10, 150 + wv, -150 + wv);
+    } else if (p.cheerT > 0) {
+      applyPose(f, 0, 0, 155, -155);
+      lift = -Math.abs(Math.sin(IN.t * 7)) * 24;
+    } else if (p.singT > 0) {
+      applyPose(f, 0, 0, 110, -110);
+      lift = -Math.abs(Math.sin(IN.t * 9)) * 6;
+    } else {
+      applyPose(f, 0, 0, f.armBase, -f.armBase);
+      lift = -Math.abs(Math.sin(IN.t * 3)) * 3;
+    }
   } else if (p.mode === 'fartfly') {
     if (p.fly.t < p.fly.rumble) { applyPose(f, 6, -6, 150, -150); lift = rnd(-3, 3); }
     else applyPose(f, 45, 62, -125, -110);   // als een superheld op een scheetwolk
@@ -4503,6 +5326,7 @@ function updateInside(dt) {
   updateTeken(dt);
   updateMazes(dt);
   updateDansen(dt);
+  updateKpopRooms(dt);
   IN.taps.length = 0;
   for (const r of L.ropes) {
     const on = IN.p.mode === 'rope' && IN.p.rope === r;
@@ -4525,7 +5349,8 @@ function updateInside(dt) {
   if (IN.falls !== IN.fallsShown) { IN.fallsShown = IN.falls; $('inFalls').textContent = IN.falls; }
   // camera
   // op de drol kijk je naar achteren, daar komen de poepjes vandaan
-  const target = clamp(P_.x - IN.vw * (P_.mode === 'scheet' ? 0.7 : 0.4), -60, Math.max(-60, L.width - IN.vw + 60));
+  // bij een kies-spelletje staat de camera stil in het midden van de kamer
+  const target = clamp(P_.focusX != null ? P_.focusX - IN.vw / 2 : P_.x - IN.vw * (P_.mode === 'scheet' ? 0.7 : 0.4), -60, Math.max(-60, L.width - IN.vw + 60));
   IN.camX = IN.camX == null ? target : IN.camX + (target - IN.camX) * Math.min(1, dt * 5);
   const dpr = devicePixelRatio || 1;
   const tx = Math.round(-(IN.camX + VB_PAD) * IN.scale * dpr) / dpr;
@@ -4575,7 +5400,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
   });
 }
 
-if (location.search.includes('debug')) window.__trol = { enterHouse, IN, keys, LOOKS, applyPose, el, inSvg, VB_PAD, FLOOR, DIRS, get state() { return state; } };
+if (location.search.includes('debug')) window.__trol = { enterHouse, select, IN, keys, LOOKS, applyPose, el, inSvg, VB_PAD, FLOOR, DIRS, get state() { return state; } };
 
 /* ---------- Vastzitwereld: kettingen tussen de huisjes, en het meisje dat nergens aan vastzit ---------- */
 const VAST = { sig: '', bridges: [], girl: null };

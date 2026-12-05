@@ -40,7 +40,8 @@ Na de eerste keer werkt het ook zonder internet.
   De zeldzame bezoeker met de paraplu mag in alle werelden komen.
 - **Binnen:** koop kamers voor een huis en loop zelf het parcours door.
   Gebruik ← → om te lopen en ↑ of spatie om te springen. Op een telefoon verschijnen knoppen.
-  In het doolhof en bij het dansen gebruik je alle vier de pijltjes (op een telefoon komt er een ▼-knop bij).
+  In het doolhof, bij het dansen en bij het zingen gebruik je alle vier de pijltjes (op een telefoon komt er een ▼-knop bij).
+  In de kamers Demon en Gerecht kies je met ◀ en ▶, of je tikt op de deur of het bordje.
 
 ## Kamers
 
@@ -60,6 +61,10 @@ Na de eerste keer werkt het ook zonder internet.
 | Tekenen | 0 $ | met je muis of vinger een zuurstok-weg over het slijm tekenen (de inkt is beperkt, wissen mag), via de trampoline naar het rode sterrensnoepje op de richel springen |
 | Doolhof | 0 $ | elke keer een nieuw doolhof: loop met de pijltjes, pak de 3 snoepjes en vind dan de uitgang |
 | Dansen | 2 $ | tik de pijltjes na in de goede volgorde (het ritme maakt niet uit); 3 dansjes van 4, 5 en 6 pijltjes, fout = dat dansje opnieuw |
+| Noedels | 5 $ | 22 seconden lang vallen er noedelbekers uit het plafond: vang er minstens 10 (dan gaat het hek open) en zoveel mogelijk; de meter met jouw poppetje loopt op naar het smileytje bij 20 |
+| Demon | 6 $ | je staat op een rooster boven het vuur tussen twee deuren; achter één deur zit de slechte demon met zijn zwaard. Kies 3 keer de goede kant (tip: bij de demon gluren soms twee rode oogjes onder de deur door) |
+| Gerecht | 4 $ | het meisje met het lange paarse haar houdt een dienblad met een deksel vast. Kies eerst ja of nee, dan gaat het deksel eraf: ja en iets lekkers = smullen, nee en iets vies = gelukkig. Ja en iets vies moet je opeten, nee en iets lekkers is jammer. 3 keer goed kiezen (tip: soms ruik je hartjes of stinkwolkjes) |
+| Stem | 8 $ | het meisje met de microfoon zingt een liedje van la's (3, 4 en dan 5); zing het na en de microfoon luistert. Daarna hoor je jezelf terug, terwijl een bolletje over jouw roze lijn loopt. Het gaat om omhoog en omlaag, niet om hoe hoog je stem is; vanaf 60% goed mag je door. Geen microfoon? Tik de la's na: ▲ hoog, ◀ of ▶ midden, ▼ laag |
 | Scheten | 15 $ | op de grote drol zitten en zo snel mogelijk op spatie of 💨 drukken: elke scheet blaast de vliegende poepjes terug, jaag er 12 weg |
 
 ## Tekeningen
@@ -76,6 +81,7 @@ Na de eerste keer werkt het ook zonder internet.
 - `personen-schets4-vastzitwereld.jpg`: de bezoekers van de Vastzitwereld (ligt op zijn kant)
 - `wereld-huis-schets6(kpopwereld).jpg`: de K-popwereld met de K-poptoren (ligt op zijn kop)
 - `personen-schets5-kpopwereld.jpg`: de bezoekers van de K-popwereld (ligt op zijn kop)
+- `kamers-schets6(kpopwereld).jpg`: de kamers Noedels, Demon, Gerecht en Stem (ligt op zijn kop)
 
 ## Nieuwe versie uitbrengen
 
