@@ -18,13 +18,21 @@ Na de eerste keer werkt het ook zonder internet.
   (lucht van blauw krijt, bruine grond, vallende poepjes, bloemen met een gezichtje en WC-huizen met oogjes,
   blauw water en een poppetje in de wc) en **Snoepland** (paarse krijtlucht met pluizige wolkjes en een
   pepermuntzon, grond van roze suikerspin, ronde roze snoephuisjes met een gezichtje, glazuur, een kersje,
-  zwaaiende armpjes en een lollieboom). Elke wereld heeft zijn eigen huizen.
+  zwaaiende armpjes en een lollieboom) en de **Vastzitwereld** (lucht van paars en blauw krijt, wolkjes en
+  vogeltjes aan een touwtje, witte puntdakhuisjes met een paarse of blauwe rand, een gezichtje en een rokende
+  schoorsteen). In de Vastzitwereld zit iedereen aan elkaar vast: de huisjes komen altijd in paren van twee
+  (een paars en een blauw), met een korte ketting ertussen. Alleen het blonde meisje met de paarse jurk zit nergens
+  aan vast: zij balanceert over de kettingen, gaat erop zitten en springt van het ene huizenpaar naar het andere. Wie getrold wordt,
+  krijgt een ketting om zich heen en zit even vast. Elke wereld heeft zijn eigen huizen.
 - **Bezoekers:** in de Trolwereld lopen het blonde meisje, het regenboogmeisje en de jongen met het tasje;
   in de Heksenwereld het heksje, de hond en de kat (alle drie met een heksenhoed);
   in de WC Poepier Wereld het meisje, de jongen, de ballerina, de hond, de kat en de drolletjemeneer
   (de meisjes, de hond en de kat dragen een haarband met een poepje erop);
-  in Snoepland voorlopig dezelfde bezoekers als in de Trolwereld.
-  De zeldzame bezoeker met de paraplu mag in allebei de werelden komen.
+  in Snoepland voorlopig dezelfde bezoekers als in de Trolwereld;
+  in de Vastzitwereld de tweeling (elk met een vlecht; hun blauwe en paarse paardenstaarten zijn in elkaar gedraaid, met een hartje erboven),
+  het kattenpaar (een paarse en een blauwe streepjeskat, rug aan rug, met hun staarten in een knoopje en een hartje erboven) en de bruine kat
+  zonder maatje, die opgesloten zit in een kooitje op wieltjes.
+  De zeldzame bezoeker met de paraplu mag in alle werelden komen.
 - **Binnen:** koop kamers voor een huis en loop zelf het parcours door.
   Gebruik ← → om te lopen en ↑ of spatie om te springen. Op een telefoon verschijnen knoppen.
   In het doolhof en bij het dansen gebruik je alle vier de pijltjes (op een telefoon komt er een ▼-knop bij).
@@ -59,6 +67,8 @@ Na de eerste keer werkt het ook zonder internet.
 - `wereld-hus-schets3(wcpoepeiwereld).jpg`: de WC Poepier Wereld met het WC-huis nummer 68 (ligt op zijn kant)
 - `personen-schets-3-poepjeswereld.jpg`: de bezoekers van de WC Poepier Wereld (ligt op zijn kant)
 - `wereld-huis-schets-schets4(snoepwereld).jpg`: Snoepland met het snoephuisje nummer 68 en de lollieboom (ligt op zijn kant)
+- `wereld-huis-schets5(vastzitwereld).jpg`: de Vastzitwereld met twee huisjes aan een ketting en het meisje dat er niet aan vastzit (ligt op zijn kant)
+- `personen-schets4-vastzitwereld.jpg`: de bezoekers van de Vastzitwereld (ligt op zijn kant)
 
 ## Nieuwe versie uitbrengen
 

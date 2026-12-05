@@ -41,10 +41,11 @@ input{-webkit-user-select:text;user-select:text}
 #bg{position:fixed;inset:0;width:100%;height:100%;display:block}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 #scene.flat .scenery{display:none}
-#scene:not([data-world="trol"]) .w-trol, #scene:not([data-world="heks"]) .w-heks, #scene:not([data-world="wc"]) .w-wc, #scene:not([data-world="snoep"]) .w-snoep{display:none}
+#scene:not([data-world="trol"]) .w-trol, #scene:not([data-world="heks"]) .w-heks, #scene:not([data-world="wc"]) .w-wc, #scene:not([data-world="snoep"]) .w-snoep, #scene:not([data-world="vast"]) .w-vast{display:none}
 body[data-world="heks"]{background:#cfe6fb}
 body[data-world="wc"]{background:#bfe6fa}
 body[data-world="snoep"]{background:#ddd0ff}
+body[data-world="vast"]{background:#d9ddff}
 .top-left{display:flex;flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none}
 .worlds{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
 .world-btn{font:inherit;font-size:18px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:3px 12px 5px 8px;cursor:pointer;
@@ -231,6 +232,13 @@ body.touch-ui .in-hint{display:none}
 .armwave{transform-box:view-box;transform-origin:162px 168px;animation:armwave .9s ease-in-out infinite alternate}
 @keyframes armwave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 @media (prefers-reduced-motion:reduce){.lolly,.mint,.armwave{animation:none}}
+/* Vastzitwereld */
+.twinheart{animation:twinheart 1.6s ease-in-out infinite alternate}
+@keyframes twinheart{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
+@media (prefers-reduced-motion:reduce){.twinheart{animation:none}}
+.vastsmoke{transform-box:fill-box;transform-origin:center;animation:smoke 2.4s ease-out infinite}
+@keyframes smoke{0%{transform:translate(0,6px) scale(.4);opacity:0}25%{opacity:.95}100%{transform:translate(7px,-30px) scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.vastsmoke{animation:none;opacity:0}}
 /* kamers Tekenen, Doolhof en Dansen */
 .erase{position:fixed;left:50%;top:138px;transform:translateX(-50%);z-index:2;cursor:pointer;font:inherit;font-size:18px;color:var(--ink)}
 .touch div{align-items:flex-end}
@@ -641,6 +649,96 @@ body.pad4 .touch .dnbtn{display:block}
       <circle cx="40" cy="62" r="28" fill="#ffe8d6"/><circle cx="78" cy="42" r="36" fill="#ffe8d6"/><circle cx="122" cy="38" r="40" fill="#ffe8d6"/><circle cx="162" cy="56" r="30" fill="#ffe8d6"/><circle cx="100" cy="70" r="30" fill="#ffe8d6"/>
       <circle cx="70" cy="34" r="12" fill="#fff6ef"/><circle cx="118" cy="26" r="13" fill="#fff6ef"/><circle cx="150" cy="48" r="8" fill="#fff6ef"/>
       <path d="M86 52 q10 -10 22 0 M120 54 q8 -9 18 0" stroke="#f4a26b" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    <!-- ======== HET VASTZITHUIS (naar de schets van de Vastzitwereld) ======== -->
+    <symbol id="vastHouse" viewBox="0 0 200 200" overflow="visible">
+      <!-- de muur: wit papier met een stift-rand, rechts ingekleurd -->
+      <path d="M42 101 L158 99 L159 196 L41 196 Z" style="fill:var(--roof);stroke:var(--wall)" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M126 100 L157.5 99.5 L158.5 194.5 L128 194.5 Z" fill="url(#hatchVastShade)"/>
+      <!-- schoorsteen met rookwolkjes -->
+      <circle class="vastsmoke" cx="125" cy="12" r="6" fill="#e5dbff" stroke="#b197fc" stroke-width="1.4"/>
+      <circle class="vastsmoke" style="animation-delay:-.8s" cx="125" cy="12" r="6" fill="#e7f0ff" stroke="#91a7ff" stroke-width="1.4"/>
+      <circle class="vastsmoke" style="animation-delay:-1.6s" cx="125" cy="12" r="6" fill="#e5dbff" stroke="#b197fc" stroke-width="1.4"/>
+      <path d="M117 62 L117 30 Q117 21 124.5 21 Q132 21 132 30 L132 78 Z" style="fill:var(--wall);stroke:var(--wall)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M121 28 Q123 25 126 25" stroke="rgba(255,255,255,.45)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- het puntdak met een gezichtje -->
+      <path d="M32 102 L100 19 L168 100 Z" style="fill:var(--roof);stroke:var(--wall)" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M32 102 L100 19 L168 100 Z" fill="url(#hatchVastRoof)"/>
+      <path d="M82 68 q5 -6.5 10 0 M108 68 q5 -6.5 10 0" stroke="#1d1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="80" cy="77" rx="5.5" ry="3" fill="#f783ac" opacity=".45"/><ellipse cx="120" cy="77" rx="5.5" ry="3" fill="#f783ac" opacity=".45"/>
+      <path d="M93 78 q7 6 14 0" stroke="#1d1d1d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <!-- de haakjes waar de kettingen aan vastzitten -->
+      <rect x="40" y="104" width="6" height="12" rx="1.5" style="fill:var(--wall)"/>
+      <circle cx="37" cy="110" r="5.5" fill="none" style="stroke:var(--wall)" stroke-width="3"/>
+      <rect x="154" y="104" width="6" height="12" rx="1.5" style="fill:var(--wall)"/>
+      <circle cx="163" cy="110" r="5.5" fill="none" style="stroke:var(--wall)" stroke-width="3"/>
+      <!-- het krullerige bordje aan een haak, met het huisnummer -->
+      <path d="M92 119 H101 M101 112 V127" style="stroke:var(--wall)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M56 128 Q48 128 50 121 Q48 112 57 113 Q60 106 69 109 Q76 104 83 109 Q92 108 91 116 Q96 122 89 127 Q84 131 77 128 Q70 132 63 128 Q60 130 56 128 Z" style="fill:var(--wall);stroke:var(--wall)" stroke-width="1.5" stroke-linejoin="round"/>
+      <ellipse cx="71" cy="119.5" rx="12" ry="7.5" fill="#fff"/>
+      <!-- deur met knop en een dicht raampje, zoals in de tekening -->
+      <rect x="58" y="140" width="28" height="56" rx="2" style="fill:var(--door);stroke:var(--wall)" stroke-width="3"/>
+      <circle cx="64" cy="166" r="3.2" style="fill:var(--wall)"/>
+      <rect x="108" y="146" width="14" height="14" rx="1.5" style="fill:var(--wall)"/>
+      <path d="M111 149 h4" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-linecap="round"/>
+      <!-- blauw en paars krabbelgras -->
+      <path d="M138 196 l3 -13 l3 11 l3 -16 l3 14 l3 -12 l3 13 l3 -17 l3 15 l3 -11 l3 10 l3 -14 l3 13 l3 -9 l3 8" stroke="#1c5fd0" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M146 196 l3 -9 l3 8 l3 -12 l3 11 l3 -10 l3 9 l3 -13 l3 12" stroke="#7048e8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>
+      <path d="M30 196 l3 -8 l3 7 l3 -11 l3 10 l3 -7 l3 7" stroke="#1c5fd0" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+
+    <!-- Vastzitwereld: lucht met paarse en blauwe krijtstrepen, grond met krabbelgras -->
+    <linearGradient id="vastSkyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-600" x2="0" y2="380">
+      <stop offset="0" stop-color="#7f8ff0"/><stop offset=".55" stop-color="#bcc3ff"/><stop offset="1" stop-color="#f5f2ff"/>
+    </linearGradient>
+    <linearGradient id="vastGroundGrad" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="0" y2="1100">
+      <stop offset="0" stop-color="#f1efff"/><stop offset=".5" stop-color="#e0e3ff"/><stop offset="1" stop-color="#c6ccf8"/>
+    </linearGradient>
+    <pattern id="hatchVastP" width="70" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(58)">
+      <path d="M0 8 Q35 3 70 9 M6 30 Q40 25 66 31" stroke="rgba(112,72,232,.28)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatchVastB" width="90" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(50)">
+      <path d="M8 18 Q45 13 86 19" stroke="rgba(28,95,208,.24)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatchVastGround" width="80" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+      <path d="M4 12 Q22 8 40 13 M44 32 Q60 28 76 33" stroke="rgba(112,72,232,.12)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M30 24 Q46 20 62 25" stroke="rgba(28,95,208,.1)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatchVastShade" width="7" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M3.5 0 V30" stroke="rgba(54,79,199,.32)" stroke-width="3.2"/>
+    </pattern>
+    <pattern id="hatchVastRoof" width="12" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <path d="M6 0 V30" stroke="rgba(112,72,232,.07)" stroke-width="4"/>
+    </pattern>
+    <g id="farVastP"><rect x="5" y="-49" width="6" height="14" rx="3" fill="#7048e8"/><path d="M-16 0 V-26 H16 V0 Z" fill="#f6f4ff" stroke="#7048e8" stroke-width="2.2"/><path d="M-19 -25 L0 -50 L19 -25 Z" fill="#f6f4ff" stroke="#7048e8" stroke-width="2.2" stroke-linejoin="round"/><rect x="-9" y="-13" width="7" height="13" fill="#7048e8"/><rect x="4" y="-14" width="5" height="5" fill="#7048e8"/><path d="M-5 -34 q1.5 -2 3 0 M2 -34 q1.5 -2 3 0" stroke="#1d1d1d" stroke-width="1.2" fill="none"/></g>
+    <g id="farVastB"><rect x="5" y="-49" width="6" height="14" rx="3" fill="#1c5fd0"/><path d="M-16 0 V-26 H16 V0 Z" fill="#f2f6ff" stroke="#1c5fd0" stroke-width="2.2"/><path d="M-19 -25 L0 -50 L19 -25 Z" fill="#f2f6ff" stroke="#1c5fd0" stroke-width="2.2" stroke-linejoin="round"/><rect x="-9" y="-13" width="7" height="13" fill="#1c5fd0"/><rect x="4" y="-14" width="5" height="5" fill="#1c5fd0"/><path d="M-5 -34 q1.5 -2 3 0 M2 -34 q1.5 -2 3 0" stroke="#1d1d1d" stroke-width="1.2" fill="none"/></g>
+    <g id="scribbleBlue"><path d="M-10 0 l3 -11 l3 9 l3 -13 l3 12 l3 -10 l3 9" stroke="#1c5fd0" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/></g>
+    <g id="scribblePurple"><path d="M-8 0 l3 -9 l3 8 l3 -12 l3 11 l3 -8" stroke="#7048e8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".65"/></g>
+    <g id="daisyChain"><path d="M-40 0 Q-20 6 0 4 Q20 2 40 -2" stroke="#5c940d" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-36.2" cy="-1.8" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-39.1" cy="0.9" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-42.9" cy="-0.3" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-43.8" cy="-4.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-40.9" cy="-6.9" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-37.1" cy="-5.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-40" cy="-3" r="2.4" fill="#fcc419"/><circle cx="-16.2" cy="1.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-19.1" cy="4.4" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-22.9" cy="3.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-23.8" cy="-0.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-20.9" cy="-3.4" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-17.1" cy="-2.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-20" cy="0.5" r="2.4" fill="#fcc419"/><circle cx="3.8" cy="2.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="0.9" cy="4.9" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-2.9" cy="3.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-3.8" cy="-0.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="-0.9" cy="-2.9" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="2.9" cy="-1.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="0" cy="1" r="2.4" fill="#fcc419"/><circle cx="23.8" cy="0.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="20.9" cy="2.9" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="17.1" cy="1.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="16.2" cy="-2.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="19.1" cy="-4.9" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="22.9" cy="-3.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="20" cy="-1" r="2.4" fill="#fcc419"/><circle cx="43.8" cy="-3.8" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="40.9" cy="-1.1" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="37.1" cy="-2.3" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="36.2" cy="-6.2" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="39.1" cy="-8.9" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="42.9" cy="-7.7" r="3.1" fill="#fff" stroke="#b9b6e6" stroke-width=".7"/><circle cx="40" cy="-5" r="2.4" fill="#fcc419"/></g>
+    <!-- twee bloemetjes die elkaars hand vasthouden -->
+    <g id="flowerPair">
+      <path d="M-8 0 Q-10 -12 -7 -24 M8 0 Q10 -12 7 -24" stroke="#2f9e44" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M-8.5 -11 Q-4 -16 0 -14 Q4 -16 8.5 -11" stroke="#2f9e44" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="-14" r="2.2" fill="#40c057"/>
+      <g transform="translate(-7 -28)"><circle cy="-5" r="4" fill="#9775fa"/><circle cx="5" r="4" fill="#9775fa"/><circle cy="5" r="4" fill="#9775fa"/><circle cx="-5" r="4" fill="#9775fa"/><circle r="3" fill="#ffe066"/></g>
+      <g transform="translate(7 -28)"><circle cy="-5" r="4" fill="#4dabf7"/><circle cx="5" r="4" fill="#4dabf7"/><circle cy="5" r="4" fill="#4dabf7"/><circle cx="-5" r="4" fill="#4dabf7"/><circle r="3" fill="#ffe066"/></g>
+    </g>
+    <!-- drie ballonnen die aan elkaar vastgeknoopt zijn -->
+    <g id="balloonBunch">
+      <path d="M0 0 V-9" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 -8 Q-8 -24 -11 -38 M0 -8 Q1 -28 0 -46 M0 -8 Q8 -22 11 -36" stroke="#495057" stroke-width="1.2" fill="none"/>
+      <circle cx="0" cy="-8" r="2" fill="#e8590c"/>
+      <ellipse cx="-11" cy="-47" rx="8" ry="10" fill="#9775fa" stroke="#6741d9" stroke-width="1.2"/>
+      <ellipse cx="11" cy="-45" rx="8" ry="10" fill="#f783ac" stroke="#d6336c" stroke-width="1.2"/>
+      <ellipse cx="0" cy="-56" rx="8.5" ry="10.5" fill="#4dabf7" stroke="#1971c2" stroke-width="1.2"/>
+      <ellipse cx="-3" cy="-60" rx="2.2" ry="3.4" fill="#fff" opacity=".6"/>
+    </g>
+    <!-- een wolkje met een gezichtje -->
+    <g id="vastCloud">
+      <path d="M-50 14 Q-66 14 -60 0 Q-56 -12 -40 -8 Q-34 -28 -10 -24 Q6 -38 26 -22 Q50 -26 52 -4 Q68 0 60 12 Q56 18 44 16 Z" fill="#fff" stroke="#a5b4fc" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-14 -2 q4 -4.5 8 0 M6 -2 q4 -4.5 8 0" stroke="#5c5f99" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-4 5 q4 3.5 8 0" stroke="#5c5f99" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+
     <symbol id="coin" viewBox="-12 -12 24 24">
       <circle r="10.5" fill="#f5c542" stroke="#a87508" stroke-width="2"/>
       <circle r="7" fill="none" stroke="#e0a91c" stroke-width="1.2"/>
@@ -732,6 +830,17 @@ body.pad4 .touch .dnbtn{display:block}
   <rect x="-4000" y="362" width="9600" height="5000" fill="url(#hatchFluff)"/>
   <g id="snoepDecor"></g>
   </g>
+  <g id="staticVast" class="scenery w-vast">
+  <rect x="-4000" y="-4000" width="9600" height="4400" fill="url(#vastSkyGrad)"/>
+  <rect x="-4000" y="-4000" width="9600" height="4400" fill="url(#hatchVastP)"/>
+  <rect x="-4000" y="-4000" width="9600" height="4400" fill="url(#hatchVastB)"/>
+  <path d="M-4000 368 C-1000 368 -200 342 240 340 S 780 360 1060 346 S 1520 336 1840 350 S 2600 360 5600 362 V 600 H -4000 Z" fill="#d7d9ff"/>
+  <g id="vastFar"></g>
+  <path d="M-4000 382 C-500 380 0 362 420 360 S 1000 376 1300 364 S 1900 364 5600 374 V 600 H -4000 Z" fill="#e2e3ff"/>
+  <rect x="-4000" y="362" width="9600" height="5000" fill="url(#vastGroundGrad)"/>
+  <rect x="-4000" y="362" width="9600" height="5000" fill="url(#hatchVastGround)"/>
+  <g id="vastDecor"></g>
+  </g>
 
   <!-- wat beweegt -->
   <g id="sparkles" class="w-heks"></g>
@@ -740,6 +849,11 @@ body.pad4 .touch .dnbtn{display:block}
     <g transform="translate(1180 150)"><g class="mint"><circle r="62" fill="#fff"/><path d="M0 0 L0.0 -62.0 A62 62 0 0 1 23.7 -57.3 Z" fill="#f03e6e"/><path d="M0 0 L43.8 -43.8 A62 62 0 0 1 57.3 -23.7 Z" fill="#f03e6e"/><path d="M0 0 L62.0 0.0 A62 62 0 0 1 57.3 23.7 Z" fill="#f03e6e"/><path d="M0 0 L43.8 43.8 A62 62 0 0 1 23.7 57.3 Z" fill="#f03e6e"/><path d="M0 0 L0.0 62.0 A62 62 0 0 1 -23.7 57.3 Z" fill="#f03e6e"/><path d="M0 0 L-43.8 43.8 A62 62 0 0 1 -57.3 23.7 Z" fill="#f03e6e"/><path d="M0 0 L-62.0 0.0 A62 62 0 0 1 -57.3 -23.7 Z" fill="#f03e6e"/><path d="M0 0 L-43.8 -43.8 A62 62 0 0 1 -23.7 -57.3 Z" fill="#f03e6e"/><circle r="62" fill="none" stroke="#c2255c" stroke-width="5"/><circle r="15" fill="#fff" stroke="#f03e6e" stroke-width="3"/></g></g>
     <g id="snoepClouds"></g>
     <g id="snoepHearts"></g>
+  </g>
+  <g id="vastSky" class="w-vast">
+    <!-- wolkjes en vogeltjes die aan een touwtje aan elkaar vastzitten -->
+    <g id="vastClouds"></g>
+    <g id="vastBirds"></g>
   </g>
   <g id="wcSky" class="w-wc">
     <!-- de blauwe krul uit de tekening draait rond -->
@@ -772,6 +886,7 @@ body.pad4 .touch .dnbtn{display:block}
       <button class="world-btn" data-world="heks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19 L11 4 Q12 2 15 3 Q13 5 13 8 L17 19 Z" fill="#7048e8" stroke="#2a1846" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 20 Q12 17 22 20 Q12 23 2 20 Z" fill="#4c2a9e" stroke="#2a1846" stroke-width="1.2"/><path d="M9.5 15 H14.5" stroke="#111" stroke-width="2"/></svg>Heksenwereld</button>
       <button class="world-btn" data-world="wc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12 V6.5 Q6.5 2.5 12 2.5 Q17.5 2.5 17.5 6.5 V12 Z" fill="#fff" stroke="#2a1846" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="7" r="1.1" fill="#111"/><circle cx="14" cy="7" r="1.1" fill="#111"/><path d="M3.5 11.5 Q12 10 20.5 11.5 Q19.5 17 14 18 L15 21.5 H9 L10 18 Q4.5 17 3.5 11.5 Z" fill="#fff" stroke="#2a1846" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 13 Q12 12 17.5 13 Q16 15.5 12 15.6 Q8 15.5 6.5 13 Z" fill="#1c9ad6"/></svg>WC Poepier Wereld</button>
       <button class="world-btn" data-world="snoep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14 V22.5" stroke="#2a1846" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="8.5" r="7" fill="#ff8cc6" stroke="#2a1846" stroke-width="1.5"/><path d="M12 8.5 a1.3 1.3 0 1 1 2.6 0 a2.9 2.9 0 1 1 -5.4 -1 a4.5 4.5 0 1 1 7.6 3.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Snoepland</button>
+      <button class="world-btn" data-world="vast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 11.5 L6 5 L10.5 11.5 Z" fill="#fff" stroke="#7048e8" stroke-width="1.5" stroke-linejoin="round"/><rect x="2.5" y="11.5" width="7" height="9.5" fill="#fff" stroke="#7048e8" stroke-width="1.5"/><path d="M13.5 11.5 L18 5 L22.5 11.5 Z" fill="#fff" stroke="#1c5fd0" stroke-width="1.5" stroke-linejoin="round"/><rect x="14.5" y="11.5" width="7" height="9.5" fill="#fff" stroke="#1c5fd0" stroke-width="1.5"/><path d="M9.5 13.5 Q12 16.5 14.5 13.5" stroke="#5f3dc4" stroke-width="2.4" fill="none" stroke-dasharray="1.6 1.1"/></svg>Vastzitwereld</button>
     </div>
   </div>
   <div class="stats">
@@ -923,7 +1038,7 @@ function rasterizeScenery() {
 }
 
 /* ---------- decor: bomen, gras, bloemen, wolken ---------- */
-const clouds = [], wcBirds = [], poops = [], snoepClouds = [];
+const clouds = [], wcBirds = [], poops = [], snoepClouds = [], vastTrains = [];
 // een poepje begint weer bovenin de lucht (net boven wat je ziet)
 function resetPoop(p, first) {
   const vb = svg.viewBox.baseVal;
@@ -938,6 +1053,13 @@ function updateSnoepSky(dt) {
     c.x += c.v * dt; if (c.x > 2700) c.x = -1000;
     c.ph += dt;
     c.el.setAttribute('transform', `translate(${c.x.toFixed(1)} ${(c.y + Math.sin(c.ph * .8) * 5).toFixed(1)}) scale(${c.s.toFixed(2)})`);
+  }
+}
+function updateVastSky(dt) {
+  for (const c of vastTrains) {
+    c.x += c.v * dt; if (c.x > 2700) c.x = -1400;
+    c.ph += dt;
+    c.el.setAttribute('transform', `translate(${c.x.toFixed(1)} ${(c.y + Math.sin(c.ph * c.f) * c.a).toFixed(1)}) scale(${c.s.toFixed(2)})`);
   }
 }
 function updateWcSky(dt) {
@@ -1055,6 +1177,58 @@ function updateWcSky(dt) {
     c.el = el('use', { href: '#cloud', width: 220, height: 100 }, cl);
     clouds.push(c);
   }
+  // Vastzitwereld: aan de horizon staan huisjes die met kettingen aan elkaar vastzitten
+  const vf = $('vastFar');
+  let prev = null;
+  for (let x = -1000; x < 2700; x += 110 + r() * 80) {
+    const y = 340 + r() * 14, s = 0.75 + r() * 0.35;
+    if (prev) {
+      const ax = prev.x + 16 * prev.s, ay = prev.y - 20 * prev.s, bx = x - 16 * s, by = y - 20 * s;
+      el('path', { d: `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2 + 12).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`,
+        stroke: r() < .5 ? '#7048e8' : '#1c5fd0', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '4 2.5', 'stroke-linecap': 'round', opacity: .8 }, vf);
+    }
+    el('use', { href: r() < .5 ? '#farVastP' : '#farVastB', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})` }, vf);
+    prev = { x, y, s };
+  }
+  const vItems = [];
+  for (let i = 0; i < 230; i++) vItems.push([i % 2 ? '#scribbleBlue' : '#scribblePurple', -1500 + r() * 4600, 370 + Math.pow(r(), .8) * 1300, 1.7]);
+  for (let i = 0; i < 18; i++) vItems.push(['#daisyChain', -1200 + r() * 4000, 400 + r() * 1000, 1.8]);
+  for (let i = 0; i < 30; i++) vItems.push(['#flowerPair', -1200 + r() * 4000, 390 + r() * 1000, 2]);
+  for (let i = 0; i < 9; i++) vItems.push(['#balloonBunch', -1200 + r() * 4000, 400 + r() * 1000, 1.9]);
+  // net als in de tekening: dik blauw en paars krabbelgras rechtsvoor
+  [[1450, 978, 3.2], [1500, 990, 3.6], [1560, 972, 3], [1610, 985, 3.4], [1480, 960, 2.6], [40, 992, 2.6]].forEach(([x, y, k], i) =>
+    vItems.push([i % 2 ? '#scribblePurple' : '#scribbleBlue', x, y, k]));
+  vItems.sort((a, b) => a[2] - b[2]).forEach(([ref, x, y, k]) => {
+    el('use', { href: ref, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(scaleAt(y) * k).toFixed(3)})` }, $('vastDecor'));
+  });
+  // wolkjes aan een touwtje
+  for (let i = 0; i < 4; i++) {
+    const c = { x: r() * 2600 - 700, y: 30 + r() * 150, s: 0.5 + r() * 0.4, v: 7 + r() * 9, ph: r() * 6, f: .7, a: 6 };
+    c.el = el('g', {}, $('vastClouds'));
+    const n = 2 + Math.floor(r() * 2), pts = [];
+    for (let k = 0; k < n; k++) pts.push([k * 165, Math.sin(k * 2.1 + i) * 18]);
+    let d = `M${pts[0][0] + 50} ${pts[0][1] + 8}`;
+    for (let k = 1; k < n; k++) {
+      const x0 = pts[k - 1][0] + 50, y0 = pts[k - 1][1] + 8, x1 = pts[k][0] - 52, y1 = pts[k][1] + 8;
+      if (k > 1) d += ` M${x0} ${y0}`;
+      d += ` Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + 22} ${x1} ${y1}`;
+    }
+    el('path', { d, stroke: '#7048e8', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '5 3', 'stroke-linecap': 'round' }, c.el);
+    for (const [x, y] of pts) el('use', { href: '#vastCloud', transform: `translate(${x} ${y})` }, c.el);
+    vastTrains.push(c);
+  }
+  // vogeltjes die samen aan één touwtje vliegen
+  for (let i = 0; i < 2; i++) {
+    const c = { x: r() * 2400 - 500, y: 120 + r() * 120, s: 0.9 + r() * 0.4, v: 28 + r() * 18, ph: r() * 6, f: 1.6, a: 10 };
+    c.el = el('g', {}, $('vastBirds'));
+    const xs = [0, 58, 116, 174].slice(0, 3 + i);
+    el('path', { d: 'M' + xs.map((x, k) => `${x} ${k % 2 ? 12 : 4}`).join(' L'), stroke: '#364fc7', 'stroke-width': 1.8, fill: 'none', 'stroke-linejoin': 'round' }, c.el);
+    xs.forEach((x, k) => {
+      const f = el('path', { class: 'flap', d: 'M-20 3 Q-11 -11 0 2 Q11 -11 20 3 Q11 -4 0 7 Q-11 -4 -20 3 Z', fill: k % 2 ? '#1c5fd0' : '#7048e8', transform: `translate(${x} ${k % 2 ? 6 : -2})` }, c.el);
+      f.style.animationDelay = `${(k * .12).toFixed(2)}s`;
+    });
+    vastTrains.push(c);
+  }
 })();
 
 /* ---------- huizen-data en opslaan ---------- */
@@ -1078,6 +1252,10 @@ const WORLDS = {
     walls: ['#ffc9de', '#ffb3d1', '#fcc2d7', '#f8b4d9', '#ffd6e7'], roofs: ['#ffffff', '#fff0f6', '#d3f9d8', '#d0ebff', '#fff3bf'], doors: ['#ffffff', '#ffe3ec', '#e5dbff', '#c5f6fa'],
     namesA: ['Huize', 'Villa', 'Paleis', 'Hutje', 'Kasteel'], namesB: ['Snoepje', 'Suikerspin', 'Lolly', 'Zuurstok', 'Kauwgom', 'Spekkie', 'Dropje', 'Marshmallow', 'Hagelslag'],
     sketch: 'assets/snoep-schets-klein.jpg', caption: 'ontwerp: Snoepland', bubbleY: -182, numPos: [5, -94.5], tagline: 'bouw je snoephuisje en trol iedereen die langskomt' },
+  vast: { name: 'Vastzitwereld', sym: '#vastHouse', house: 'huizenpaar', people: ['tweeling', 'kattenpaar', 'kooikat'], solo: ['kooikat'],
+    walls: ['#7048e8', '#6741d9', '#5f3dc4', '#7950f2'], walls2: ['#1c5fd0', '#1971c2', '#364fc7', '#3b5bdb'], roofs: ['#ffffff', '#f8f6ff', '#f4f7ff', '#fbfaff'], doors: ['#ffffff', '#f3f0ff', '#edf2ff'], pair: true,
+    namesA: ['Huize', 'Villa', 'Hutje', 'Paleis', 'Kasteel'], namesB: ['Vastgeplakt', 'Hand-in-hand', 'Ketting', 'Knoopje', 'Samen', 'Klitteband', 'Plakkertje', 'Touwtje', 'Schakel'],
+    sketch: 'assets/vast-schets-klein.jpg', caption: 'ontwerp: Vastzitwereld', bubbleY: -176, numPos: [-29, -72.5], tagline: 'hier staan de huisjes altijd met z’n tweetjes aan elkaar vast' },
 };
 const worldOf = h => h.world || 'trol';
 let nextId = 1;
@@ -1085,6 +1263,7 @@ function newHouse(x, y, world = 'trol') {
   const W_ = WORLDS[world];
   const h = { id: nextId++, x, y, world, name: `${pick(W_.namesA)} ${pick(W_.namesB)}`, wall: pick(W_.walls), roof: pick(W_.roofs), door: pick(W_.doors), trolled: 0, rooms: [], best: {} };
   if (WORLDS[world].numPos) h.num = 1 + Math.floor(Math.random() * 99);
+  if (W_.walls2) h.wall2 = pick(W_.walls2);
   return h;
 }
 
@@ -1120,12 +1299,8 @@ function makeHouseView(h, animate) {
   el('ellipse', { class: 'sel', cx: 0, cy: -2, rx: 106, ry: 19, fill: 'rgba(255,255,255,.15)', stroke: '#fff', 'stroke-width': 4, 'stroke-dasharray': '12 9' }, g);
   const inner = el('g', { class: 'house-inner' }, g);
   const W_ = WORLDS[worldOf(h)];
-  const use = el('use', { href: W_.sym, x: -100, y: -196, width: 200, height: 200 }, inner);
-  applyColors(use, h);
-  if (W_.numPos) {   // huisnummer op het bordje
-    const t = el('text', { x: W_.numPos[0], y: W_.numPos[1], 'text-anchor': 'middle', 'font-family': 'Patrick Hand, Comic Sans MS, cursive', 'font-size': 12, fill: '#1d1d1d' }, inner);
-    t.textContent = h.num ?? 68;
-  }
+  houseArt(inner, h, worldOf(h), h.num ?? 68, 'vastGrad' + h.id);
+  if (W_.pair) { g.firstChild.setAttribute('rx', 185); g.querySelector('.sel').setAttribute('rx', 200); }
   const bub = el('g', {}, g);
   const v = { h, g, inner, bub, cool: rnd(1, 3), s: 1, bubbleY: W_.bubbleY };
   g.addEventListener('click', e => { if (mode) return; e.stopPropagation(); select(h.id); });
@@ -1133,6 +1308,26 @@ function makeHouseView(h, animate) {
   placeView(v);
   if (animate) replay(inner, 'pop');
   return v;
+}
+// Vastzitwereld: twee huisjes (kleiner) naast elkaar, met een korte ketting ertussen
+const PAIR = { K: .8, DX: 135 };
+PAIR.ax = -PAIR.DX + 63 * PAIR.K; PAIR.ay = -86 * PAIR.K;   // haakje rechts op het linkerhuisje
+PAIR.outer = PAIR.DX + 63 * PAIR.K;                          // haakjes aan de buitenkant
+PAIR.sag = .1 * (-2 * PAIR.ax) + 14 * PAIR.K;
+function houseArt(parent, c, wld, num, gradId) {
+  const W_ = WORLDS[wld];
+  const one = (x, k, wall, n) => {
+    const u = el('use', { href: W_.sym, x: -100, y: -196, width: 200, height: 200, transform: `translate(${x} 0) scale(${k})` }, parent);
+    applyColors(u, { ...c, wall });
+    if (W_.numPos && n != null) {   // huisnummer op het bordje
+      const t = el('text', { x: x + W_.numPos[0] * k, y: W_.numPos[1] * k, 'text-anchor': 'middle', 'font-family': 'Patrick Hand, Comic Sans MS, cursive', 'font-size': 12 * k, fill: '#1d1d1d' }, parent);
+      t.textContent = n;
+    }
+  };
+  if (!W_.pair) { one(0, 1, c.wall, num); return; }
+  one(-PAIR.DX, PAIR.K, c.wall, num);
+  one(PAIR.DX, PAIR.K, c.wall2 || c.wall, num);
+  drawChain(parent, { x: PAIR.ax, y: PAIR.ay }, { x: -PAIR.ax, y: PAIR.ay }, c.wall, c.wall2 || c.wall, PAIR.K, gradId);
 }
 function placeView(v) {
   v.s = scaleAt(v.h.y) * HOUSE_K;
@@ -1150,7 +1345,7 @@ function canPlace(x, y, ignoreId) {
   for (const h of state.houses) {
     if (h.id === ignoreId || worldOf(h) !== state.world) continue;
     const hs = scaleAt(h.y) * HOUSE_K;
-    if (Math.abs(x - h.x) < 78 * (s + hs) && Math.abs(y - h.y) < 30 * (s + hs)) return 'huis';
+    if (Math.abs(x - h.x) < (WORLDS[state.world].pair ? 165 : 78) * (s + hs) && Math.abs(y - h.y) < 30 * (s + hs)) return 'huis';
   }
   return 'ok';
 }
@@ -1260,9 +1455,10 @@ function face(b, w) {
   w.mouth = P(b, HAPPY_MOUTH, { stroke: '#1d1d1d', 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round' });
 }
 function setFace(w, shocked) {
+  if (w.pair) { for (const p of w.pair) setFace(p, shocked); return; }
   w.eyesHappy.setAttribute('opacity', shocked ? 0 : 1);
   w.eyesShock.setAttribute('opacity', shocked ? 1 : 0);
-  w.mouth.setAttribute('d', shocked ? SHOCK_MOUTH : HAPPY_MOUTH);
+  w.mouth.setAttribute('d', shocked ? SHOCK_MOUTH : (w.calmMouth || HAPPY_MOUTH));
   w.mouth.setAttribute('fill', shocked ? '#6b1f1f' : 'none');
 }
 const FRINGE = 'M-13.5 -62 Q-14 -78.5 0 -78.5 Q14 -78.5 13.5 -62 Q8 -71 0 -70 Q-8 -71 -13.5 -62 Z';
@@ -1298,6 +1494,7 @@ function legsNear(b, w, color, paw) {
 }
 // zet benen en armen; dieren lopen diagonaal om en om, en "armen omhoog" wordt "poten wijd"
 function applyPose(f, legL, legR, armL, armR) {
+  if (f.pair) { for (const p of f.pair) applyPose(p, legL, legR, armL, armR); return; }
   if (f.quad) {
     const up = Math.abs(armL) > 100, walk = up ? 0 : legL, splay = up ? 30 + (Math.abs(armL) - 150) * .5 : 0;
     setRot(f.q.fb, walk + splay); setRot(f.q.nb, -walk + splay);
@@ -1474,7 +1671,158 @@ const LOOKS = {
     P(b, 'M-8.5 -33 L-3 -31 M8.5 -33 L3 -31', { stroke: '#1d1d1d', 'stroke-width': 1.7, 'stroke-linecap': 'round' });
     w.bubbleY = -80;
   },
+  // VASTZITWERELD (personen-schets 4): de tweeling; hun paardenstaarten zijn in het midden in elkaar gedraaid, met een hartje erboven
+  tweeling(b, w) {
+    const A = twinGirl(b, { x: -30, side: 1, hair: '#1c3f9e', top: '#1c3f9e', shoe: '#1c5fd0', band: '#15aabf', dress: 'blue' });
+    const B = twinGirl(b, { x: 30, side: -1, hair: '#5f3dc4', top: '#5f3dc4', shoe: '#8c3a8c', band: '#4c2a9e', dress: 'tutu' });
+    // de twee paardenstaarten gaan naar elkaar toe en draaien om elkaar heen
+    P(b, 'M-24 -77 Q-14 -90 1 -84', { stroke: '#1c3f9e', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M24 -77 Q14 -90 -1 -84', { stroke: '#5f3dc4', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M-11 -82 l7 -7 M1 -82 l7 -7', { stroke: '#5f3dc4', 'stroke-width': 3.4, 'stroke-linecap': 'round' });
+    P(b, 'M-5 -89 l7 6 M7 -89 l6 5', { stroke: '#1c3f9e', 'stroke-width': 3.4, 'stroke-linecap': 'round' });
+    el('circle', { cx: 0, cy: -84.5, r: 4, fill: '#251a5e' }, b);
+    floatHeart(b, 0, -101, 7);
+    w.pair = [A, B]; w.armBase = 40; w.bubbleY = -118; w.shadowRx = 48;
+  },
+  // VASTZITWERELD: een paarse en een blauwe streepjeskat, rug aan rug, met hun staarten in een knoopje en een hartje erboven
+  kattenpaar(b, w) {
+    P(b, 'M-9 -31 Q-14 -58 1 -73', { stroke: '#6741d9', 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M9 -31 Q14 -58 -1 -73', { stroke: '#1c3f9e', 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M-4 -31 Q2 -52 9 -64 M4 -31 Q-2 -52 -9 -64', { stroke: '#3b2a8f', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round', opacity: .8 });
+    el('circle', { cx: -2, cy: -73, r: 5, fill: '#7048e8' }, b);
+    el('circle', { cx: 2.5, cy: -73.5, r: 5, fill: '#1c3f9e' }, b);
+    const A = pairCat(b, { x: -38, flip: -1, body: '#6741d9', dark: '#4c2a9e', face: '#c8b6ff' });
+    const B = pairCat(b, { x: 38, flip: 1, body: '#1c3f9e', dark: '#142f78', face: '#3bc9db', tall: true });
+    floatHeart(b, 0, -92, 7);
+    w.pair = [A, B]; w.armBase = 0; w.bubbleY = -118; w.shadowRx = 72;
+  },
+  // VASTZITWERELD: de bruine kat zonder maatje zit opgesloten in een kooitje op wieltjes
+  kooikat(b, w) {
+    const BR = '#a9692f', BRD = '#7a4519', BAR = '#adb5bd';
+    w.wheels = [];
+    for (const x of [-20, 20]) {
+      const wh = el('g', {}, b); wh.px = x; wh.py = -7;
+      el('circle', { r: 7, fill: '#dee2e6', stroke: '#495057', 'stroke-width': 2 }, wh);
+      P(wh, 'M-6 0 H6 M0 -6 V6', { stroke: '#495057', 'stroke-width': 1.6 });
+      setRot(wh, 0);
+      w.wheels.push(wh);
+    }
+    el('rect', { x: -30, y: -102, width: 60, height: 88, rx: 3, fill: 'rgba(255,255,255,.4)' }, b);
+    // de kat: zit rechtop, met verdrietige oogjes en een strikje
+    w.legL = limb(b, -6, -24, 8, BR, 5); w.legR = limb(b, 6, -24, 8, BR, 5);
+    for (const l of [w.legL, w.legR]) el('ellipse', { cx: 0, cy: 8, rx: 4.5, ry: 3, fill: BRD }, l);
+    el('ellipse', { cx: 0, cy: -36, rx: 14, ry: 17, fill: BR, stroke: BRD, 'stroke-width': 1.5 }, b);
+    P(b, 'M-12 -24 Q-24 -20 -22 -34', { stroke: BR, 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M-11 -71 L-14 -86 L-2 -76 Z M11 -71 L14 -86 L2 -76 Z', { fill: BR, stroke: BRD, 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+    P(b, 'M-10.5 -74 L-12 -82 L-5 -76.5 Z M10.5 -74 L12 -82 L5 -76.5 Z', { fill: '#f783ac' });
+    el('circle', { cx: 0, cy: -62, r: 13, fill: BR, stroke: BRD, 'stroke-width': 1.5 }, b);
+    face(b, w);
+    w.eyesHappy.setAttribute('d', 'M-7 -63 q2.6 2.6 5.2 0 M1.8 -63 q2.6 2.6 5.2 0');
+    w.calmMouth = 'M-4 -54.5 q4 -3.2 8 0';
+    w.mouth.setAttribute('d', w.calmMouth);
+    P(b, 'M-1.8 -58.5 h3.6 l-1.8 2 Z', { fill: '#f783ac' });
+    P(b, 'M-6 -56 l-9 -1.5 M-6 -54.5 l-9 2 M6 -56 l9 -1.5 M6 -54.5 l9 2', { stroke: BRD, 'stroke-width': .8 });
+    P(b, 'M0 -77 Q-9 -85 -9 -77 Q-9 -70 0 -77 Z', { fill: '#364fc7' });
+    P(b, 'M0 -77 Q9 -85 9 -77 Q9 -70 0 -77 Z', { fill: '#7048e8' });
+    el('circle', { cx: 0, cy: -77, r: 2.2, fill: '#2b1d6e' }, b);
+    // pootjes die de tralies vasthouden
+    w.armL = limb(b, -9, -44, 14, BR, 4.5); w.armR = limb(b, 9, -44, 14, BR, 4.5);
+    for (const a of [w.armL, w.armR]) el('circle', { cy: 14, r: 3.4, fill: BR, stroke: BRD, 'stroke-width': 1 }, a);
+    w.armBase = 150;
+    // de kooi: tralies, een bodem en een dak
+    el('rect', { x: -32, y: -18, width: 64, height: 6, rx: 2, fill: BAR, stroke: '#868e96', 'stroke-width': 1.2 }, b);
+    P(b, 'M-28 -102 V-18 M-17 -102 V-18 M-6 -102 V-18 M6 -102 V-18 M17 -102 V-18 M28 -102 V-18', { stroke: BAR, 'stroke-width': 2.8, 'stroke-linecap': 'round' });
+    el('rect', { x: -32, y: -106, width: 64, height: 6, rx: 2, fill: BAR, stroke: '#868e96', 'stroke-width': 1.2 }, b);
+    // dichtgemaakt met een paarse en een blauwe ketting, en een slotje
+    P(b, 'M-30 -46 L1 -18', { stroke: '#7048e8', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '4 2.5' });
+    P(b, 'M30 -52 L-1 -18', { stroke: '#1c5fd0', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '4 2.5' });
+    P(b, 'M-3 -27 v-3 a3 3 0 0 1 6 0 v3', { stroke: '#495057', 'stroke-width': 1.6, fill: 'none' });
+    el('rect', { x: -4.5, y: -27, width: 9, height: 7, rx: 1.5, fill: '#fcc419', stroke: '#b08900', 'stroke-width': 1 }, b);
+    // twee vogeltjes op de hoeken van de kooi
+    for (const [x, c] of [[-30, '#7048e8'], [30, '#1c5fd0']]) {
+      const f = P(el('g', { transform: `translate(${x} -110) scale(.42)` }, b), 'M-20 3 Q-11 -11 0 2 Q11 -11 20 3 Q11 -4 0 7 Q-11 -4 -20 3 Z', { fill: c, class: 'flap' });
+      f.style.animationDelay = `${(Math.random() * .5).toFixed(2)}s`;
+    }
+    w.bubbleY = -128; w.shadowRx = 32;
+  },
 };
+// een hartje dat zachtjes op en neer deint
+function heartD(cx, cy, r) {
+  const f = n => n.toFixed(1);
+  return `M${f(cx)} ${f(cy - r * .35)} C${f(cx - r * .3)} ${f(cy - r * 1.05)} ${f(cx - r * 1.15)} ${f(cy - r * .75)} ${f(cx - r)} ${f(cy - r * .1)} ` +
+    `C${f(cx - r * .85)} ${f(cy + r * .45)} ${f(cx - r * .3)} ${f(cy + r * .7)} ${f(cx)} ${f(cy + r)} ` +
+    `C${f(cx + r * .3)} ${f(cy + r * .7)} ${f(cx + r * .85)} ${f(cy + r * .45)} ${f(cx + r)} ${f(cy - r * .1)} ` +
+    `C${f(cx + r * 1.15)} ${f(cy - r * .75)} ${f(cx + r * .3)} ${f(cy - r * 1.05)} ${f(cx)} ${f(cy - r * .35)} Z`;
+}
+function floatHeart(b, cx, cy, r) {
+  const g = el('g', { class: 'twinheart' }, b);
+  P(g, heartD(cx, cy, r), { fill: '#f06595', stroke: '#c2255c', 'stroke-width': 1.4, 'stroke-linejoin': 'round' });
+  el('ellipse', { cx: cx - r * .45, cy: cy - r * .2, rx: r * .2, ry: r * .13, fill: '#fff', opacity: .7 }, g);
+}
+// één meisje van de tweeling (o.x = waar ze staat, o.side = kant van haar zus)
+function twinGirl(b, o) {
+  const s = {};
+  const g = el('g', { transform: `translate(${o.x} 0)` }, b);
+  legs(g, s, o.shoe);
+  for (const l of [s.legL, s.legR]) el('rect', { x: -3.8, y: 12, width: 7.6, height: 10, rx: 1.5, fill: o.shoe }, l);
+  if (o.dress === 'tutu') {
+    // bordeauxrood jurkje met een lila tutu eronder
+    P(g, 'M-10 -38 L-13 -27 Q0 -24 13 -27 L10 -38 Z', { fill: '#9c2c5c' });
+    P(g, 'M-13 -28 L-18 -15 L-15 -17 L-12 -13 L-8 -17 L-4 -13 L0 -17 L4 -13 L8 -17 L12 -13 L15 -17 L18 -15 L13 -28 Z', { fill: '#c0a6ff', stroke: '#9775fa', 'stroke-width': 1 });
+    P(g, 'M-9 -27 L-13 -16 M-4 -27 L-5 -14 M1 -27 L1 -15 M6 -27 L7 -14 M10 -27 L14 -16', { stroke: '#9775fa', 'stroke-width': 1.3 });
+  } else {
+    // turquoise jurkje met donkerblauwe schuine golven en een rafelig zoompje
+    P(g, 'M-10 -38 L-16 -20 L-12 -22 L-8 -19 L-4 -22 L0 -19 L4 -22 L8 -19 L12 -22 L16 -20 L10 -38 Z', { fill: '#3bc9db', stroke: '#1098ad', 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+    P(g, 'M-9 -34 Q-2 -30 6 -36 M-12 -28 Q-2 -23 10 -31 M-13 -23 Q0 -19 13 -25', { stroke: '#1c7ed6', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' });
+  }
+  arms(g, s, SKIN, { y: -48 });
+  for (const a of [s.armL, s.armR]) {
+    el('rect', { x: -2.6, y: 8, width: 5.2, height: 3.2, rx: 1.2, fill: o.band }, a);   // armbandje
+    P(a, 'M-3.5 16.5 L3.5 16.5 M0 16 V19', { stroke: SKIN, 'stroke-width': 2.4, 'stroke-linecap': 'round' });   // handje met vingertjes
+  }
+  // bovenstukje met pofmouwtjes en een golfrandje
+  el('rect', { x: -10, y: -50, width: 20, height: 13, rx: 2.5, fill: o.top }, g);
+  el('circle', { cx: -10, cy: -48, r: 4.2, fill: o.top }, g);
+  el('circle', { cx: 10, cy: -48, r: 4.2, fill: o.top }, g);
+  P(g, 'M-8 -50 q2 -3 4 0 q2 -3 4 0 q2 -3 4 0 q2 -3 4 0', { stroke: o.top, 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' });
+  // groot rond hoofd, net als in de tekening
+  el('circle', { cx: 0, cy: -64, r: 15, fill: '#f9b98c', stroke: '#e0915a', 'stroke-width': 1 }, g);
+  face(el('g', { transform: 'translate(0 -1) scale(1.12) translate(0 6.6)' }, g), s);
+  s.eyesHappy.setAttribute('stroke-width', 2.4); s.mouth.setAttribute('stroke-width', 2.2);
+  const k = o.side;
+  // haar: een band over het hoofd, lang haar aan de buitenkant en de paardenstaart naar haar zus toe
+  P(g, `M${-15 * k} -60 Q${-17 * k} -80 0 -80 Q${12 * k} -80 ${15 * k} -70`, { stroke: o.hair, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
+  P(g, `M${-15 * k} -62 Q${-18 * k} -52 ${-16 * k} -44`, { stroke: o.hair, 'stroke-width': 3.6, fill: 'none', 'stroke-linecap': 'round' });
+  // de vlecht: hangt vanaf de kruin over haar gezicht naar beneden
+  const bx = -11 * k;
+  let d = `M${bx} -79`;
+  for (let i = 0; i < 9; i++) d += ` q${(i % 2 ? -3.4 : 3.4) * k} 2 0 4`;
+  P(g, d, { stroke: o.hair, 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  el('circle', { cx: bx, cy: -42.5, r: 2, fill: o.band }, g);
+  P(g, `M${bx} -41 l-2 4 M${bx} -41 l2 4`, { stroke: o.hair, 'stroke-width': 2, 'stroke-linecap': 'round' });
+  if (o.dress === 'tutu') P(g, 'M1 -79 V-91', { stroke: '#ffa94d', 'stroke-width': 2.4, 'stroke-linecap': 'round' });   // het oranje sprietje uit de tekening
+  return s;
+}
+// één kat van het kattenpaar: een streeplijfje met vier dunne pootjes, een nekje en grote puntoren (o.flip = -1 kijkt naar links)
+function pairCat(b, o) {
+  const s = { q: {} };
+  const g = el('g', { transform: `translate(${o.x} 0) scale(${o.flip} 1)` }, b);
+  s.q.fb = limb(g, -23, -31, 30, o.dark, 4); s.q.ff = limb(g, 4, -31, 30, o.dark, 4);
+  P(g, 'M-29 -31 H13', { stroke: o.body, 'stroke-width': 6.5, 'stroke-linecap': 'round' });
+  s.q.nb = limb(g, -17, -31, 30, o.body, 4); s.q.nf = limb(g, 10, -31, 30, o.body, 4);
+  s.quad = true; s.legL = s.q.fb; s.legR = s.q.ff; s.armL = s.q.nb; s.armR = s.q.nf; s.armBase = 0;
+  P(g, 'M12 -31 L17 -46', { stroke: o.body, 'stroke-width': 4.5, 'stroke-linecap': 'round' });
+  el('circle', { cx: 12, cy: -31, r: 4.2, fill: o.dark }, g);
+  const hy = o.tall ? -64 : -60;
+  if (o.tall) P(g, 'M8 -72 L6 -94 L17 -79 Z M27 -72 L34 -91 L21 -79 Z', { fill: o.dark, 'stroke-linejoin': 'round' });
+  else P(g, 'M6 -67 L3 -84 L15 -73 Z M27 -67 L31 -84 L18 -73 Z', { fill: o.dark, 'stroke-linejoin': 'round' });
+  if (o.tall) el('ellipse', { cx: 17, cy: hy, rx: 12.5, ry: 17, fill: o.face, stroke: o.dark, 'stroke-width': 2.6 }, g);
+  else el('circle', { cx: 16.5, cy: hy, r: 14, fill: o.face, stroke: o.dark, 'stroke-width': 2.6 }, g);
+  P(g, `M8 ${hy - 8} l3 14 M13 ${hy - 11} l2 18 M20 ${hy - 11} l1 18 M25 ${hy - 7} l-1 13`, { stroke: o.dark, 'stroke-width': 1.6, opacity: .22, 'stroke-linecap': 'round' });   // ingekleurd met stift
+  face(el('g', { transform: `translate(${o.tall ? 17 : 16.5} ${hy + 62})` }, g), s);
+  s.eyesHappy.setAttribute('stroke-width', 2.4); s.mouth.setAttribute('stroke-width', 2.2);
+  return s;
+}
 
 const POOP_D = 'M-26 0 Q-28 -12 -14 -13 Q-18 -26 -2 -26 Q-8 -38 6 -40 Q14 -32 9 -26 Q24 -26 18 -13 Q30 -12 26 0 Z';
 // een zwarte haarband met een poepje erop (personen-schets 3)
@@ -1505,6 +1853,9 @@ function poopLimbs(b, w, xl, xr, ay, base) {
 
 function makeWalker(onField) {
   let type = pick(WORLDS[state.world].people);
+  // de kat zonder maatje is er maar één keer
+  const solo = WORLDS[state.world].solo || [];
+  if (solo.includes(type) && walkers.some(o => o.type === type && !o.dead)) type = pick(WORLDS[state.world].people.filter(t => !solo.includes(t)));
   if (!onField && !rareOnField() && rareCooldown <= 0 && (FORCE_RARE || Math.random() < 0.2)) type = 'zeldzaam';
   const rare = type === 'zeldzaam';
   const fromLeft = Math.random() < .5;
@@ -1521,6 +1872,7 @@ function makeWalker(onField) {
   w.body = el('g', {}, w.lift);
   LOOKS[type](w.body, w);
   if (w.quad) shadow.setAttribute('rx', 30);
+  if (w.shadowRx) shadow.setAttribute('rx', w.shadowRx);
   w.bub = el('g', {}, g);
   w.g = g;
   walkers.push(w);
@@ -1551,7 +1903,7 @@ function updateWalker(w, dt) {
     if (w.timer <= 0) { w.state = 'walk'; w.target = randomTarget(); }
   } else if (w.state === 'shock') {
     w.timer -= dt;
-    if (w.timer <= 0) { w.state = 'flee'; w.timer = 1.6; }
+    if (w.timer <= 0) { w.state = 'flee'; w.timer = 1.6; w.stuck = false; }
   } else if (w.state === 'flee') {
     w.timer -= dt;
     w.x += w.flee.x * w.speed * 3.2 * s * dt;
@@ -1569,9 +1921,10 @@ function updateWalker(w, dt) {
   if (w.state === 'shock') applyPose(w, sw, -sw, 150, -150);
   else applyPose(w, sw, -sw, w.armBase - sw * 0.5, -w.armBase - sw * 0.5);
   let lift = moving ? -Math.abs(Math.sin(w.phase)) * 2.5 : 0;
-  if (w.state === 'shock') lift = -Math.sin((1 - w.timer / 0.6) * Math.PI) * 30;
+  if (w.state === 'shock') lift = w.stuck ? -Math.abs(Math.sin(w.timer * 16)) * 5 : -Math.sin(clamp(1 - w.timer / 0.6, 0, 1) * Math.PI) * 30;
   w.lift.setAttribute('transform', `translate(0 ${lift.toFixed(1)})`);
   w.body.setAttribute('transform', `scale(${w.dir} 1)`);
+  if (w.wheels) for (const wh of w.wheels) setRot(wh, w.x * 2.2 * w.dir);   // de wieltjes van de kooi rollen mee
   w.s = s * 1.05;
   w.g.setAttribute('transform', `translate(${w.x.toFixed(1)} ${w.y.toFixed(1)}) scale(${w.s.toFixed(3)})`);
 }
@@ -1599,7 +1952,7 @@ function checkPranks(dt) {
     if (v.cool > 0 || (mode && mode.type === 'move' && mode.id === v.h.id)) continue;
     for (const w of walkers) {
       if ((w.state !== 'walk' && w.state !== 'idle') || w.immune > 0) continue;
-      const dx = (w.x - v.h.x) / (105 * v.s), dy = (w.y - (v.h.y + 16 * v.s)) / (30 * v.s);
+      const dx = (w.x - v.h.x) / ((WORLDS[worldOf(v.h)].pair ? 200 : 105) * v.s), dy = (w.y - (v.h.y + 16 * v.s)) / (30 * v.s);
       if (dx * dx + dy * dy < 1) { prank(v, w); break; }
     }
   }
@@ -1631,9 +1984,18 @@ const SNOEP_PRANKS = [
   { house: 'Zuurtje!', walker: 'Zuuuuuur!' },
   { house: 'Knuffel!', walker: 'Help, een plakknuffel!' },
 ];
+const VAST_PRANKS = [
+  { house: 'Vastgeplakt!', walker: 'Ik zit vast!', stuck: true },
+  { house: 'Hou je vast!', walker: 'Waaaah!' },
+  { house: 'Klik-klak, vast!', walker: 'Help, een ketting!', stuck: true },
+  { house: 'Knoopje erin!', walker: 'Mijn veters zitten aan elkaar!', stuck: true },
+  { house: 'Samen is fijner!', walker: 'Laat me los!', stuck: true },
+  { house: 'Hand in hand!', walker: 'Ik wil niet vast!' },
+  { house: 'Klitteband!', walker: 'Mijn haar plakt!' },
+];
 function prank(v, w) {
-  const wld = worldOf(v.h), heks = wld === 'heks', wc = wld === 'wc', snoep = wld === 'snoep';
-  const p = pick(heks ? HEKS_PRANKS : wc ? WC_PRANKS : snoep ? SNOEP_PRANKS : PRANKS);
+  const wld = worldOf(v.h), heks = wld === 'heks', wc = wld === 'wc', snoep = wld === 'snoep', vast = wld === 'vast';
+  const p = pick(heks ? HEKS_PRANKS : wc ? WC_PRANKS : snoep ? SNOEP_PRANKS : vast ? VAST_PRANKS : PRANKS);
   const reward = (w.rare ? RARE_REWARD : REWARD) + v.h.rooms.length;
   v.cool = rnd(5, 8); w.immune = 9;
   w.state = 'shock'; w.timer = 0.6;
@@ -1643,13 +2005,26 @@ function prank(v, w) {
   if (p.wet) puffs(w.x, w.y - 50 * w.s, w.s, 8, '#a5d8ff');
   const ANIMAL_LINES = { hond: ['Woef?!', 'Wraf wraf!', 'Kwaak? Ik ben een hond!'], kat: ['Miauw!?', 'Ssssss!', 'Mijn snorharen!'],
     wchond: ['Woef?!', 'Wraf! Wie scheet daar?', 'Mijn poepjes-haarband!'], wckat: ['Miauw!?', 'Ssssss!', 'Bah, mijn pootjes zijn nat!'],
-    drolmeneer: ['Plons?!', 'Hé, ik ben al bruin!', 'Niet doortrekken, meneer!'] };
+    drolmeneer: ['Plons?!', 'Hé, ik ben al bruin!', 'Niet doortrekken, meneer!'],
+    tweeling: ['Au, ons haar!', 'Wij schrikken altijd samen!', 'Niet aan onze vlecht trekken!'],
+    kattenpaar: ['Miauw miauw!', 'Onze staarten zitten in de knoop!', 'Wie trekt er aan mijn staart?'],
+    kooikat: ['Miauw... ik heb geen maatje', 'Wil jij mijn maatje zijn?', 'Laat me eruit!'] };
   const line = w.rare ? pick(RARE_LINES) : ANIMAL_LINES[w.type] ? pick(ANIMAL_LINES[w.type]) : p.walker;
   bubble(w.bub, line, w.bubbleY || -100, w.rare ? '#fff3bf' : '#fff', w.s);
-  bubble(v.bub, p.house, v.bubbleY, heks ? '#e5dbff' : wc ? '#d0ebff' : snoep ? '#ffdeeb' : '#ffe3f1', v.s);
+  bubble(v.bub, p.house, v.bubbleY, heks ? '#e5dbff' : wc ? '#d0ebff' : snoep ? '#ffdeeb' : vast ? '#e5e9ff' : '#ffe3f1', v.s);
   if (snoep) for (const c of ['#ff8cc6', '#fcc419', '#4dabf7', '#69db7c', '#9775fa']) puffs(v.h.x + rnd(-50, 50) * v.s, v.h.y - rnd(90, 140) * v.s, v.s, 3, c);   // hagelslag!
   if (heks) puffs(v.h.x + 80 * v.s, v.h.y - 166 * v.s, v.s, 9, '#ffe066');
   if (wc) puffs(v.h.x, v.h.y - 92 * v.s, v.s, 10, '#4dabf7');   // plons, het water spat uit de wc
+  if (vast) {
+    // het huisje gooit een ketting om de bezoeker heen: even vastzitten!
+    const R = ringPos(v.h, Math.sign(w.x - v.h.x) || 1), wx = w.x, wy = w.y - 34 * w.s, hold = p.stuck ? 1.5 : .7;
+    const ch = el('path', { d: `M${R.x.toFixed(1)} ${R.y.toFixed(1)} Q${((R.x + wx) / 2).toFixed(1)} ${(Math.max(R.y, wy) + 40 * v.s).toFixed(1)} ${wx.toFixed(1)} ${wy.toFixed(1)}`,
+      stroke: v.h.wall, 'stroke-width': (5 * v.s).toFixed(1), fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': `${(4 * v.s).toFixed(1)} ${(5 * v.s).toFixed(1)}` }, fxLayer);
+    const lasso = el('ellipse', { cx: wx.toFixed(1), cy: wy.toFixed(1), rx: (16 * w.s).toFixed(1), ry: (6 * w.s).toFixed(1), fill: 'none', stroke: v.h.wall, 'stroke-width': (4 * w.s).toFixed(1), 'stroke-dasharray': `${(3 * w.s).toFixed(1)} ${(3 * w.s).toFixed(1)}` }, fxLayer);
+    setTimeout(() => { ch.remove(); lasso.remove(); puffs(wx, wy, w.s, 6, '#d0bfff'); }, hold * 1000);
+    if (p.stuck) w.stuck = true;
+    w.timer = hold;
+  }
   replay(v.inner, 'giggle');
   state.coins += reward; state.trolled++; v.h.trolled++;
   if (w.rare) {
@@ -1673,12 +2048,13 @@ function svgPoint(evt) {
 function enterMode(m) {
   mode = m;
   const W_ = WORLDS[state.world];
-  const src = m.type === 'move' ? state.houses.find(h => h.id === m.id) : { wall: pick(W_.walls), roof: pick(W_.roofs), door: pick(W_.doors) };
+  const src = m.type === 'move' ? state.houses.find(h => h.id === m.id) : { wall: pick(W_.walls), wall2: W_.walls2 && pick(W_.walls2), roof: pick(W_.roofs), door: pick(W_.doors) };
   m.colors = { wall: src.wall, roof: src.roof, door: src.door };
+  if (W_.pair) m.colors.wall2 = src.wall2;
   svg.classList.add('building');
   ghost = el('g', { opacity: 0 }, ghostLayer);
-  ghost.ring = el('ellipse', { cx: 0, cy: -2, rx: 104, ry: 18, 'stroke-width': 4, 'stroke-dasharray': '12 9' }, ghost);
-  applyColors(el('use', { href: W_.sym, x: -100, y: -196, width: 200, height: 200 }, ghost), m.colors);
+  ghost.ring = el('ellipse', { cx: 0, cy: -2, rx: W_.pair ? 198 : 104, ry: 18, 'stroke-width': 4, 'stroke-dasharray': '12 9' }, ghost);
+  houseArt(ghost, m.colors, state.world, null, 'vastGradGhost');
   if (m.type === 'move') views.get(m.id).g.classList.add('moving');
   $('panel').hidden = true;
   updateUI();
@@ -1800,6 +2176,7 @@ function sortWorld() {
   const items = [];
   for (const v of views.values()) items.push([v.g, v.h.y]);
   for (const w of walkers) items.push([w.g, w.y]);
+  if (VAST.girl) items.push([VAST.girl.g, VAST.girl.depth]);
   items.sort((a, b) => a[1] - b[1]);
   let node = world.firstChild, same = true;
   for (const [e] of items) { if (node !== e) { same = false; break; } node = node.nextSibling; }
@@ -3453,7 +3830,7 @@ function renderAvatars() {
   const box = $('avatars');
   box.replaceChildren();
   const wld = worldOf(IN.h);
-  const VIEW = { heksje: '-36 -114 72 120', hond: '-58 -104 100 108', kat: '-58 -104 100 108', wcmeisje: '-36 -102 72 108', ballerina: '-38 -92 76 98', wchond: '-58 -104 100 108', wckat: '-58 -104 100 108', drolmeneer: '-40 -76 80 82' };
+  const VIEW = { heksje: '-36 -114 72 120', hond: '-58 -104 100 108', kat: '-58 -104 100 108', wcmeisje: '-36 -102 72 108', ballerina: '-38 -92 76 98', wchond: '-58 -104 100 108', wckat: '-58 -104 100 108', drolmeneer: '-40 -76 80 82', tweeling: '-64 -118 128 124', kattenpaar: '-92 -112 184 118', kooikat: '-44 -124 88 130' };
   for (const t of [...WORLDS[wld].people, 'zeldzaam']) {
     const locked = t === 'zeldzaam' && !state.rareTrolled;
     const b = document.createElement('button');
@@ -3938,6 +4315,168 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
 
 if (location.search.includes('debug')) window.__trol = { enterHouse, IN, keys, LOOKS, applyPose, el, inSvg, VB_PAD, FLOOR, DIRS, get state() { return state; } };
 
+/* ---------- Vastzitwereld: kettingen tussen de huisjes, en het meisje dat nergens aan vastzit ---------- */
+const VAST = { sig: '', bridges: [], girl: null };
+const GIRL_K = 0.75;
+// de haakjes aan de buitenkant van een huizenpaar (daar gooit het huis een ketting om een bezoeker)
+function ringPos(h, side) {
+  const s = scaleAt(h.y) * HOUSE_K;
+  return { x: h.x + side * PAIR.outer * s, y: h.y + PAIR.ay * s, s };
+}
+function vastClear() {
+  VAST.bridges = []; VAST.sig = '';
+  if (VAST.girl) { VAST.girl.g.remove(); VAST.girl = null; }
+}
+// een ketting van schakels, van de kleur van het ene huisje naar die van het andere (zoals in de tekening)
+function drawChain(parent, A, B, c1, c2, sm, id) {
+  const dist = Math.hypot(B.x - A.x, B.y - A.y);
+  const C = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 + 0.1 * dist + 14 * sm };
+  const g = el('g', { 'pointer-events': 'none' }, parent);
+  const grad = el('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: A.x.toFixed(1), y1: A.y.toFixed(1), x2: B.x.toFixed(1), y2: B.y.toFixed(1) }, g);
+  el('stop', { offset: 0, 'stop-color': c1 }, grad);
+  el('stop', { offset: 1, 'stop-color': c2 }, grad);
+  const d = `M${A.x.toFixed(1)} ${A.y.toFixed(1)} Q${C.x.toFixed(1)} ${C.y.toFixed(1)} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
+  const f = n => (n * sm * 1.3).toFixed(2);
+  const line = attrs => el('path', { d, fill: 'none', ...attrs }, g);
+  line({ stroke: 'rgba(40,30,110,.16)', 'stroke-width': f(12), 'stroke-linecap': 'round', transform: `translate(0 ${f(7)})` });   // schaduw
+  // schakels die je van opzij ziet (dunne staafjes) en schakels die je van voren ziet (ringetjes)
+  line({ stroke: `url(#${id})`, 'stroke-width': f(4), 'stroke-dasharray': `${f(9)} ${f(9)}`, 'stroke-dashoffset': f(-5) });
+  line({ stroke: 'rgba(20,16,60,.3)', 'stroke-width': f(4), 'stroke-dasharray': `${f(9)} ${f(9)}`, 'stroke-dashoffset': f(-5) });
+  line({ stroke: `url(#${id})`, 'stroke-width': f(12), 'stroke-linecap': 'round', 'stroke-dasharray': `${f(2)} ${f(16)}` });
+  line({ stroke: 'rgba(255,255,255,.75)', 'stroke-width': f(4.5), 'stroke-linecap': 'round', 'stroke-dasharray': `${f(1.5)} ${f(16.5)}`, 'stroke-dashoffset': f(-.25) });
+}
+// waar de ketting van elk huizenpaar ligt, in de wereld (voor het meisje dat erover loopt)
+function vastBuild(hs) {
+  VAST.bridges = hs.map(h => {
+    const s = scaleAt(h.y) * HOUSE_K, P_ = (x, y) => ({ x: h.x + x * s, y: h.y + y * s, s });
+    return { h, A: P_(PAIR.ax, PAIR.ay), B: P_(-PAIR.ax, PAIR.ay), C: P_(0, PAIR.ay + PAIR.sag), sm: PAIR.K * s, len: -2 * PAIR.ax * s * 1.08, depth: h.y + 0.05 };
+  });
+}
+
+// het blonde meisje met de paarse jurk uit de tekening
+function makeGirl() {
+  const g = el('g', { 'pointer-events': 'none' }, world);
+  const body = el('g', {}, g);
+  const G = { g, body, phase: 0, dir: 1, x: 0, y: 0, s: 1, depth: 0 };
+  P(body, 'M-13 -62 Q-17 -44 -12 -32 Q0 -28 12 -32 Q17 -44 13 -62 Z', { fill: '#ffd43b', stroke: '#f59f00', 'stroke-width': 1.2 });
+  G.legL = limb(body, -4, -24, 20, SKIN, 3.4);
+  G.legR = limb(body, 4, -24, 20, SKIN, 3.4);
+  for (const l of [G.legL, G.legR]) el('ellipse', { cx: 1.4, cy: 21, rx: 4.2, ry: 2.6, fill: '#5f3dc4' }, l);
+  P(body, 'M-6.5 -49 L6.5 -49 L15 -21 Q0 -16.5 -15 -21 Z', { fill: '#7048e8', stroke: '#4c2a9e', 'stroke-width': 1.4, 'stroke-linejoin': 'round' });
+  P(body, 'M-3 -44 L-9 -24 M3 -44 L1 -22 M7 -40 L10.5 -25', { stroke: '#5f3dc4', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: .7 });
+  G.armL = limb(body, -6, -46, 18, SKIN, 3.2);
+  G.armR = limb(body, 6, -46, 18, SKIN, 3.2);
+  for (const a of [G.armL, G.armR]) el('circle', { cy: 18.6, r: 2.5, fill: SKIN }, a);
+  head(body);
+  P(body, 'M-13.5 -60 Q-14.5 -77 0 -77 Q14.5 -77 13.5 -60 Q9 -69 3 -67 Q-3 -71 -13.5 -60 Z', { fill: '#ffd43b', stroke: '#f59f00', 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+  P(body, 'M-13 -62 Q-17 -48 -14.5 -36 M13 -62 Q17 -48 14.5 -36', { stroke: '#ffd43b', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
+  P(body, 'M-7 -61 q2.6 -3.2 5.2 0 M1.8 -61 q2.6 -3.2 5.2 0', { stroke: '#1d1d1d', 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round' });
+  P(body, 'M-4 -55.5 q4 3.6 8 0', { stroke: '#1d1d1d', 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round' });
+  el('ellipse', { cx: -8, cy: -56.5, rx: 2.6, ry: 1.5, fill: '#ff8787', opacity: .5 }, body);
+  el('ellipse', { cx: 8, cy: -56.5, rx: 2.6, ry: 1.5, fill: '#ff8787', opacity: .5 }, body);
+  return G;
+}
+// waar je staat op een ketting (t van 0 tot 1)
+function girlPoint(b, t) {
+  const u = 1 - t;
+  return { x: u * u * b.A.x + 2 * u * t * b.C.x + t * t * b.B.x,
+           y: u * u * b.A.y + 2 * u * t * b.C.y + t * t * b.B.y - 5 * b.sm,
+           s: b.A.s + (b.B.s - b.A.s) * t };
+}
+function placeGirl(hs) {
+  const G = VAST.girl;
+  G.g.style.display = hs.length ? '' : 'none';
+  if (VAST.bridges.length) {
+    Object.assign(G, { br: pick(VAST.bridges), t: rnd(.3, .7), dir: Math.random() < .5 ? 1 : -1, state: 'walk', timer: rnd(2, 4) });
+  } else if (hs.length) Object.assign(G, { state: 'roof', house: hs[0], dir: 1 });
+}
+// springen: omdraaien aan het eind van de ketting, of over het dak naar een ander huizenpaar
+function girlHop(G, H, target, tTarget, dirNew) {
+  const p1 = girlPoint(target, tTarget), sH = scaleAt(H.y) * HOUSE_K;
+  const dist = Math.hypot(p1.x - G.x, p1.y - G.y), far = dist > 60 * sH;
+  G.hop = { x0: G.x, y0: G.y, s0: G.s, x1: p1.x, y1: p1.y, s1: p1.s, k: 0, dur: far ? clamp(dist / 420, 1, 1.9) : .45,
+            peak: far ? Math.min(G.y, p1.y, H.y - 200 * sH) - 50 * sH : Math.min(G.y, p1.y) - 26 * sH, house: target.h.y > H.y ? target.h : H };
+  G.next = { br: target, t: tTarget, dir: dirNew };
+  G.state = 'hop';
+}
+function updateGirl(dt) {
+  const G = VAST.girl;
+  if (G.g.style.display === 'none') return;
+  G.phase += dt * 8;
+  if (G.state === 'walk') {
+    const b = G.br;
+    G.t += G.dir * 40 * b.sm * dt / b.len;
+    G.timer -= dt;
+    if (G.t >= 1 || G.t <= 0) {
+      G.t = clamp(G.t, 0, 1);
+      const H = b.h, end = G.t >= 1 ? 1 : -1;
+      // naar het dichtstbijzijnde huizenpaar aan die kant, maar niet altijd: ze draait ook vaak gewoon om
+      const others = VAST.bridges.filter(o => o !== b && Math.sign(o.h.x - H.x) === end && Math.abs(o.h.y - H.y) < 260);
+      others.sort((p, q) => Math.abs(p.h.x - H.x) - Math.abs(q.h.x - H.x));
+      if (others.length && Math.random() < .6) { const o = others[0]; girlHop(G, H, o, end > 0 ? 0 : 1, end); }
+      else girlHop(G, H, b, G.t, -G.dir);
+    } else if (G.timer <= 0) {
+      const r = Math.random();
+      if (r < .35) { G.state = 'sit'; G.timer = rnd(2.5, 4.5); }
+      else if (r < .6) { G.state = 'wave'; G.timer = rnd(1.2, 2); }
+      else G.timer = rnd(2, 5);
+    }
+  } else if (G.state === 'sit' || G.state === 'wave') {
+    G.timer -= dt;
+    if (G.timer <= 0) { G.state = 'walk'; G.timer = rnd(2, 5); }
+  } else if (G.state === 'hop') {
+    G.hop.k = Math.min(1, G.hop.k + dt / G.hop.dur);
+    if (G.hop.k >= 1) Object.assign(G, { br: G.next.br, t: G.next.t, dir: G.next.dir, state: 'walk', timer: rnd(1.5, 4) });
+  }
+  let tilt = 0, lift = 0;
+  const sw = Math.sin(G.phase);
+  if (G.state === 'roof') {
+    const H = G.house, sH = scaleAt(H.y) * HOUSE_K;
+    G.x = H.x - 4 * sH; G.y = H.y - 172 * sH; G.s = sH; G.depth = H.y + 0.2;
+  } else if (G.state === 'hop') {
+    const h = G.hop, k = h.k;
+    G.x = h.x0 + (h.x1 - h.x0) * k;
+    G.y = h.y0 + (h.y1 - h.y0) * k - 4 * k * (1 - k) * ((h.y0 + h.y1) / 2 - h.peak);
+    G.s = h.s0 + (h.s1 - h.s0) * k; G.depth = h.house.y + 0.1;
+    tilt = Math.sin(k * Math.PI) * 14;
+  } else {
+    const p = girlPoint(G.br, G.t);
+    G.x = p.x; G.y = p.y; G.s = p.s; G.depth = G.br.h.y + 0.1;
+  }
+  if (G.state === 'walk') {
+    // balanceren met de armen wijd, net als in de tekening
+    setRot(G.legL, sw * 22); setRot(G.legR, -sw * 22);
+    setRot(G.armL, 84 + sw * 12); setRot(G.armR, -84 + sw * 12);
+    tilt = Math.sin(G.phase * .45) * 8; lift = -Math.abs(sw) * 2;
+  } else if (G.state === 'sit') {
+    // zitten op de ketting en met de beentjes bungelen
+    setRot(G.legL, -18 + sw * 24); setRot(G.legR, -18 - sw * 24);
+    setRot(G.armL, 28); setRot(G.armR, -28);
+    lift = 21;
+  } else if (G.state === 'wave' || G.state === 'roof') {
+    setRot(G.legL, 0); setRot(G.legR, 0);
+    setRot(G.armL, 22); setRot(G.armR, -150 + Math.sin(G.phase * 1.5) * 24);
+  } else {
+    setRot(G.legL, 34); setRot(G.legR, -34);
+    setRot(G.armL, 150); setRot(G.armR, -150);
+  }
+  G.body.setAttribute('transform', `translate(0 ${lift.toFixed(1)}) rotate(${tilt.toFixed(1)} 0 -24)`);
+  const k = G.s * GIRL_K;
+  G.g.setAttribute('transform', `translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) scale(${(k * G.dir).toFixed(3)} ${k.toFixed(3)})`);
+}
+function updateVast(dt) {
+  updateVastSky(dt);
+  const hs = state.houses.filter(h => worldOf(h) === 'vast');
+  const sig = hs.map(h => `${h.id}:${Math.round(h.x)}:${Math.round(h.y)}:${h.wall}`).join('|');
+  if (sig !== VAST.sig) {
+    VAST.sig = sig;
+    vastBuild(hs);
+    if (!VAST.girl) VAST.girl = makeGirl();
+    placeGirl(hs);
+  }
+  if (VAST.girl) updateGirl(dt);
+}
+
 /* ---------- werelden wisselen ---------- */
 function showWorld() {
   exitMode(); select(null);
@@ -3945,6 +4484,7 @@ function showWorld() {
   views.clear();
   for (const w of walkers) w.g.remove();
   walkers.length = 0;
+  vastClear();
   $('rarePill').hidden = true; rareCooldown = Math.max(rareCooldown, 8);
   svg.dataset.world = state.world;
   document.body.dataset.world = state.world;
@@ -3969,6 +4509,7 @@ state.avatars = state.avatars || { trol: state.avatar || 'blond', heks: 'heksje'
 // het poepje en de drol van eerst zijn vervangen door de personen uit de tekening
 if (!['zeldzaam', ...WORLDS.wc.people].includes(state.avatars.wc)) state.avatars.wc = 'wcmeisje';
 state.avatars.snoep = state.avatars.snoep || 'regenboog';
+if (!['zeldzaam', ...WORLDS.vast.people].includes(state.avatars.vast)) state.avatars.vast = 'tweeling';
 delete state.avatar;
 state.world = state.world || 'trol';
 state.houses.forEach(h => { h.rooms = h.rooms || []; h.best = h.best || {}; h.world = h.world || 'trol'; });
@@ -3996,6 +4537,14 @@ if (!state.snoepDemo) {
   state.snoepDemo = true;
   save();
 }
+if (!state.vastDemo) {
+  // het huizenpaar uit de tekening: een paars en een blauw huisje, met een ketting aan elkaar vast
+  const a = newHouse(800, 660, 'vast');
+  Object.assign(a, { name: 'Huize Hand-in-hand', num: 68, wall: '#7048e8', wall2: '#1c5fd0', roof: '#ffffff', door: '#ffffff', rooms: ['hindernis', 'schommel'] });
+  state.houses.push(a);
+  state.vastDemo = true;
+  save();
+}
 showWorld();
 if (firstVisit) setTimeout(() => toast('Wie langs een trolhuis loopt, wordt getrold! Elke trol = 5 munten.'), 600);
 
@@ -4015,6 +4564,7 @@ function frame(now) {
   }
   if (state.world === 'wc') updateWcSky(dt);
   if (state.world === 'snoep') updateSnoepSky(dt);
+  if (state.world === 'vast') updateVast(dt);
   spawnTimer -= dt;
   if (!rareOnField()) rareCooldown -= dt;
   const want = clamp(3 + views.size * 2, 4, 16);
