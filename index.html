@@ -250,7 +250,6 @@ body.touch-ui .in-hint{display:none}
 /* K-popkamers */
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .45s ease-in-out infinite alternate}
 @keyframes flame{from{transform:scaleY(.75)}to{transform:scaleY(1.15)}}
-.smell{animation:floatUp 1.3s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.flame{animation:none}}
 /* Vastzitwereld */
 .twinheart{animation:twinheart 1.6s ease-in-out infinite alternate}
@@ -3998,7 +3997,6 @@ BUILDERS.gerecht = function (L, bg, dyn, ox, w, ri) {
   el('rect', { x: -90, y: -6, width: 180, height: 60, rx: 6, fill: '#c08a4a', stroke: '#8d5524', 'stroke-width': 5 }, tray);
   P(tray, 'M-70 0 V48 M-40 0 V48 M-10 0 V48 M20 0 V48 M50 0 V48', { stroke: '#a0612b', 'stroke-width': 4 });
   gr.dishG = el('g', { transform: 'translate(0 -6)' }, tray);
-  gr.smell = el('g', {}, tray);
   gr.lid = el('g', {}, tray);
   el('ellipse', { cx: 0, cy: -6, rx: 80, ry: 9, fill: '#868e96' }, gr.lid);
   P(gr.lid, 'M-74 -8 Q-74 -96 0 -96 Q74 -96 74 -8 Z', { fill: '#ced4da', stroke: '#495057', 'stroke-width': 4 });
@@ -4014,43 +4012,34 @@ BUILDERS.gerecht = function (L, bg, dyn, ox, w, ri) {
 function resetGerecht(gr) {
   Object.assign(gr, { active: false, done: false, wins: 0, phase: 'idle', t: 0, last: null });
   gr.lid.setAttribute('transform', '');
-  gr.dishG.replaceChildren(); gr.smell.replaceChildren();
+  gr.dishG.replaceChildren(); gr.bag = null;
   setBarrier(gr.barrier, false);
 }
+// lekker en vies komen eerlijk om de beurt uit een zak: steeds twee lekker en twee vies, door elkaar
 function dishRound(gr) {
+  if (!gr.bag || !gr.bag.length) gr.bag = [true, true, false, false].sort(() => Math.random() - .5);
+  const good = gr.bag.pop();
   let d;
-  do d = pick(DISHES); while (d === gr.last);
+  do d = pick(DISHES.filter(x => x.good === good)); while (d === gr.last);
   gr.dish = gr.last = d;
-  gr.dishG.replaceChildren(); gr.smell.replaceChildren();
+  gr.dishG.replaceChildren();
   d.draw(gr.dishG);
   gr.lid.setAttribute('transform', '');
-  gr.phase = 'choose'; gr.t = 0; gr.sniff = rnd(1, 2.2);
+  gr.phase = 'choose'; gr.t = 0;
   showPTimer('goed gekozen', `${gr.wins}/${DISH_WINS}`, '', false);
 }
 function pickDish(gr, yes) {
   if (IN.p.spel !== gr || gr.phase !== 'choose') return;
   gr.yes = yes; gr.phase = 'lift'; gr.t = 0;
   replay(yes ? gr.ja : gr.nee, 'cardshake');
-  gr.smell.replaceChildren();
   floatText(yes ? 'Ja!' : 'Nee!', IN.p.x, IN.p.y - 250);
-}
-// heel even ruik je iets: hartjes bij iets lekkers, groene stinkwolkjes bij iets vies
-function dishSmell(gr) {
-  const g = el('g', { class: 'smell' }, gr.smell);
-  for (const dx of [-30, 0, 30]) {
-    if (gr.dish.good) drawHeart(g, dx, -112 - Math.abs(dx) * .3, 3, '#f06595');
-    else P(g, `M${dx} -100 q-8 -10 0 -20 q8 -10 0 -20`, { stroke: '#69db7c', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
-  }
-  setTimeout(() => g.remove(), 1300);
 }
 function updateGerechtSpel(gr, dt) {
   const p = IN.p;
   spelWalk(dt);
   gr.t += dt;
   for (const d of IN.taps) if (d === 'left' || d === 'right') { pickDish(gr, d === 'right'); break; }
-  if (gr.phase === 'choose') {
-    if (gr.t > gr.sniff) { dishSmell(gr); gr.sniff = gr.t + rnd(3.5, 5); }
-  } else if (gr.phase === 'lift') {
+  if (gr.phase === 'lift') {
     const u = clamp(gr.t / .5, 0, 1);
     gr.lid.setAttribute('transform', `translate(${(70 * u).toFixed(1)} ${(-150 * u).toFixed(1)}) rotate(${(30 * u).toFixed(1)})`);
     if (gr.t > .7) {
@@ -4058,7 +4047,7 @@ function updateGerechtSpel(gr, dt) {
       gr.phase = 'result'; gr.t = 0;
       if (good) { gr.wins++; p.cheerT = 1.3; }
       else { IN.falls++; p.scareT = 1.4; setFace(IN.fig.f, true); }
-      if (gr.yes && d.good) { floatText('Mmm, lekker!', p.x, p.y - 260); toast(`Smullen: ${d.name}!`); for (let i = 0; i < 4; i++) drawHeart(el('g', { class: 'floater', transform: `translate(${rnd(-60, 60).toFixed(0)} ${rnd(-300, -230).toFixed(0)})` }, el('g', { transform: `translate(${p.x} ${p.y})` }, lvlFx)), 0, 0, 4, '#f06595'); }
+      if (gr.yes && d.good) { floatText('Mmm, lekker!', p.x, p.y - 260); toast(`Smullen: ${d.name}!`); for (const c of ['#ffe066', '#ff8cc6', '#8ce99a']) puffs(p.x, p.y - 150, 1.1, 5, c, lvlFx); }
       else if (gr.yes) { floatText('BAH!', p.x, p.y - 260); toast(`Bah! Je moet ${d.name} opeten. Getrold!`); puffs(p.x, p.y - 150, 1.2, 8, '#8ce99a', lvlFx); }
       else if (d.good) { floatText('Jammer!', p.x, p.y - 260); toast(`Oh nee, het was ${d.name}! Dat mag je nu niet opeten.`); }
       else { floatText('Pfieuw!', p.x, p.y - 260); toast(`Gelukkig! Het was ${d.name}.`); }
@@ -4085,8 +4074,8 @@ function winGerecht(gr) {
   toast('Drie keer goed gekozen! Het hek is open.');
 }
 
-// STEM: het meisje zingt een liedje van la's. Zing het zo goed mogelijk na (de microfoon luistert)
-// geen microfoon? Tik dan de la's na: ▲ hoog, ◀ of ▶ midden, ▼ laag
+// STEM: het meisje zingt een liedje (la la la, sa rang hae, ba na na...). Zing het zo goed mogelijk na (de microfoon luistert)
+// geen microfoon? Tik het dan na: ▲ hoog, ◀ of ▶ midden, ▼ laag
 const STEM_LEN = [3, 4, 5], STEM_PASS = 60;
 const LA_MIDI = [60, 64, 69], LA_DUR = .42, LA_GAP = .14;
 let audioCtx = null;
@@ -4097,26 +4086,68 @@ function getAudio() {
   if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   return audioCtx;
 }
-// een gezongen "laa": een zaagtand met trilling, door de klinkerfilters van een a, met een l ervoor
-function singLa(t0, midi, dur, bright = 1) {
+// ze zingt niet alleen la la la: elk liedje heeft eigen woordjes
+const SONGS = [['la'], ['na'], ['oe'], ['mi'], ['hey'], ['ja'], ['sa', 'rang', 'hae'], ['ba', 'na', 'na'], ['dum', 'di'], ['jo']];
+// klinkers: de drie toonhoogtes (formanten) waar je mond een a, e, i, o of oe van maakt
+const VOWELS = { a: [850, 1220, 2810, 1], e: [480, 2100, 2800, 1.05], i: [330, 2400, 3100, 1.5], o: [520, 900, 2700, .95], oe: [360, 800, 2500, 1.5] };
+// een woordje = medeklinker ervoor (c), klinker (v) en soms een medeklinker erachter (end)
+const SYLS = { la: { c: 'l', v: 'a' }, na: { c: 'n', v: 'a' }, oe: { c: '', v: 'oe' }, mi: { c: 'm', v: 'i' }, hey: { c: 'h', v: 'e' },
+  ja: { c: 'j', v: 'a' }, jo: { c: 'j', v: 'o' }, sa: { c: 's', v: 'a' }, rang: { c: 'r', v: 'a', end: 'ng' }, hae: { c: 'h', v: 'e' },
+  ba: { c: 'b', v: 'a' }, dum: { c: 'd', v: 'oe', end: 'm' }, di: { c: 'd', v: 'i' } };
+let noiseBuf = null;
+function noise(ac) {
+  if (!noiseBuf) {
+    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const n = ac.createBufferSource();
+  n.buffer = noiseBuf;
+  return n;
+}
+// een gezongen woordje: een zaagtand met trilling, door de klinkerfilters, met de medeklinkers eromheen
+function singSyl(t0, midi, dur, word = 'la', bright = 1) {
   const ac = getAudio();
   if (!ac) return;
+  const sp = SYLS[word] || SYLS.la, V = VOWELS[sp.v];
+  const hiss = sp.c === 's' || sp.c === 'h';
+  const vs = t0 + (hiss ? .09 : 0), te = t0 + dur;   // de stem begint na de s of h
   const f = 440 * 2 ** ((midi - 69) / 12);
   const osc = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), amp = ac.createGain();
-  osc.type = 'sawtooth'; osc.frequency.setValueAtTime(f * .97, t0); osc.frequency.linearRampToValueAtTime(f, t0 + .06);
+  osc.type = 'sawtooth'; osc.frequency.setValueAtTime(f * .97, vs); osc.frequency.linearRampToValueAtTime(f, vs + .06);
   lfo.frequency.value = 5.6; lg.gain.value = f * .012;
   lfo.connect(lg); lg.connect(osc.frequency);
-  amp.gain.setValueAtTime(0, t0); amp.gain.linearRampToValueAtTime(.9, t0 + .05);
-  amp.gain.setValueAtTime(.9, t0 + dur - .09); amp.gain.linearRampToValueAtTime(0, t0 + dur);
-  for (const [F, Q, gv] of [[820, 6, 1.6], [1180, 8, 1], [2800 * bright, 10, .5]]) {
+  const A = .75 * V[3], soft = sp.c === 'n' || sp.c === 'm';
+  amp.gain.setValueAtTime(soft ? A * .35 : 0, vs);
+  if (soft) amp.gain.linearRampToValueAtTime(A * .35, vs + .06);
+  amp.gain.linearRampToValueAtTime(A, vs + (sp.c === 'b' || sp.c === 'd' ? .02 : soft ? .1 : .05));
+  amp.gain.setValueAtTime(A, te - (sp.end ? .16 : .09));
+  if (sp.end) amp.gain.linearRampToValueAtTime(A * .45, te - .05);
+  amp.gain.linearRampToValueAtTime(0, te);
+  // waar de klinkerfilters beginnen: zo klinkt de medeklinker ervoor
+  const START = { l: [330, null], n: [250, 1600], m: [250, 900], r: [420, 1300], j: [280, 2300], b: [300, 800], d: [300, 1700] }[sp.c];
+  const END = { ng: [280, 1300], m: [250, 900] }[sp.end];
+  [[V[0], 6, 1.6], [V[1], 8, 1], [V[2] * bright, 10, .5]].forEach(([F, Q, gv], k) => {
     const bp = ac.createBiquadFilter(), gg = ac.createGain();
     bp.type = 'bandpass'; bp.Q.value = Q; gg.gain.value = gv;
-    bp.frequency.setValueAtTime(F, t0);
-    if (F === 820) { bp.frequency.setValueAtTime(330, t0); bp.frequency.linearRampToValueAtTime(820, t0 + .08); }
+    const from = START && k < 2 ? START[k] : null;
+    if (from) { bp.frequency.setValueAtTime(from, vs); bp.frequency.linearRampToValueAtTime(F, vs + (sp.c === 'j' ? .11 : .08)); }
+    else bp.frequency.setValueAtTime(F, vs);
+    if (END && k < 2) { bp.frequency.setValueAtTime(F, te - .16); bp.frequency.linearRampToValueAtTime(END[k], te - .06); }
     osc.connect(bp); bp.connect(gg); gg.connect(amp);
-  }
+  });
   amp.connect(ac.destination);
-  osc.start(t0); lfo.start(t0); osc.stop(t0 + dur + .05); lfo.stop(t0 + dur + .05);
+  osc.start(vs); lfo.start(vs); osc.stop(te + .05); lfo.stop(te + .05);
+  // de sss of hhh: geruis voordat de stem begint
+  if (hiss) {
+    const n = noise(ac), fl = ac.createBiquadFilter(), ng = ac.createGain();
+    fl.type = sp.c === 's' ? 'highpass' : 'bandpass';
+    fl.frequency.value = sp.c === 's' ? 4500 : V[1]; fl.Q.value = sp.c === 's' ? .7 : 1;
+    ng.gain.setValueAtTime(0, t0); ng.gain.linearRampToValueAtTime(sp.c === 's' ? .5 : .35, t0 + .03);
+    ng.gain.linearRampToValueAtTime(0, vs + .03);
+    n.connect(fl); fl.connect(ng); ng.connect(ac.destination);
+    n.start(t0); n.stop(vs + .05);
+  }
 }
 // de microfoon: toonhoogte zoeken met autocorrelatie
 const MIC = { stream: null, an: null, buf: null, asked: false, ok: false };
@@ -4167,7 +4198,7 @@ function micPitch() {
 }
 BUILDERS.stem = function (L, bg, dyn, ox, w, ri) {
   const cx = ox + w / 2;
-  // het bord met de la's: paarse bolletjes zijn het liedje, de roze lijn is jouw stem
+  // het bord met het liedje: paarse bolletjes zijn het liedje, de roze lijn is jouw stem
   const bx0 = cx - 470, bx1 = cx + 150, by0 = 380, by1 = 600;
   el('rect', { x: bx0 - 20, y: by0 - 20, width: bx1 - bx0 + 40, height: by1 - by0 + 40, rx: 20, fill: '#fff', stroke: '#5f3dc4', 'stroke-width': 6 }, bg);
   for (let i = 0; i < 3; i++) {
@@ -4192,7 +4223,7 @@ BUILDERS.stem = function (L, bg, dyn, ox, w, ri) {
 };
 function resetStem(st) {
   stemQuiet(st);
-  Object.assign(st, { active: false, done: false, round: 0, phase: 'idle', t: 0, tune: null, track: [], taps: [] });
+  Object.assign(st, { active: false, done: false, round: 0, phase: 'idle', t: 0, tune: null, words: [], song: null, track: [], taps: [] });
   st.notesG.replaceChildren(); st.lineG.replaceChildren(); st.scoreG.replaceChildren(); st.lala.replaceChildren();
   setFace(st.host.f, false);
   setBarrier(st.barrier, false);
@@ -4207,13 +4238,22 @@ function stemRound(st, again) {
     const n = STEM_LEN[st.round - 1];
     do st.tune = Array.from({ length: n }, () => Math.floor(rnd(0, 3)));
     while (new Set(st.tune).size < 2 || st.tune.some((v, i) => i > 1 && v === st.tune[i - 1] && v === st.tune[i - 2]));
+    let song;
+    do song = pick(SONGS); while (song === st.song);
+    st.song = song;
+    st.words = st.tune.map((_, i) => song[i % song.length]);
   }
   st.notesG.replaceChildren(); st.lineG.replaceChildren(); st.scoreG.replaceChildren();
-  st.dots = st.tune.map((lv, i) => el('circle', { cx: stemNoteX(st, i, st.tune.length), cy: laY(st, LA_MIDI[lv]), r: 20, fill: '#9775fa', stroke: '#5f3dc4', 'stroke-width': 4, opacity: .25 }, st.notesG));
+  st.dots = st.tune.map((lv, i) => {
+    const g = el('g', { opacity: .25 }, st.notesG), x = stemNoteX(st, i, st.tune.length), y = laY(st, LA_MIDI[lv]);
+    el('circle', { cx: x, cy: y, r: 20, fill: '#9775fa', stroke: '#5f3dc4', 'stroke-width': 4 }, g);
+    txt(g, x, lv === 2 ? y + 50 : y - 30, st.words[i], 30, { fill: '#5f3dc4' });   // het woordje bij het bolletje
+    return g;
+  });
   st.phase = 'sing'; st.t = -.5; st.sung = -1;
   st.track = []; st.taps = []; st.heard = 0; st.quiet = 0;
   const ac = getAudio();
-  if (ac) st.tune.forEach((lv, i) => singLa(ac.currentTime + .5 + i * (LA_DUR + LA_GAP), LA_MIDI[lv], LA_DUR));
+  if (ac) st.tune.forEach((lv, i) => singSyl(ac.currentTime + .5 + i * (LA_DUR + LA_GAP), LA_MIDI[lv], LA_DUR, st.words[i]));
   showPTimer('liedje', `${st.round}/${STEM_LEN.length}`, '', false);
 }
 // jezelf terughoren: tijdens het nazingen neemt de microfoon je op
@@ -4265,7 +4305,8 @@ function stemListen(st) {
   st.phase = 'listen'; st.t = 0;
   recStart(st);
   st.youPath = P(st.lineG, 'M0 0', { stroke: '#f06595', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-  toast(MIC.ok ? 'Jouw beurt! Zing het na, la la la!' : 'Jouw beurt! Tik de la\'s na: ▲ hoog, ◀ ▶ midden, ▼ laag.');
+  const lyric = st.words.join(' ');
+  toast(MIC.ok ? `Jouw beurt! Zing het na: ${lyric}!` : `Jouw beurt! Tik het na (${lyric}): ▲ hoog, ◀ ▶ midden, ▼ laag.`);
 }
 // hoe goed lijkt jouw lijn op het liedje? Hoe hoog je zingt maakt niet uit, het gaat om omhoog en omlaag
 function stemScore(st) {
@@ -4317,7 +4358,7 @@ function updateStemSpel(st, dt) {
     if (on && i !== st.sung) {
       st.sung = i;
       st.dots[i].setAttribute('opacity', 1);
-      const t = txt(el('g', { class: 'floater' }, el('g', { transform: `translate(${st.cx + 290 + rnd(-30, 30)} ${FLOOR - 270})` }, lvlFx)), 0, 0, 'la', 46, { fill: '#7048e8', stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
+      const t = txt(el('g', { class: 'floater' }, el('g', { transform: `translate(${st.cx + 290 + rnd(-30, 30)} ${FLOOR - 270})` }, lvlFx)), 0, 0, st.words[i], 46, { fill: '#7048e8', stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
       setTimeout(() => t.parentNode.parentNode.remove(), 1300);
     }
     if (st.t > n * (LA_DUR + LA_GAP) + .2) stemListen(st);
@@ -4328,7 +4369,7 @@ function updateStemSpel(st, dt) {
     for (const d of IN.taps) {
       const lv = d === 'up' ? 2 : d === 'down' ? 0 : 1;
       st.taps.push(lv);
-      singLa(getAudio() ? audioCtx.currentTime : 0, LA_MIDI[lv] + 12, .3, 1.3);
+      singSyl(getAudio() ? audioCtx.currentTime : 0, LA_MIDI[lv] + 12, .3, st.words[Math.min(st.taps.length - 1, n - 1)], 1.3);
       el('circle', { cx: stemNoteX(st, st.taps.length - 1, n), cy: laY(st, LA_MIDI[lv]), r: 13, fill: '#f06595', stroke: '#a61e4d', 'stroke-width': 3 }, st.lineG);
       p.singT = .3;
       if (st.taps.length >= n) {
@@ -4359,7 +4400,7 @@ function updateStemSpel(st, dt) {
       else if (st.rec) stemPlayback(st, score);
       else stemResult(st, score);
     } else if (!st.track.length && st.t > (MIC.ok ? 7 : 12)) {
-      toast(MIC.ok ? 'Ik hoor niks. Zing het na, of tik de la\'s na met ▲ ◀ ▶ ▼.' : 'Tik de la\'s na: ▲ hoog, ◀ ▶ midden, ▼ laag.');
+      toast(MIC.ok ? 'Ik hoor niks. Zing het na, of tik het na met ▲ ◀ ▶ ▼.' : 'Tik het liedje na: ▲ hoog, ◀ ▶ midden, ▼ laag.');
       stemRound(st, true);
     }
     return;
