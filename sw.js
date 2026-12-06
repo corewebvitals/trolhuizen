@@ -1,7 +1,7 @@
 /* Service worker voor Trolhuizen.
    Nieuwe versie uitbrengen? Verhoog VERSION. Spelers krijgen dan de melding
    "Er is een nieuwe versie" en kunnen met één tik bijwerken. */
-const VERSION = 'trolhuizen-v17';
+const VERSION = 'trolhuizen-v18';
 const FONT_CACHE = 'trolhuizen-fonts';
 const SHELL = [
   './',
@@ -13,6 +13,7 @@ const SHELL = [
   './assets/snoep-schets-klein.jpg',
   './assets/vast-schets-klein.jpg',
   './assets/kpop-schets-klein.jpg',
+  './assets/boog-schets-klein.jpg',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

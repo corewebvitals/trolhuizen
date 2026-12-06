@@ -26,12 +26,19 @@ Na de eerste keer werkt het ook zonder internet.
   krijgt een ketting om zich heen en zit even vast. In de **K-popwereld** (lichtblauwe lucht met de zon
   in de hoek, K-POP in de lucht, zwevende muzieknootjes, een songtekstblaadje, een ster, zoeklichten en op het gras
   lichtstaafjes, speakers en microfoons) bouw je hoge K-poptorens met schuine lichtstrepen, een K-POP-neonbord, een
-  raampje en een strikje. Wie getrold wordt, moet even dansen. Elke wereld heeft zijn eigen huizen.
+  raampje en een strikje. Wie getrold wordt, moet even dansen. De **Regenboogwereld** lijkt een heel lief plaatje: een roze
+  lucht, paars gras, regenboogjes aan de horizon, sterren en hartjes in de lucht en huizen die een regenboog zijn, met een
+  deur, een hartje en nummer 68. Maar kijk goed: de gezichtjes hebben tandjes en soms gloeien hun oogjes rood. Achter in het
+  veld staan ballonnen die op een bloem lijken. Kijk je er even niet naar (met je muis of vinger), dan worden ze dikker en
+  gaan ze BOEM; daarna groeit er een nieuwe. Wie getrold wordt, krijgt vaak een knappende bloemballon in zijn gezicht.
+  Elke wereld heeft zijn eigen huizen.
 - **Bezoekers:** in de Trolwereld lopen het blonde meisje, het regenboogmeisje en de jongen met het tasje;
   in de Heksenwereld het heksje, de hond en de kat (alle drie met een heksenhoed);
   in de WC Poepier Wereld het meisje, de jongen, de ballerina, de hond, de kat en de drolletjemeneer
   (de meisjes, de hond en de kat dragen een haarband met een poepje erop);
   in Snoepland voorlopig dezelfde bezoekers als in de Trolwereld;
+  in de Regenboogwereld het meisje in het rood (rood is haar lievelingskleur en ze houdt van smerig bloed: als ze getrold wordt,
+  spettert het rood), en verder voorlopig de bezoekers uit de Trolwereld;
   in de K-popwereld drie meisjes met een lichtblauw zwaard: het meisje met de lange paarse vlecht en paarse tekens
   op haar lijf, het stoere meisje met het roze haar en het meisje met de bruine knotjes en een waaier van zwaardjes;
   in de Vastzitwereld de tweeling (elk met een vlecht; hun blauwe en paarse paardenstaarten zijn in elkaar gedraaid, met een hartje erboven),
@@ -81,6 +88,8 @@ Na de eerste keer werkt het ook zonder internet.
 - `personen-schets4-vastzitwereld.jpg`: de bezoekers van de Vastzitwereld (ligt op zijn kant)
 - `wereld-huis-schets6(kpopwereld).jpg`: de K-popwereld met de K-poptoren (ligt op zijn kop)
 - `personen-schets5-kpopwereld.jpg`: de bezoekers van de K-popwereld (ligt op zijn kop)
+- `wereld-huis-schets7(regenboogwereld).jpg`: de Regenboogwereld met het regenbooghuis en de bloemballon (ligt op zijn kant)
+- `personen-schets6-regenboogwereld.jpg`: het meisje in het rood uit de Regenboogwereld
 - `kamers-schets6(kpopwereld).jpg`: de kamers Noedels, Demon, Gerecht en Stem (ligt op zijn kop)
 
 ## Nieuwe versie uitbrengen

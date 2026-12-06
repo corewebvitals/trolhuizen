@@ -41,12 +41,13 @@ input{-webkit-user-select:text;user-select:text}
 #bg{position:fixed;inset:0;width:100%;height:100%;display:block}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 #scene.flat .scenery{display:none}
-#scene:not([data-world="trol"]) .w-trol, #scene:not([data-world="heks"]) .w-heks, #scene:not([data-world="wc"]) .w-wc, #scene:not([data-world="snoep"]) .w-snoep, #scene:not([data-world="vast"]) .w-vast, #scene:not([data-world="kpop"]) .w-kpop{display:none}
+#scene:not([data-world="trol"]) .w-trol, #scene:not([data-world="heks"]) .w-heks, #scene:not([data-world="wc"]) .w-wc, #scene:not([data-world="snoep"]) .w-snoep, #scene:not([data-world="vast"]) .w-vast, #scene:not([data-world="kpop"]) .w-kpop, #scene:not([data-world="boog"]) .w-boog{display:none}
 body[data-world="heks"]{background:#cfe6fb}
 body[data-world="wc"]{background:#bfe6fa}
 body[data-world="snoep"]{background:#ddd0ff}
 body[data-world="vast"]{background:#d9ddff}
 body[data-world="kpop"]{background:#c5f6fa}
+body[data-world="boog"]{background:#ffd6e8}
 .top-left{display:flex;flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none}
 .worlds{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
 .world-btn{font:inherit;font-size:18px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:3px 12px 5px 8px;cursor:pointer;
@@ -247,6 +248,10 @@ body.touch-ui .in-hint{display:none}
 .notefly{animation:notefly 1.3s ease-out forwards}
 @keyframes notefly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),-70px) scale(1.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.knote,.kstripe,.kneon,.kbeam,.kbob{animation:none}}
+/* Regenboogwereld: soms gloeien de oogjes rood of zie je tandjes */
+.bpeek{opacity:0;animation:bpeek 9s linear infinite;animation-delay:var(--bpeek-delay,0s)}
+@keyframes bpeek{0%,91%{opacity:0}92%,97%{opacity:1}98%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bpeek{animation:none}}
 /* K-popkamers */
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .45s ease-in-out infinite alternate}
 @keyframes flame{from{transform:scaleY(.75)}to{transform:scaleY(1.15)}}
@@ -758,6 +763,115 @@ body.pad4 .touch .dnbtn{display:block}
       <path d="M-4 5 q4 3.5 8 0" stroke="#5c5f99" stroke-width="2" fill="none" stroke-linecap="round"/>
     </g>
 
+    <!-- ======== HET REGENBOOGHUIS (naar de schets van de Regenboogwereld) ======== -->
+    <!-- het lijkt een heel lief plaatje, maar als je goed kijkt hebben de gezichtjes tandjes -->
+    <symbol id="boogHouse" viewBox="0 0 200 200" overflow="visible">
+      <g transform="translate(100 196) scale(1.4) translate(-100 -196)">
+      <!-- binnen in de boog: de kleur van het huis -->
+      <path d="M6 196 A94 109 0 0 1 194 196 Z" style="fill:var(--wall)"/>
+      <path d="M6 196 A94 109 0 0 1 194 196 Z" fill="url(#hatchBoogWall)"/>
+      <!-- de regenboog: zeven banen, van buiten naar binnen -->
+      <g fill="none" stroke-width="10" stroke-linecap="butt">
+        <path d="M11 196 A89 102.4 0 0 1 189 196" stroke="#ff5f3a"/>
+        <path d="M21 196 A79 90.9 0 0 1 179 196" stroke="#ffa94d"/>
+        <path d="M31 196 A69 79.4 0 0 1 169 196" stroke="#ffe066"/>
+        <path d="M41 196 A59 67.9 0 0 1 159 196" stroke="#2f9e44"/>
+        <path d="M51 196 A49 56.4 0 0 1 149 196" stroke="#4dabf7"/>
+        <path d="M61 196 A39 44.9 0 0 1 139 196" stroke="#7048e8"/>
+        <path d="M71 196 A29 33.4 0 0 1 129 196" stroke="#f3a6d3"/>
+      </g>
+      <!-- krijtstreepjes over de banen -->
+      <path d="M6 196 A94 109 0 0 1 194 196 L124 196 A24 27.6 0 0 0 76 196 Z" fill="url(#hatchBoogBands)"/>
+      <!-- het nummerbordje bovenop -->
+      <rect x="88" y="109" width="24" height="14" rx="3" fill="#fff" stroke="#7048e8" stroke-width="1.8"/>
+      <!-- verstopte gezichtjes: ^^ en een tandje -->
+      <g stroke="#5f3dc4" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M27 150 l2.5 -3 l2.5 3 M35 148 l2.5 -3 l2.5 3"/>
+        <path d="M29 156 q4 3 8 -1"/>
+        <path d="M131 124 h.1 M136 123 h.1" stroke-width="2.6"/>
+        <path d="M130 130 q3 4 7 0"/>
+      </g>
+      <path d="M31.5 156.8 l1.4 3 l1.4 -2.9 Z M133 131 l1.2 2.8 l1.3 -2.7 Z" fill="#fff" stroke="#5f3dc4" stroke-width=".8" stroke-linejoin="round"/>
+      <!-- heel soms gloeien hun oogjes rood -->
+      <g class="bpeek" fill="#ff2a2a"><circle cx="29.5" cy="146.6" r="1.6"/><circle cx="37.5" cy="144.6" r="1.6"/><circle cx="131" cy="124" r="1.5"/><circle cx="136" cy="123" r="1.5"/></g>
+      <!-- het hartje op de regenboog, met iets oranjes erin -->
+      <g transform="translate(146 150) rotate(8)">
+        <path d="M0 -6 C-6 -22 -30 -18 -26 0 C-23 12 -8 18 0 26 C8 18 23 12 26 0 C30 -18 6 -22 0 -6 Z" style="fill:var(--roof)" stroke="#5f3dc4" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M0 -6 C-6 -22 -30 -18 -26 0 C-23 12 -8 18 0 26 C8 18 23 12 26 0 C30 -18 6 -22 0 -6 Z" fill="url(#hatchBoogHeart)"/>
+        <path d="M-12 -4 Q-14 10 0 16 Q12 10 10 -4 Q6 4 2 -2 Q-2 6 -6 -2 Q-8 4 -12 -4 Z" fill="#ff6b3d"/>
+        <path d="M-4 2 Q-4 10 0 12 Q4 9 3 2 Q1 6 -4 2 Z" fill="#fcc2d7"/>
+        <circle cx="0" cy="-5" r="3" fill="#1c3f9e"/>
+      </g>
+      <!-- de paarse pijltjes die naar het hartje wijzen -->
+      <path d="M118 186 L128 176 M121 175 H128 V182 M174 186 L164 176 M171 175 H164 V182" stroke="#5f3dc4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- de deur -->
+      <rect x="62" y="128" width="34" height="68" style="fill:var(--door)" stroke="#1971c2" stroke-width="3"/>
+      <circle cx="70" cy="161" r="3.4" fill="#1971c2"/>
+      <!-- paars gras -->
+      <path d="M2 196 Q20 189 40 194 M150 194 Q172 188 198 195" stroke="#5f3dc4" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <!-- Regenboogwereld: roze lucht, paars gras, en ballonnen die op een bloem lijken -->
+    <linearGradient id="boogSkyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-600" x2="0" y2="380">
+      <stop offset="0" stop-color="#f783ac"/><stop offset=".55" stop-color="#ffc2dc"/><stop offset="1" stop-color="#fff0f6"/>
+    </linearGradient>
+    <linearGradient id="boogGroundGrad" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="0" y2="1100">
+      <stop offset="0" stop-color="#b197fc"/><stop offset=".5" stop-color="#9775fa"/><stop offset="1" stop-color="#7950f2"/>
+    </linearGradient>
+    <pattern id="hatchPinkSky" width="130" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <path d="M0 10 Q65 3 130 11 M14 33 Q66 27 116 34" stroke="rgba(230,73,128,.16)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatchPurpleGrass" width="14" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <path d="M7 4 V34" stroke="rgba(76,42,158,.22)" stroke-width="4" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatchBoogBands" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M4 0 V8" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+    </pattern>
+    <pattern id="hatchBoogWall" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <path d="M5 0 V10" stroke="rgba(112,72,232,.12)" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchBoogHeart" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <path d="M3.5 0 V7" stroke="rgba(0,0,0,.16)" stroke-width="2"/>
+    </pattern>
+    <!-- een kleine regenboog aan de horizon -->
+    <g id="farRainbow" fill="none" stroke-width="5">
+      <path d="M-40 0 A40 34 0 0 1 40 0" stroke="#ff8787"/><path d="M-35 0 A35 29.5 0 0 1 35 0" stroke="#ffd43b"/>
+      <path d="M-30 0 A30 25 0 0 1 30 0" stroke="#69db7c"/><path d="M-25 0 A25 20.5 0 0 1 25 0" stroke="#74c0fc"/><path d="M-20 0 A20 16 0 0 1 20 0" stroke="#b197fc"/>
+    </g>
+    <g id="tuftPurple"><path d="M0 0 Q-3 -7 -7 -11 M0 0 Q0 -9 1 -15 M0 0 Q3 -6 7 -10" stroke="#5f3dc4" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+    <!-- de ballon die op een bloem lijkt (de blaadjes uit de tekening), het touwtje tekent het spel zelf -->
+    <g id="flowerBalloon">
+      <circle cx="-2" cy="-25" r="15" fill="#4dabf7" stroke="#1971c2" stroke-width="2"/>
+      <path d="M-14 -33 L-6 -18 M-8 -37 L-1 -20 M0 -38 L4 -21 M7 -36 L9 -21" stroke="#1971c2" stroke-width="2" opacity=".6"/>
+      <circle cx="-17" cy="-14" r="13" fill="none" stroke="#12b886" stroke-width="2.6"/>
+      <path d="M-26 -22 L-12 -6 M-28 -12 L-17 -2" stroke="#12b886" stroke-width="1.8"/>
+      <circle cx="-14" cy="10" r="15" fill="#ffe066" stroke="#fab005" stroke-width="2"/>
+      <path d="M-24 2 L-8 20 M-26 10 L-14 22" stroke="#fab005" stroke-width="2" opacity=".7"/>
+      <circle cx="16" cy="9" r="14" fill="#ffa94d" stroke="#f76707" stroke-width="2"/>
+      <circle cx="18" cy="-10" r="14" fill="#f03e3e" stroke="#c92a2a" stroke-width="2"/>
+      <!-- het regenboogblaadje in het midden -->
+      <circle cx="-3" cy="-4" r="13" fill="#fff"/>
+      <path d="M-16 -4 A13 13 0 0 1 10 -4 Z" fill="#ff6b6b"/>
+      <path d="M-15 -1 H9 M-14 3 H8 M-12 7 H6" stroke-width="3.4" stroke="#ffd43b"/>
+      <path d="M-14 3 H8" stroke="#69db7c" stroke-width="3"/><path d="M-12 7 H6" stroke="#4dabf7" stroke-width="3"/><path d="M-9 10.5 H3" stroke="#9775fa" stroke-width="3"/>
+      <circle cx="-3" cy="-4" r="13" fill="none" stroke="#7048e8" stroke-width="2"/>
+      <path d="M-2 22 l-4 6 h8 Z" fill="#7048e8"/>
+    </g>
+    <!-- sterretje en hartje in de lucht; kijk goed, dan zie je een gemeen gezichtje -->
+    <g id="skyHeart">
+      <path d="M0 -8 C-8 -26 -34 -20 -30 0 C-26 14 -10 22 0 32 C10 22 26 14 30 0 C34 -20 8 -26 0 -8 Z" fill="rgba(255,255,255,.35)" stroke="#7048e8" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-9 2 h.1 M9 2 h.1" stroke="#7048e8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-6 10 q6 5 12 0" stroke="#7048e8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M-4 11.4 l1.3 3.4 l1.5 -3 Z M2 11.6 l1.3 3 l1.4 -3.3 Z" fill="#fff" stroke="#7048e8" stroke-width="1" class="bpeek"/>
+    </g>
+    <g id="skyStar">
+      <path d="M0 -34 L9 -10 L34 -9 L14 6 L22 32 L0 17 L-22 32 L-14 6 L-34 -9 L-9 -10 Z" fill="rgba(255,255,255,.3)" stroke="#7048e8" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-6 -1 l2.5 -3 l2.5 3 M3.5 -1 l2.5 -3 l2.5 3" stroke="#7048e8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-4 6 q4 3 8 0" stroke="#7048e8" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g class="bpeek" fill="#ff2a2a"><circle cx="-3.5" cy="-2" r="1.8"/><circle cx="6" cy="-2" r="1.8"/></g>
+    </g>
+
     <!-- ======== DE K-POPTOREN (naar de schets van de K-popwereld) ======== -->
     <symbol id="kpopHouse" viewBox="0 0 200 200" overflow="visible">
       <g transform="translate(100 196) scale(1.3 1.18) translate(-100 -196)">
@@ -943,6 +1057,18 @@ body.pad4 .touch .dnbtn{display:block}
   <rect x="-4000" y="362" width="9600" height="5000" fill="url(#kpopGroundGrad)"/>
   <rect x="-4000" y="362" width="9600" height="5000" fill="url(#hatchKpopGrass)"/>
   <g id="kpopDecor"></g>
+  <g id="staticBoog" class="scenery w-boog">
+  <rect x="-4000" y="-4000" width="9600" height="4400" fill="url(#boogSkyGrad)"/>
+  <rect x="-4000" y="-4000" width="9600" height="4400" fill="url(#hatchPinkSky)"/>
+  <!-- de roze krijtstrepen bovenin, zoals in de tekening -->
+  <path d="M-200 18 Q400 4 900 20 T2000 14 M-100 44 Q600 30 1200 46 T2200 38" stroke="#f06595" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>
+  <path d="M-4000 370 C-1000 370 -200 336 200 332 S 760 354 1040 340 S 1500 330 1800 346 S 2600 358 5600 362 V 600 H -4000 Z" fill="#e5dbff"/>
+  <g id="boogFar"></g>
+  <path d="M-4000 382 C-500 380 0 362 420 360 S 1000 376 1300 364 S 1900 364 5600 374 V 600 H -4000 Z" fill="#c4b5fd"/>
+  <rect x="-4000" y="362" width="9600" height="5000" fill="url(#boogGroundGrad)"/>
+  <rect x="-4000" y="362" width="9600" height="5000" fill="url(#hatchPurpleGrass)"/>
+  <g id="boogDecor"></g>
+  </g>
   </g>
 
   <!-- wat beweegt -->
@@ -966,6 +1092,11 @@ body.pad4 .touch .dnbtn{display:block}
     <g transform="translate(420 205)"><g class="kbob"><use href="#lyricSheet" transform="scale(1.5)"/></g></g>
     <g transform="translate(530 180)"><g class="kbob" style="animation-delay:-1.1s"><path class="twinkle" d="M0 -18 L5 -6 L18 -5 L8 3 L11 16 L0 9 L-11 16 L-8 3 L-18 -5 L-5 -6 Z" fill="none" stroke="#7048e8" stroke-width="3" stroke-linejoin="round"/></g></g>
     <g id="kpopNotes"></g>
+  </g>
+  <g id="boogSky" class="w-boog">
+    <!-- sterren en hartjes, en bloemballonnen aan een lang touwtje: kijk goed, anders gaan ze BOEM -->
+    <g id="boogShapes"></g>
+    <g id="boogBalloons"></g>
   </g>
   <g id="vastSky" class="w-vast">
     <!-- wolkjes en vogeltjes die aan een touwtje aan elkaar vastzitten -->
@@ -1005,6 +1136,7 @@ body.pad4 .touch .dnbtn{display:block}
       <button class="world-btn" data-world="snoep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14 V22.5" stroke="#2a1846" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="8.5" r="7" fill="#ff8cc6" stroke="#2a1846" stroke-width="1.5"/><path d="M12 8.5 a1.3 1.3 0 1 1 2.6 0 a2.9 2.9 0 1 1 -5.4 -1 a4.5 4.5 0 1 1 7.6 3.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Snoepland</button>
       <button class="world-btn" data-world="vast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 11.5 L6 5 L10.5 11.5 Z" fill="#fff" stroke="#7048e8" stroke-width="1.5" stroke-linejoin="round"/><rect x="2.5" y="11.5" width="7" height="9.5" fill="#fff" stroke="#7048e8" stroke-width="1.5"/><path d="M13.5 11.5 L18 5 L22.5 11.5 Z" fill="#fff" stroke="#1c5fd0" stroke-width="1.5" stroke-linejoin="round"/><rect x="14.5" y="11.5" width="7" height="9.5" fill="#fff" stroke="#1c5fd0" stroke-width="1.5"/><path d="M9.5 13.5 Q12 16.5 14.5 13.5" stroke="#5f3dc4" stroke-width="2.4" fill="none" stroke-dasharray="1.6 1.1"/></svg>Vastzitwereld</button>
       <button class="world-btn" data-world="kpop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22 L5.5 4 L17 3.5 L17.5 22 Z" fill="#fff" stroke="#15aabf" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 11 L17 15 M5.5 15 L17 19" stroke="#1c3f9e" stroke-width="1.4"/><ellipse cx="17.5" cy="10" rx="3" ry="2.2" fill="#7048e8"/><path d="M20 10 V2 L22.5 3" stroke="#7048e8" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>K-popwereld</button>
+      <button class="world-btn" data-world="boog"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2"><path d="M2 21 A10 12 0 0 1 22 21" stroke="#ff5f3a"/><path d="M4 21 A8 9.6 0 0 1 20 21" stroke="#ffd43b"/><path d="M6 21 A6 7.2 0 0 1 18 21" stroke="#2f9e44"/><path d="M8 21 A4 4.8 0 0 1 16 21" stroke="#4dabf7"/></g><rect x="9.5" y="15" width="4" height="6.5" fill="#fff" stroke="#1971c2" stroke-width="1.2"/></svg>Regenboogwereld</button>
     </div>
   </div>
   <div class="stats">
@@ -1156,7 +1288,7 @@ function rasterizeScenery() {
 }
 
 /* ---------- decor: bomen, gras, bloemen, wolken ---------- */
-const clouds = [], wcBirds = [], poops = [], snoepClouds = [], vastTrains = [], kpopNotes = [];
+const clouds = [], wcBirds = [], poops = [], snoepClouds = [], vastTrains = [], kpopNotes = [], boogShapes = [], boogBalloons = [];
 // een poepje begint weer bovenin de lucht (net boven wat je ziet)
 function resetPoop(p, first) {
   const vb = svg.viewBox.baseVal;
@@ -1363,6 +1495,33 @@ function updateWcSky(dt) {
     n.el = el('use', { href: i % 2 ? '#noteSingle' : '#noteDouble', fill: ['#7048e8', '#d6336c', '#1971c2'][i % 3] }, $('kpopNotes'));
     kpopNotes.push(n);
   }
+  // Regenboogwereld: kleine regenbogen aan de horizon, paars gras, bloemetjes en sterretjes
+  for (let i = 0; i < 9; i++) {
+    const x = -800 + r() * 3200, y = 340 + r() * 18, s = .9 + r() * .9;
+    el('use', { href: '#farRainbow', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})`, opacity: .8 }, $('boogFar'));
+  }
+  const bItems = [];
+  for (let i = 0; i < 260; i++) bItems.push(['#tuftPurple', -1500 + r() * 4600, 370 + Math.pow(r(), .8) * 1300, 1.1]);
+  for (let i = 0; i < 34; i++) bItems.push([r() < .5 ? '#flowerBlue' : '#tulip', -1200 + r() * 4000, 390 + r() * 1000, 1.25]);
+  bItems.sort((a, b) => a[2] - b[2]).forEach(([ref, x, y, k]) => {
+    el('use', { href: ref, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(scaleAt(y) * k).toFixed(3)})` }, $('boogDecor'));
+  });
+  // sterren en hartjes die langzaam door de roze lucht zweven (zoals in de tekening)
+  for (let i = 0; i < 7; i++) {
+    const n = { x: r() * 2600 - 600, y: 170 + r() * 120, s: .9 + r() * .7, v: 6 + r() * 9, ph: r() * 6 };
+    n.el = el('use', { href: i % 3 === 1 ? '#skyStar' : '#skyHeart' }, $('boogShapes'));
+    n.el.style.setProperty('--bpeek-delay', `${(-r() * 9).toFixed(1)}s`);
+    boogShapes.push(n);
+  }
+  // de bloemballonnen staan met een lang touwtje achter in het veld
+  for (let i = 0; i < 5; i++) {
+    const y = 396 + r() * 34, b = { x: 170 + i * 300 + r() * 120, y, s: scaleAt(y) * 1.7, h: 150 + r() * 80, ph: r() * 6, swell: r() * .35, rate: 16 + r() * 14, state: 'ok', t: 0, grow: 1 };
+    b.g = el('g', {}, $('boogBalloons'));
+    b.str = el('path', { stroke: '#7048e8', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' }, b.g);
+    b.head = el('g', {}, b.g);
+    el('use', { href: '#flowerBalloon' }, b.head);
+    boogBalloons.push(b);
+  }
   // vogeltjes die samen aan één touwtje vliegen
   for (let i = 0; i < 2; i++) {
     const c = { x: r() * 2400 - 500, y: 120 + r() * 120, s: 0.9 + r() * 0.4, v: 28 + r() * 18, ph: r() * 6, f: 1.6, a: 10 };
@@ -1406,6 +1565,11 @@ const WORLDS = {
     walls: ['#7048e8', '#6741d9', '#5f3dc4', '#7950f2'], walls2: ['#1c5fd0', '#1971c2', '#364fc7', '#3b5bdb'], roofs: ['#ffffff', '#f8f6ff', '#f4f7ff', '#fbfaff'], doors: ['#ffffff', '#f3f0ff', '#edf2ff'], pair: true,
     namesA: ['Huize', 'Villa', 'Hutje', 'Paleis', 'Kasteel'], namesB: ['Vastgeplakt', 'Hand-in-hand', 'Ketting', 'Knoopje', 'Samen', 'Klitteband', 'Plakkertje', 'Touwtje', 'Schakel'],
     sketch: 'assets/vast-schets-klein.jpg', caption: 'ontwerp: Vastzitwereld', bubbleY: -176, numPos: [-29, -72.5], tagline: 'hier staan de huisjes altijd met z’n tweetjes aan elkaar vast' },
+  // het meisje in het rood komt uit de tekening; de andere bezoekers zijn nog die uit de Trolwereld
+  boog: { name: 'Regenboogwereld', sym: '#boogHouse', house: 'regenbooghuis', people: ['roodmeisje', 'blond', 'regenboog', 'tasje'], wide: 132,
+    walls: ['#faa2c1', '#b197fc', '#91a7ff', '#ffa8a8'], roofs: ['#a61e4d', '#c2255c', '#862e9c', '#e64980'], doors: ['#ffffff', '#e7f5ff', '#d0ebff', '#fff0f6'],
+    namesA: ['Huize', 'Villa', 'Paleis', 'Boog', 'Kasteel'], namesB: ['Regenboog', 'Kleurtje', 'Hartje', 'Bloemetje', 'Ballon', 'Boem', 'Glimlach', 'Knipoog', 'Sterretje', 'Lief-en-eng'],
+    sketch: 'assets/boog-schets-klein.jpg', caption: 'ontwerp: Regenboogwereld', bubbleY: -214, numPos: [0, -106.4], tagline: 'het lijkt een lief plaatje, maar kijk maar eens heel goed…' },
 };
 const worldOf = h => h.world || 'trol';
 let nextId = 1;
@@ -1451,6 +1615,7 @@ function makeHouseView(h, animate) {
   const W_ = WORLDS[worldOf(h)];
   houseArt(inner, h, worldOf(h), h.num ?? 68, 'vastGrad' + h.id);
   if (W_.pair) { g.firstChild.setAttribute('rx', 185); g.querySelector('.sel').setAttribute('rx', 200); }
+  else if (W_.wide) { g.firstChild.setAttribute('rx', W_.wide - 8); g.querySelector('.sel').setAttribute('rx', W_.wide + 6); }
   const bub = el('g', {}, g);
   const v = { h, g, inner, bub, cool: rnd(1, 3), s: 1, bubbleY: W_.bubbleY };
   g.addEventListener('click', e => { if (mode) return; e.stopPropagation(); select(h.id); });
@@ -1495,7 +1660,7 @@ function canPlace(x, y, ignoreId) {
   for (const h of state.houses) {
     if (h.id === ignoreId || worldOf(h) !== state.world) continue;
     const hs = scaleAt(h.y) * HOUSE_K;
-    if (Math.abs(x - h.x) < (WORLDS[state.world].pair ? 165 : 78) * (s + hs) && Math.abs(y - h.y) < 30 * (s + hs)) return 'huis';
+    if (Math.abs(x - h.x) < (WORLDS[state.world].pair ? 165 : WORLDS[state.world].wide ? WORLDS[state.world].wide * .8 : 78) * (s + hs) && Math.abs(y - h.y) < 30 * (s + hs)) return 'huis';
   }
   return 'ok';
 }
@@ -1515,11 +1680,11 @@ function bubble(parent, text, y, fill, s) {
   t.setAttribute('y', y0 + h / 2 + 7);
   setTimeout(() => outer.remove(), 2300);
 }
-function floater(text, x, y, big = false) {
+function floater(text, x, y, big = false, coin = true) {
   const outer = el('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, fxLayer);
   const g = el('g', { class: 'floater', transform: big ? 'scale(1.6)' : '' }, outer);
-  el('use', { href: '#coin', x: -36, y: -24, width: 30, height: 30 }, g);
-  const t = el('text', { x: -2, y: 0, 'font-family': 'Gochi Hand, Patrick Hand, cursive', 'font-size': 32, fill: big ? '#ffe066' : '#fff', stroke: '#2a1846', 'stroke-width': 5, 'paint-order': 'stroke' }, g);
+  if (coin) el('use', { href: '#coin', x: -36, y: -24, width: 30, height: 30 }, g);
+  const t = el('text', { x: coin ? -2 : 0, y: 0, 'text-anchor': coin ? 'start' : 'middle', 'font-family': 'Gochi Hand, Patrick Hand, cursive', 'font-size': 32, fill: big ? '#ffe066' : '#fff', stroke: '#2a1846', 'stroke-width': 5, 'paint-order': 'stroke' }, g);
   t.textContent = text;
   setTimeout(() => outer.remove(), 1400);
 }
@@ -1820,6 +1985,37 @@ const LOOKS = {
     face(el('g', { transform: 'translate(0 35)' }, b), w);
     P(b, 'M-8.5 -33 L-3 -31 M8.5 -33 L3 -31', { stroke: '#1d1d1d', 'stroke-width': 1.7, 'stroke-linecap': 'round' });
     w.bubbleY = -80;
+  },
+  // REGENBOOGWERELD (personen-schets 6): het meisje in het rood, haar lievelingskleur. Ze houdt van smerig bloed!
+  roodmeisje(b, w) {
+    const RED = '#e03131', DARK = '#c92a2a';
+    // lange rode haren tot op de grond, over het blonde haar heen
+    P(b, 'M-5 -78 Q-20 -64 -23 -40 Q-26 -14 -31 4', { stroke: RED, 'stroke-width': 4.6, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M5 -78 Q19 -64 22 -46 Q25 -30 33 -24', { stroke: RED, 'stroke-width': 4.6, fill: 'none', 'stroke-linecap': 'round' });
+    P(b, 'M26 -29 l4 -3', { stroke: RED, 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+    P(b, 'M-12.5 -66 L-14 -42 M12.5 -66 L14.5 -42', { stroke: '#fcc419', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    legs(b, w, '#f9b98c');
+    // het rode tutu-rokje met puntjes alle kanten op
+    let d = 'M0 -33';
+    for (let i = 0; i <= 12; i++) {
+      const a = Math.PI * (1.04 + i * .0767), r = i % 2 ? 12 : 25;
+      d += ` L${(Math.cos(a) * r * 1.2).toFixed(1)} ${(-32 - Math.sin(a) * r * .8).toFixed(1)}`;
+    }
+    P(b, d + ' Z', { fill: RED, stroke: DARK, 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+    P(b, 'M-6 -31 L-19 -17 M-2 -31 L-7 -12 M2 -31 L7 -12 M6 -31 L19 -17', { stroke: DARK, 'stroke-width': 1.6, 'stroke-linecap': 'round' });
+    arms(b, w, SKIN);
+    for (const a of [w.armL, w.armR]) P(a, 'M-3.5 16.5 L3.5 16.5 M0 16 V19.5', { stroke: SKIN, 'stroke-width': 2.4, 'stroke-linecap': 'round' });   // handjes
+    // het rode jurkje met strepen
+    el('rect', { x: -8.5, y: -50, width: 17, height: 19, rx: 2.5, fill: RED }, b);
+    P(b, 'M-4.5 -49 V-32 M0 -50 V-31 M4.5 -49 V-32', { stroke: DARK, 'stroke-width': 1.6 });
+    head(b); face(b, w);
+    // rode lachoogjes en een rode mond
+    w.eyesHappy.setAttribute('stroke', RED); w.eyesHappy.setAttribute('stroke-width', 2);
+    w.calmMouth = 'M-5 -57 q5 4.5 10 0';
+    w.mouth.setAttribute('d', w.calmMouth); w.mouth.setAttribute('stroke', RED); w.mouth.setAttribute('stroke-width', 2.2);
+    P(b, 'M-13 -64 Q-14 -77 0 -78 Q14 -77 13 -64', { stroke: '#fcc419', 'stroke-width': 3, fill: 'none' });
+    // de rode plukken die bovenop omhoog steken
+    P(b, 'M-4 -77 L-10 -91 M-1 -78 L-4 -93 M2 -78 L6 -93 M5 -77 L11 -90', { stroke: RED, 'stroke-width': 3.6, 'stroke-linecap': 'round' });
   },
   // K-POPWERELD (personen-schets 5): het meisje met de lange paarse vlecht en paarse tekens op haar lijf, met een zwaard
   paarsevlecht(b, w) {
@@ -2198,7 +2394,7 @@ function checkPranks(dt) {
     if (v.cool > 0 || (mode && mode.type === 'move' && mode.id === v.h.id)) continue;
     for (const w of walkers) {
       if ((w.state !== 'walk' && w.state !== 'idle') || w.immune > 0) continue;
-      const dx = (w.x - v.h.x) / ((WORLDS[worldOf(v.h)].pair ? 200 : 105) * v.s), dy = (w.y - (v.h.y + 16 * v.s)) / (30 * v.s);
+      const dx = (w.x - v.h.x) / ((WORLDS[worldOf(v.h)].pair ? 200 : WORLDS[worldOf(v.h)].wide || 105) * v.s), dy = (w.y - (v.h.y + 16 * v.s)) / (30 * v.s);
       if (dx * dx + dy * dy < 1) { prank(v, w); break; }
     }
   }
@@ -2239,6 +2435,15 @@ const KPOP_PRANKS = [
   { house: 'Muziek aan!', walker: 'Te hard! Te hard!', dance: true },
   { house: 'Zing mee!', walker: 'Oeh-oeh-oeh!', dance: true },
 ];
+const BOOG_PRANKS = [
+  { house: 'Ruik eens aan de bloem!', walker: 'BOEM?! Het was een ballon!', boom: true },
+  { house: 'Niet wegkijken!', walker: 'Mijn oren! BOEM!', boom: true },
+  { house: 'Wat een lief plaatje!', walker: 'Hé, die regenboog heeft tandjes!' },
+  { house: 'Regenboog-regen!', walker: 'Ik ben helemaal gekleurd!', boom: true },
+  { house: 'Hartjes!', walker: 'Dat hartje keek gemeen naar me!' },
+  { house: 'Kijk, een bloem!', walker: 'Neeee, niet knappen!', boom: true },
+  { house: 'Boe!', walker: 'Waaah, rode oogjes!' },
+];
 const VAST_PRANKS = [
   { house: 'Vastgeplakt!', walker: 'Ik zit vast!', stuck: true },
   { house: 'Hou je vast!', walker: 'Waaaah!' },
@@ -2249,8 +2454,8 @@ const VAST_PRANKS = [
   { house: 'Klitteband!', walker: 'Mijn haar plakt!' },
 ];
 function prank(v, w) {
-  const wld = worldOf(v.h), heks = wld === 'heks', wc = wld === 'wc', snoep = wld === 'snoep', vast = wld === 'vast', kpop = wld === 'kpop';
-  const p = pick(heks ? HEKS_PRANKS : wc ? WC_PRANKS : snoep ? SNOEP_PRANKS : vast ? VAST_PRANKS : kpop ? KPOP_PRANKS : PRANKS);
+  const wld = worldOf(v.h), heks = wld === 'heks', wc = wld === 'wc', snoep = wld === 'snoep', vast = wld === 'vast', kpop = wld === 'kpop', boog = wld === 'boog';
+  const p = pick(heks ? HEKS_PRANKS : wc ? WC_PRANKS : snoep ? SNOEP_PRANKS : vast ? VAST_PRANKS : kpop ? KPOP_PRANKS : boog ? BOOG_PRANKS : PRANKS);
   const reward = (w.rare ? RARE_REWARD : REWARD) + v.h.rooms.length;
   v.cool = rnd(5, 8); w.immune = 9;
   w.state = 'shock'; w.timer = 0.6;
@@ -2263,10 +2468,11 @@ function prank(v, w) {
     drolmeneer: ['Plons?!', 'Hé, ik ben al bruin!', 'Niet doortrekken, meneer!'],
     tweeling: ['Au, ons haar!', 'Wij schrikken altijd samen!', 'Niet aan onze vlecht trekken!'],
     kattenpaar: ['Miauw miauw!', 'Onze staarten zitten in de knoop!', 'Wie trekt er aan mijn staart?'],
-    kooikat: ['Miauw... ik heb geen maatje', 'Wil jij mijn maatje zijn?', 'Laat me eruit!'] };
+    kooikat: ['Miauw... ik heb geen maatje', 'Wil jij mijn maatje zijn?', 'Laat me eruit!'],
+    roodmeisje: ['Mmm, smerig bloed!', 'Rood is mijn lievelingskleur!', 'Hihi, mijn jurk wordt nog roder!', 'Meer smerig bloed graag!'] };
   const line = w.rare ? pick(RARE_LINES) : ANIMAL_LINES[w.type] ? pick(ANIMAL_LINES[w.type]) : p.walker;
   bubble(w.bub, line, w.bubbleY || -100, w.rare ? '#fff3bf' : '#fff', w.s);
-  bubble(v.bub, p.house, v.bubbleY, heks ? '#e5dbff' : wc ? '#d0ebff' : snoep ? '#ffdeeb' : vast ? '#e5e9ff' : kpop ? '#e3fafc' : '#ffe3f1', v.s);
+  bubble(v.bub, p.house, v.bubbleY, heks ? '#e5dbff' : wc ? '#d0ebff' : snoep ? '#ffdeeb' : vast ? '#e5e9ff' : kpop ? '#e3fafc' : boog ? '#fff0f6' : '#ffe3f1', v.s);
   if (snoep) for (const c of ['#ff8cc6', '#fcc419', '#4dabf7', '#69db7c', '#9775fa']) puffs(v.h.x + rnd(-50, 50) * v.s, v.h.y - rnd(90, 140) * v.s, v.s, 3, c);   // hagelslag!
   if (heks) puffs(v.h.x + 80 * v.s, v.h.y - 166 * v.s, v.s, 9, '#ffe066');
   if (wc) puffs(v.h.x, v.h.y - 92 * v.s, v.s, 10, '#4dabf7');   // plons, het water spat uit de wc
@@ -2280,6 +2486,16 @@ function prank(v, w) {
       setTimeout(() => g.remove(), 1800);
     }
     if (p.dance) { w.dance = true; w.timer = 1.6; }
+  }
+  if (w.type === 'roodmeisje') for (let i = 0; i < 2; i++) puffs(w.x, w.y - 40 * w.s, w.s, 6, i ? '#c92a2a' : '#e03131');   // rode spetters!
+  if (boog) {
+    // er verschijnt een bloemetje bij de bezoeker... en dat is een ballon: BOEM!
+    const bx = w.x, by = w.y - 105 * w.s;
+    if (p.boom) {
+      const g = el('g', { transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)}) scale(${(w.s * .8).toFixed(2)})` }, fxLayer);
+      el('use', { href: '#flowerBalloon', class: 'pop' }, g);
+      setTimeout(() => { g.remove(); for (const c of RAINBOW) puffs(bx, by, w.s, 3, c); floater('BOEM!', bx, by - 20 * w.s, false, false); }, 450);
+    } else for (const c of RAINBOW) puffs(v.h.x + rnd(-60, 60) * v.s, v.h.y - rnd(60, 120) * v.s, v.s, 2, c);
   }
   if (vast) {
     // het huisje gooit een ketting om de bezoeker heen: even vastzitten!
@@ -2319,7 +2535,7 @@ function enterMode(m) {
   if (W_.pair) m.colors.wall2 = src.wall2;
   svg.classList.add('building');
   ghost = el('g', { opacity: 0 }, ghostLayer);
-  ghost.ring = el('ellipse', { cx: 0, cy: -2, rx: W_.pair ? 198 : 104, ry: 18, 'stroke-width': 4, 'stroke-dasharray': '12 9' }, ghost);
+  ghost.ring = el('ellipse', { cx: 0, cy: -2, rx: W_.pair ? 198 : W_.wide || 104, ry: 18, 'stroke-width': 4, 'stroke-dasharray': '12 9' }, ghost);
   houseArt(ghost, m.colors, state.world, null, 'vastGradGhost');
   if (m.type === 'move') views.get(m.id).g.classList.add('moving');
   $('panel').hidden = true;
@@ -4961,7 +5177,7 @@ function renderAvatars() {
   const box = $('avatars');
   box.replaceChildren();
   const wld = worldOf(IN.h);
-  const VIEW = { heksje: '-36 -114 72 120', hond: '-58 -104 100 108', kat: '-58 -104 100 108', wcmeisje: '-36 -102 72 108', ballerina: '-38 -92 76 98', wchond: '-58 -104 100 108', wckat: '-58 -104 100 108', drolmeneer: '-40 -76 80 82', tweeling: '-64 -118 128 124', kattenpaar: '-92 -112 184 118', kooikat: '-44 -124 88 130', paarsevlecht: '-44 -92 88 98', rozehaar: '-44 -92 88 98', knotjes: '-40 -96 80 102' };
+  const VIEW = { heksje: '-36 -114 72 120', hond: '-58 -104 100 108', kat: '-58 -104 100 108', wcmeisje: '-36 -102 72 108', ballerina: '-38 -92 76 98', wchond: '-58 -104 100 108', wckat: '-58 -104 100 108', drolmeneer: '-40 -76 80 82', tweeling: '-64 -118 128 124', kattenpaar: '-92 -112 184 118', kooikat: '-44 -124 88 130', paarsevlecht: '-44 -92 88 98', rozehaar: '-44 -92 88 98', knotjes: '-40 -96 80 102', roodmeisje: '-40 -96 80 102' };
   for (const t of [...WORLDS[wld].people, 'zeldzaam']) {
     const locked = t === 'zeldzaam' && !state.rareTrolled;
     const b = document.createElement('button');
@@ -5474,7 +5690,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
   });
 }
 
-if (location.search.includes('debug')) window.__trol = { enterHouse, select, IN, keys, LOOKS, applyPose, el, inSvg, VB_PAD, FLOOR, DIRS, get state() { return state; } };
+if (location.search.includes('debug')) window.__trol = { enterHouse, select, boogBalloons, IN, keys, LOOKS, applyPose, el, inSvg, VB_PAD, FLOOR, DIRS, get state() { return state; } };
 
 /* ---------- Vastzitwereld: kettingen tussen de huisjes, en het meisje dat nergens aan vastzit ---------- */
 const VAST = { sig: '', bridges: [], girl: null };
@@ -5639,6 +5855,63 @@ function updateVast(dt) {
 }
 
 /* ---------- werelden wisselen ---------- */
+/* ---------- Regenboogwereld: het lijkt een lief plaatje, maar kijk goed ---------- */
+// de bloemballonnen worden dikker als niemand ernaar kijkt (je muis of vinger is je oog), en dan: BOEM!
+let boogLook = { x: -9999, y: -9999, t: -9 }, boogWarned = false;
+function boogSee(e) {
+  if (state.world !== 'boog') return;
+  const p = svgPoint(e);
+  boogLook = { x: p.x, y: p.y, t: performance.now() / 1000 };
+}
+svg.addEventListener('pointermove', boogSee);
+svg.addEventListener('pointerdown', boogSee);
+const RAINBOW = ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa', '#f783ac'];
+function boogBoom(x, y, s, near) {
+  for (const c of RAINBOW) puffs(x, y, s, 4, c);
+  floater('BOEM!', x, y - 20 * s, true, false);
+  // wie er vlakbij loopt, schrikt zich een hoedje
+  for (const w of walkers) if (!w.dead && Math.hypot(w.x - x, (w.y - y) * .5) < near) bubble(w.bub, pick(['Iek! BOEM!', 'Wat was dat?!', 'Het was geen bloem!']), w.bubbleY || -100, '#fff', w.s);
+}
+function updateBoog(dt) {
+  for (const n of boogShapes) {
+    n.x += n.v * dt; if (n.x > 2500) n.x = -900;
+    n.ph += dt;
+    n.el.setAttribute('transform', `translate(${n.x.toFixed(1)} ${(n.y + Math.sin(n.ph * .9) * 10).toFixed(1)}) rotate(${(Math.sin(n.ph * .7) * 8).toFixed(1)}) scale(${n.s.toFixed(2)})`);
+  }
+  const now = performance.now() / 1000;
+  for (const b of boogBalloons) {
+    b.ph += dt;
+    const hx = b.x + Math.sin(b.ph * .7) * 16 * b.s, hy = b.y - b.h * b.s + Math.sin(b.ph * 1.1) * 7 * b.s;
+    let k = 1, shake = 0;
+    if (b.state === 'ok') {
+      const watched = now - boogLook.t < 1.3 && Math.hypot(boogLook.x - hx, boogLook.y - hy) < 300;
+      if (watched) b.swell = Math.max(0, b.swell - dt * .7);
+      else b.swell += dt / b.rate;
+      if (b.swell > .7) {
+        shake = (Math.random() * 2 - 1) * (b.swell - .7) * 14;
+        if (!boogWarned) { boogWarned = true; toast('Pas op! Kijk naar de bloemballonnen (met je muis of vinger), anders gaan ze BOEM!'); }
+      }
+      k = 1 + b.swell * .55;
+      if (b.swell >= 1) {
+        b.state = 'gone'; b.t = rnd(7, 13);
+        boogBoom(hx, hy, b.s * 1.6, 260);
+        b.head.setAttribute('opacity', 0);
+      }
+    } else if (b.state === 'gone') {
+      b.t -= dt;
+      if (b.t <= 0) { b.state = 'grow'; b.grow = 0; b.swell = 0; b.head.removeAttribute('opacity'); }
+    } else {
+      b.grow = Math.min(1, b.grow + dt * .7);   // er groeit een nieuwe ballon
+      k = b.grow;
+      if (b.grow >= 1) b.state = 'ok';
+    }
+    // het touwtje: strak naar de ballon, of slap op de grond als hij geknapt is
+    const top = b.state === 'gone' ? b.y - 60 * b.s : hy + 30 * b.s * k;
+    const tx = b.state === 'gone' ? b.x + 18 * b.s : hx;
+    b.str.setAttribute('d', `M${b.x.toFixed(1)} ${b.y.toFixed(1)} Q${(b.x + (tx - b.x) * .2 + 10 * b.s).toFixed(1)} ${((b.y + top) / 2).toFixed(1)} ${tx.toFixed(1)} ${top.toFixed(1)}`);
+    b.head.setAttribute('transform', `translate(${(hx + shake).toFixed(1)} ${hy.toFixed(1)}) scale(${(b.s * k).toFixed(3)})`);
+  }
+}
 function showWorld() {
   exitMode(); select(null);
   for (const v of views.values()) v.g.remove();
@@ -5672,6 +5945,7 @@ if (!['zeldzaam', ...WORLDS.wc.people].includes(state.avatars.wc)) state.avatars
 state.avatars.snoep = state.avatars.snoep || 'regenboog';
 if (!['zeldzaam', ...WORLDS.vast.people].includes(state.avatars.vast)) state.avatars.vast = 'tweeling';
 if (!['zeldzaam', ...WORLDS.kpop.people].includes(state.avatars.kpop)) state.avatars.kpop = 'paarsevlecht';
+if (!['zeldzaam', ...WORLDS.boog.people].includes(state.avatars.boog) || !state.roodAvatar) { state.avatars.boog = 'roodmeisje'; state.roodAvatar = true; }
 delete state.avatar;
 state.world = state.world || 'trol';
 state.houses.forEach(h => { h.rooms = h.rooms || []; h.best = h.best || {}; h.world = h.world || 'trol'; });
@@ -5707,6 +5981,14 @@ if (!state.kpopDemo) {
   state.kpopDemo = true;
   save();
 }
+if (!state.boogDemo) {
+  // het regenbooghuis uit de tekening, met de deur, het hartje en nummer 68
+  const d = newHouse(760, 650, 'boog');
+  Object.assign(d, { name: 'Huize Lief-en-eng', num: 68, wall: '#faa2c1', roof: '#a61e4d', door: '#ffffff', rooms: ['trampoline'] });
+  state.houses.push(d);
+  state.boogDemo = true;
+  save();
+}
 if (!state.vastDemo) {
   // het huizenpaar uit de tekening: een paars en een blauw huisje, met een ketting aan elkaar vast
   const a = newHouse(800, 660, 'vast');
@@ -5736,6 +6018,7 @@ function frame(now) {
   if (state.world === 'snoep') updateSnoepSky(dt);
   if (state.world === 'vast') updateVast(dt);
   if (state.world === 'kpop') updateKpopSky(dt);
+  if (state.world === 'boog') updateBoog(dt);
   spawnTimer -= dt;
   if (!rareOnField()) rareCooldown -= dt;
   const want = clamp(3 + views.size * 2, 4, 16);
