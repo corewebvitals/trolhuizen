@@ -4308,28 +4308,60 @@ function stemListen(st) {
   const lyric = st.words.join(' ');
   toast(MIC.ok ? `Jouw beurt! Zing het na: ${lyric}!` : `Jouw beurt! Tik het na (${lyric}): ▲ hoog, ◀ ▶ midden, ▼ laag.`);
 }
-// hoe goed lijkt jouw lijn op het liedje? Hoe hoog je zingt maakt niet uit, het gaat om omhoog en omlaag
+// hoe goed lijkt jouw lijn op het liedje? Hoe hoog je zingt maakt niet uit, het gaat om omhoog en omlaag.
+// Het telt niet zo precies: wie in de buurt van de noot zingt, zingt hem goed (snappen naar de noot)
+const SNAP = 1.6;   // zoveel halve toonafstand naast de noot telt nog als goed
 function stemScore(st) {
   const tr = st.track.map(q => q.m);
   if (tr.length < 6) return null;
-  const sm = tr.map((_, i) => { const w = tr.slice(Math.max(0, i - 2), i + 3).sort((a, b) => a - b); return w[w.length >> 1]; });
+  const med = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
+  const spread = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length * .9)] - s[Math.floor(s.length * .1)]; };
+  // de toonzoeker hoort soms een octaaf te hoog of te laag: die tikjes vouwen we terug
+  const m0 = med(tr);
+  const fold = tr.map(m => Math.abs(m - m0) > 10.5 ? m - 12 * Math.sign(m - m0) : m);
+  const sm = fold.map((_, i) => med(fold.slice(Math.max(0, i - 2), i + 3)));
   const N = 40, U = Array.from({ length: N }, (_, i) => sm[Math.floor(i * sm.length / N)]);
   const T = Array.from({ length: N }, (_, i) => LA_MIDI[st.tune[Math.floor(i * st.tune.length / N)]]);
-  const med = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
   const mu = med(U), mt = med(T);
   // de lijnen een beetje laten schuiven (DTW), want niemand zingt precies op tijd
-  const D = Array.from({ length: N + 1 }, () => Array(N + 1).fill(Infinity)), C = Array.from({ length: N + 1 }, () => Array(N + 1).fill(0));
-  D[0][0] = 0;
-  for (let i = 1; i <= N; i++) for (let j = Math.max(1, i - 8); j <= Math.min(N, i + 8); j++) {
-    const cost = Math.min(6, Math.abs((U[i - 1] - mu) - (T[j - 1] - mt)));
-    const opts = [[D[i - 1][j - 1], C[i - 1][j - 1]], [D[i - 1][j], C[i - 1][j]], [D[i][j - 1], C[i][j - 1]]].sort((a, b) => a[0] - b[0]);
-    D[i][j] = opts[0][0] + cost; C[i][j] = opts[0][1] + 1;
+  const D = Array.from({ length: N + 1 }, () => new Float64Array(N + 1)), C = Array.from({ length: N + 1 }, () => new Float64Array(N + 1));
+  const dtw = (s, c) => {
+    for (const row of D) row.fill(Infinity);
+    D[0][0] = 0;
+    for (let i = 1; i <= N; i++) {
+      const u = (U[i - 1] - mu) / s + c;
+      for (let j = Math.max(1, i - 5); j <= Math.min(N, i + 5); j++) {
+        const cost = Math.min(5, Math.max(0, Math.abs(u - (T[j - 1] - mt)) - SNAP));
+        let best = D[i - 1][j - 1], n = C[i - 1][j - 1];
+        if (D[i - 1][j] < best) { best = D[i - 1][j]; n = C[i - 1][j]; }
+        if (D[i][j - 1] < best) { best = D[i][j - 1]; n = C[i][j - 1]; }
+        D[i][j] = best + cost; C[i][j] = n + 1;
+      }
+    }
+    return D[N][N] / C[N][N];
+  };
+  // kinderen zingen de sprongetjes vaak kleiner of groter: dat mag (s), en een beetje schuiven ook (c)
+  let dev = Infinity;
+  st.snap = null;
+  for (let s = .6; s <= 1.31; s += .1) for (let c = -2; c <= 2; c += .5) {
+    const d = dtw(s, c);
+    if (d < dev) { dev = d; st.snap = { s, c, mu, mt }; }
   }
-  const dev = D[N][N] / C[N][N];
   // steeds even hoog zingen telt niet: je stem moet ook omhoog en omlaag gaan
-  const spread = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length * .9)] - s[Math.floor(s.length * .1)]; };
-  const shape = clamp(spread(U) / (spread(T) * .6), .5, 1);
-  return clamp(Math.round((100 - dev * 17) * shape), 0, 100);
+  const shape = spread(U) >= spread(T) * .3 ? 1 : .5;
+  st.smooth = sm;
+  return clamp(Math.round((100 - dev * 30) * shape), 0, 100);
+}
+// na het zingen springt jouw roze lijn naar de noten die je bedoelde
+function stemSnapLine(st) {
+  if (!st.snap || !st.pts || !st.smooth) return;
+  const { s, c, mu, mt } = st.snap;
+  st.pts.forEach((q, i) => {
+    const v = (st.smooth[Math.min(i, st.smooth.length - 1)] - mu) / s + c + mt;
+    const m = LA_MIDI.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+    q.y = laY(st, m);
+  });
+  st.youPath.setAttribute('d', st.pts.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' '));
 }
 function stemResult(st, score) {
   st.phase = 'result'; st.t = 0;
@@ -4396,6 +4428,7 @@ function updateStemSpel(st, dt) {
     const long = st.track.length && st.t - st.t0 > stemTuneLen(st) * 1.6 + 1;
     if ((st.heard > .35 && st.quiet > .9) || long) {
       const score = stemScore(st);
+      if (score != null) stemSnapLine(st);
       if (score == null) { toast('Ik hoorde bijna niks. Zing nog eens!'); stemRound(st, true); }
       else if (st.rec) stemPlayback(st, score);
       else stemResult(st, score);
