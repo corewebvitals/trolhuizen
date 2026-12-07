@@ -1565,8 +1565,8 @@ const WORLDS = {
     walls: ['#7048e8', '#6741d9', '#5f3dc4', '#7950f2'], walls2: ['#1c5fd0', '#1971c2', '#364fc7', '#3b5bdb'], roofs: ['#ffffff', '#f8f6ff', '#f4f7ff', '#fbfaff'], doors: ['#ffffff', '#f3f0ff', '#edf2ff'], pair: true,
     namesA: ['Huize', 'Villa', 'Hutje', 'Paleis', 'Kasteel'], namesB: ['Vastgeplakt', 'Hand-in-hand', 'Ketting', 'Knoopje', 'Samen', 'Klitteband', 'Plakkertje', 'Touwtje', 'Schakel'],
     sketch: 'assets/vast-schets-klein.jpg', caption: 'ontwerp: Vastzitwereld', bubbleY: -176, numPos: [-29, -72.5], tagline: 'hier staan de huisjes altijd met z’n tweetjes aan elkaar vast' },
-  // het meisje in het rood komt uit de tekening; de andere bezoekers zijn nog die uit de Trolwereld
-  boog: { name: 'Regenboogwereld', sym: '#boogHouse', house: 'regenbooghuis', people: ['roodmeisje', 'blond', 'regenboog', 'tasje'], wide: 132,
+  // alleen het meisje in het rood uit de tekening woont hier
+  boog: { name: 'Regenboogwereld', sym: '#boogHouse', house: 'regenbooghuis', people: ['roodmeisje'], wide: 132,
     walls: ['#faa2c1', '#b197fc', '#91a7ff', '#ffa8a8'], roofs: ['#a61e4d', '#c2255c', '#862e9c', '#e64980'], doors: ['#ffffff', '#e7f5ff', '#d0ebff', '#fff0f6'],
     namesA: ['Huize', 'Villa', 'Paleis', 'Boog', 'Kasteel'], namesB: ['Regenboog', 'Kleurtje', 'Hartje', 'Bloemetje', 'Ballon', 'Boem', 'Glimlach', 'Knipoog', 'Sterretje', 'Lief-en-eng'],
     sketch: 'assets/boog-schets-klein.jpg', caption: 'ontwerp: Regenboogwereld', bubbleY: -214, numPos: [0, -106.4], tagline: 'het lijkt een lief plaatje, maar kijk maar eens heel goed…' },
@@ -2687,9 +2687,12 @@ const ROOMS = {
   noedels:    { name: 'Noedels',    price: 5,  desc: 'Pak zoveel mogelijk noedels, minstens 10!', width: 1700, deco: { window: false, picture: false } },
   demon:      { name: 'Demon',      price: 6,  desc: 'Kies niet de kant van de slechte demon!', width: 1500, deco: { window: false, picture: false } },
   gerecht:    { name: 'Gerecht',    price: 4,  desc: 'Ja of nee? Je moet kiezen voor je het ziet!', width: 1500, deco: { window: false, picture: false } },
+  eenhoorn:   { name: 'Eenhoorn',   price: 10, desc: 'Help de eenhoorn en vlieg naar huis!', width: 2750, world: 'boog', deco: { window: false, picture: false } },
+  kleuren:    { name: 'Regenboog',  price: 8,  desc: 'Zet de kleuren van de regenboog op de goede volgorde', width: 1700, world: 'boog', deco: { window: false, picture: false } },
+  outfit:     { name: 'Outfit',     price: 6,  desc: 'Links of rechts? Je ziet niet wat er in de doos zit!', width: 1700, world: 'boog', deco: { window: false, picture: false } },
   stem:       { name: 'Stem',       price: 8,  desc: 'Zing het liedje zo goed mogelijk na', width: 1500, deco: { window: false, picture: false } },
 };
-const ROOM_ORDER = ['hindernis', 'trampoline', 'weg', 'touw', 'spinnen', 'schommel', 'hoed', 'ogen', 'drank', 'pballon', 'fris', 'scheet', 'teken', 'doolhof', 'dans', 'noedels', 'demon', 'gerecht', 'stem'];
+const ROOM_ORDER = ['hindernis', 'trampoline', 'weg', 'touw', 'spinnen', 'schommel', 'hoed', 'ogen', 'drank', 'pballon', 'fris', 'scheet', 'teken', 'doolhof', 'dans', 'noedels', 'demon', 'gerecht', 'stem', 'eenhoorn', 'kleuren', 'outfit'];
 const ROOM_ICONS = {
   hindernis: '<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="none" stroke="#7048e8" stroke-width="3"><circle cx="9" cy="19" r="7"/><circle cx="24" cy="18" r="8"/><circle cx="39" cy="19" r="7"/><circle cx="53" cy="20" r="6"/></g><path d="M0 28 H60" stroke="#7048e8" stroke-width="2.5"/></svg>',
   trampoline: '<svg viewBox="0 0 60 30" aria-hidden="true"><g stroke="#7048e8" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M23 0 V17 M37 0 V17"/><path d="M12 9 H4 l4 -4 M4 9 l4 4 M48 9 H56 l-4 -4 M56 9 l-4 4"/></g><rect x="16" y="16" width="28" height="7" rx="3.5" fill="#5f3dc4"/></svg>',
@@ -2705,6 +2708,9 @@ const ROOM_ICONS = {
   teken: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 26 Q18 10 34 20" stroke="#e64980" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 26 Q18 10 34 20" stroke="#fff" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/><path d="M33 19 L46 6 L51 11 L38 24 Z" fill="#ffd43b" stroke="#2a1846" stroke-width="1.4" stroke-linejoin="round"/><path d="M33 19 L38 24 L31 26 Z" fill="#2a1846"/><rect x="40" y="22" width="18" height="5" rx="2" fill="#7048e8"/></svg>',
   doolhof: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="8" y="2" width="44" height="26" rx="3" fill="#fff0f6" stroke="#7048e8" stroke-width="2.4"/><path d="M8 10 H22 V20 M30 2 V12 H42 M16 28 V20 H30 V28 M38 20 H52 M42 12 V20" stroke="#7048e8" stroke-width="2.4" fill="none"/><circle cx="12" cy="24" r="2.5" fill="#e64980"/><circle cx="47" cy="7" r="2.5" fill="#fcc419"/></svg>',
   dans: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 0 V5" stroke="#868e96" stroke-width="1.5"/><circle cx="30" cy="10" r="5.5" fill="#ced4da" stroke="#495057" stroke-width="1.2"/><g fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 H2 M5 19 L2 22 L5 25"/><path d="M50 22 H58 M55 19 L58 22 L55 25"/><path d="M22 27 V19 M19 22 L22 19 L25 22"/><path d="M38 19 V27 M35 24 L38 27 L41 24"/></g></svg>',
+  eenhoorn: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M14 10 C20 2 30 4 27 11 C32 12 30 18 23 17 Z" fill="#ffd43b" stroke="#868e96" stroke-width="1.2"/><path d="M8 28 V18 M14 28 V18" stroke="#f3a6d3" stroke-width="3" stroke-linecap="round"/><rect x="5" y="12" width="12" height="9" rx="4" fill="#f8c3e4" stroke="#e64980" stroke-width="1.2"/><circle cx="11" cy="8" r="5.5" fill="#f8c3e4" stroke="#e64980" stroke-width="1.2"/><path d="M10 3 L11 -3 L12.5 3 Z" fill="#ffd43b" stroke="#495057" stroke-width=".8"/><path d="M38 10 L42 5 H50 L54 10 L46 20 Z" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.4" stroke-linejoin="round"/><path d="M34 26 q6 -6 12 -2 q6 -6 12 -1" stroke="#e03131" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  kleuren: '<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="none" stroke-width="3.4"><path d="M8 29 A22 22 0 0 1 52 29" stroke="#ffe066"/><path d="M12 29 A18 18 0 0 1 48 29" stroke="#ff5f3a"/><path d="M16 29 A14 14 0 0 1 44 29" stroke="#4dabf7"/><path d="M20 29 A10 10 0 0 1 40 29" stroke="#2f9e44"/></g><path d="M24 4 q6 -5 12 0 M34 1 l2 3 l-3 1" stroke="#7048e8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  outfit: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="2" y="10" width="18" height="16" rx="2" fill="#ff8cc6" stroke="#2a1846" stroke-width="1.4"/><text x="11" y="23" font-size="13" text-anchor="middle" fill="#fff" font-family="Gochi Hand, Patrick Hand, cursive">?</text><rect x="40" y="10" width="18" height="16" rx="2" fill="#74c0fc" stroke="#2a1846" stroke-width="1.4"/><text x="49" y="23" font-size="13" text-anchor="middle" fill="#fff" font-family="Gochi Hand, Patrick Hand, cursive">?</text><path d="M24 8 L28 6 H32 L36 8 L35 12 L34 11 V22 H26 V11 L25 12 Z" fill="#15aabf"/><path d="M26 3 q4 -4 8 0" stroke="#7048e8" stroke-width="2" fill="none"/></svg>',
   noedels: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 13 L40 1 M33 14 L44 4" stroke="#c08a4a" stroke-width="2" stroke-linecap="round"/><path d="M19 13 q2.5 -6 5 0 q2.5 -6 5 0 q2.5 -6 5 0 q2.5 -6 5 0" stroke="#f2c14e" stroke-width="2.6" fill="none"/><path d="M16 13 L20 29 H40 L44 13 Z" fill="#fff" stroke="#f783ac" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="20" r="3.5" fill="#f9b98c"/><path d="M6 4 v8 M3 9 l3 3 l3 -3 M54 6 v8 M51 11 l3 3 l3 -3" stroke="#7048e8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   demon: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="0" y="0" width="60" height="30" rx="5" fill="#1c3f9e"/><path d="M5 29 V12 Q5 4 13 4 Q21 4 21 12 V29 Z M39 29 V12 Q39 4 47 4 Q55 4 55 12 V29 Z" fill="#7048e8" stroke="#2b1a66" stroke-width="1.5"/><circle cx="44" cy="26" r="1.6" fill="#ff2a2a"/><circle cx="50" cy="26" r="1.6" fill="#ff2a2a"/><path d="M26 15 H34 M29 12 L26 15 L29 18 M31 12 L34 15 L31 18" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M25 29 q2 -6 5 -9 q3 3 5 9 Z" fill="#fd7e14"/></svg>',
   gerecht: '<svg viewBox="0 0 60 30" aria-hidden="true"><text x="7" y="13" font-size="11" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#7048e8" text-anchor="middle">nee</text><text x="53" y="13" font-size="11" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#7048e8" text-anchor="middle">ja</text><rect x="15" y="22" width="30" height="7" rx="1.5" fill="#c08a4a" stroke="#8d5524" stroke-width="1.2"/><path d="M18 22 Q18 7 30 7 Q42 7 42 22 Z" fill="#ced4da" stroke="#495057" stroke-width="1.6"/><circle cx="30" cy="5" r="2.2" fill="#364fc7"/><text x="30" y="20" font-size="10" text-anchor="middle" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#495057">?</text></svg>',
@@ -2725,6 +2731,7 @@ function renderRooms(h) {
   grid.replaceChildren();
   for (const k of ROOM_ORDER) {
     const R = ROOMS[k], owned = h.rooms.includes(k);
+    if (R.world && R.world !== worldOf(h) && !owned) continue;   // sommige kamers horen bij één wereld
     const b = document.createElement('button');
     b.className = 'room' + (owned ? ' owned' : '') + (!owned && state.coins < R.price ? ' cant' : '');
     b.innerHTML = `${ROOM_ICONS[k]}<span>${R.name}</span><span class="p">${owned ? '✓ gekocht' : `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#coin" width="24" height="24"/></svg>${R.price}`}</span>`;
@@ -4712,6 +4719,462 @@ function updateKpopRooms(dt) {
   else if (IN.L.stemmen.includes(p.spel)) updateStemSpel(p.spel, dt);
 }
 
+/* ---------- de Regenboogkamers (naar kamerschets 7): 1. Eenhoorn ---------- */
+// EENHOORN: de eenhoorn is verdrietig, haar kleuren zijn weg. Pak de 5 kleuren, dan krijg je de diamant
+// en daarmee vleugels: vlieg over het slijm naar huis
+const EH_COLORS = ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7'];
+function drawEenhoorn(g) {
+  const u = {};
+  // de vleugels: eerst grijs, elke kleur kleurt een streep
+  u.wings = [];
+  for (const sx of [-1, 1]) {
+    const wg = el('g', { transform: `scale(${sx} 1)` }, g);
+    P(wg, 'M18 -96 C60 -150 112 -120 96 -84 C118 -80 112 -44 70 -52 C50 -48 30 -60 18 -70 Z', { fill: '#ced4da', stroke: '#868e96', 'stroke-width': 4, 'stroke-linejoin': 'round' });
+    u.wings.push(EH_COLORS.map((_, i) => P(wg, `M${26 + i * 3} ${-88 + i * 2} Q${64 + i * 6} ${-128 + i * 14} ${96 - i * 2} ${-104 + i * 11}`, { stroke: '#adb5bd', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' })));
+  }
+  // lijf en vier pootjes
+  for (const x of [-22, -8, 8, 22]) P(g, `M${x} -40 V0`, { stroke: '#f3a6d3', 'stroke-width': 11, 'stroke-linecap': 'round' });
+  for (const x of [-22, -8, 8, 22]) el('rect', { x: x - 6.5, y: -8, width: 13, height: 9, rx: 3, fill: '#868e96' }, g);
+  el('rect', { x: -32, y: -112, width: 64, height: 80, rx: 26, fill: '#f8c3e4', stroke: '#e64980', 'stroke-width': 3.5 }, g);
+  // hoofd met oortjes
+  P(g, 'M-30 -168 L-24 -192 L-12 -172 Z M30 -168 L24 -192 L12 -172 Z', { fill: '#f8c3e4', stroke: '#e64980', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  el('circle', { cx: 0, cy: -150, r: 38, fill: '#f8c3e4', stroke: '#e64980', 'stroke-width': 3.5 }, g);
+  // manen: vijf strengen, eerst grijs
+  u.mane = EH_COLORS.map((_, i) => P(g, `M${-30 + i * 2} ${-176 + i * 8} q-16 14 -10 ${30 + i * 4}`, { stroke: '#adb5bd', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }));
+  // de hoorn
+  u.horn = P(g, 'M-9 -184 L0 -232 L9 -184 Z', { fill: '#adb5bd', stroke: '#495057', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  P(g, 'M-6 -198 L6 -194 M-4 -212 L4 -208', { stroke: '#495057', 'stroke-width': 2.4 });
+  // verdrietig gezichtje met een traan, of blij
+  u.sad = el('g', {}, g);
+  P(u.sad, 'M-22 -158 L-9 -165 M22 -158 L9 -165', { stroke: '#495057', 'stroke-width': 3.4, 'stroke-linecap': 'round' });
+  el('circle', { cx: -14, cy: -150, r: 4, fill: '#343a40' }, u.sad);
+  el('circle', { cx: 14, cy: -150, r: 4, fill: '#343a40' }, u.sad);
+  P(u.sad, 'M-12 -126 q12 -10 24 0', { stroke: '#343a40', 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round' });
+  u.tear = P(u.sad, 'M-17 -142 q-4 7 0 10 q4 -3 0 -10 Z', { fill: '#4dabf7' });
+  u.happy = el('g', { opacity: 0 }, g);
+  P(u.happy, 'M-22 -150 q8 -10 16 0 M6 -150 q8 -10 16 0', { stroke: '#343a40', 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round' });
+  P(u.happy, 'M-14 -130 q14 14 28 0', { stroke: '#343a40', 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round' });
+  el('ellipse', { cx: -24, cy: -136, rx: 6, ry: 4, fill: '#f06595', opacity: .6 }, u.happy);
+  el('ellipse', { cx: 24, cy: -136, rx: 6, ry: 4, fill: '#f06595', opacity: .6 }, u.happy);
+  return u;
+}
+function drawDiamond(g) {
+  P(g, 'M-26 -10 L-14 -26 H14 L26 -10 L0 26 Z', { fill: '#a5d8ff', stroke: '#1971c2', 'stroke-width': 3.5, 'stroke-linejoin': 'round' });
+  P(g, 'M-26 -10 H26 M-14 -26 L-6 -10 L0 26 L6 -10 L14 -26 M-6 -10 L0 -26 L6 -10', { stroke: '#1971c2', 'stroke-width': 2, fill: 'none', 'stroke-linejoin': 'round' });
+  P(g, 'M-18 -14 L-12 -22', { stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round' });
+}
+BUILDERS.eenhoorn = function (L, bg, dyn, ox, w, ri) {
+  // de wolkjes waar je op kunt springen
+  const clouds = [[560, 760, FLOOR - 170], [880, 1060, FLOOR - 340]];
+  for (const [a, b, y] of clouds) {
+    L.wolkjes.push({ x0: ox + a, x1: ox + b, y });
+    const g = el('g', {}, dyn);
+    for (let x = a + 20; x <= b - 20; x += 36) el('circle', { cx: ox + x, cy: y + 10, r: 26, fill: '#fff', stroke: '#d0bfff', 'stroke-width': 3 }, g);
+    el('rect', { x: ox + a, y: y + 6, width: b - a, height: 26, rx: 13, fill: '#fff' }, g);
+  }
+  // de zon uit de tekening
+  const sun = el('g', { transform: `translate(${ox + w - 380} ${CEIL + 110})` }, bg);
+  P(sun, 'M0 -70 V-50 M0 50 V70 M-70 0 H-50 M50 0 H70 M-50 -50 L-36 -36 M36 36 L50 50 M-50 50 L-36 36 M36 -36 L50 -50', { stroke: '#ffd43b', 'stroke-width': 8, 'stroke-linecap': 'round' });
+  el('circle', { r: 38, fill: '#ffd43b', stroke: '#fab005', 'stroke-width': 4 }, sun);
+  // het slijm waar je overheen vliegt, met een hek tot je vleugels hebt
+  const px0 = ox + 1700, px1 = ox + w - 220;
+  L.pits.push({ x0: px0, x1: px1, type: 'eenhoorn' });
+  txt(bg, (px0 + px1) / 2, FLOOR - 330, 'naar huis →', 48, WALL_TEXT);
+  const eh = { room: ri, ox, w, ux: ox + 1460, px0, px1, dropsG: el('g', {}, dyn), uG: el('g', { transform: `translate(${ox + 1460} ${FLOOR}) scale(1.05)` }, dyn), diaG: el('g', {}, dyn) };
+  eh.u = drawEenhoorn(eh.uG);
+  eh.spots = [[380, FLOOR - 260], [660, FLOOR - 400], [970, FLOOR - 560], [1180, FLOOR - 90], [1260, FLOOR - 330]].map(([x, y]) => [ox + x, y]);
+  eh.barrier = makeBarrier(dyn, px0 - 10);
+  L.checkpoints.push({ x: ox + 1560, room: ri });   // val je in het slijm, dan begin je weer bij de eenhoorn
+  L.barriers.push(eh.barrier);
+  L.eenhoorns.push(eh);
+  resetEenhoorn(eh, true);
+};
+function resetEenhoorn(eh, full) {
+  // na het helpen blijf je geholpen, ook als je in het slijm valt
+  if (!full && eh.helped) return;
+  Object.assign(eh, { got: 0, helped: false, dia: 'none', diaT: 0, shown: null });
+  eh.dropsG.replaceChildren(); eh.diaG.replaceChildren();
+  eh.drops = eh.spots.map(([x, y], i) => {
+    const g = el('g', { transform: `translate(${x} ${y})` }, eh.dropsG);
+    const inner = el('g', { class: 'wandstar' }, g);
+    el('circle', { r: 30, fill: EH_COLORS[i], opacity: .25 }, inner);
+    P(inner, 'M0 -22 C10 -8 16 0 16 8 A16 16 0 0 1 -16 8 C-16 0 -10 -8 0 -22 Z', { fill: EH_COLORS[i], stroke: '#2a1846', 'stroke-width': 3 });
+    P(inner, 'M-7 4 q0 -6 4 -9', { stroke: '#fff', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' });
+    return { x, y, g, got: false, fly: 0, i };
+  });
+  for (const side of eh.u.wings) side.forEach(s => s.setAttribute('stroke', '#adb5bd'));
+  eh.u.mane.forEach(s => s.setAttribute('stroke', '#adb5bd'));
+  eh.u.horn.setAttribute('fill', '#adb5bd');
+  eh.u.sad.removeAttribute('opacity'); eh.u.happy.setAttribute('opacity', 0);
+  setBarrier(eh.barrier, false);
+}
+function updateEenhoorns(dt) {
+  const p = IN.p;
+  for (const eh of IN.L.eenhoorns) {
+    const inRoom = p.x > eh.ox && p.x < eh.ox + eh.w;
+    if (inRoom && !eh.helped && p.mode === 'normal') {
+      const key = `${eh.got}`;
+      if (key !== eh.shown) { eh.shown = key; showPTimer('kleuren', `${eh.got}/5`, '', false); }
+    }
+    // de kleuren pakken: ze vliegen naar de eenhoorn
+    for (const d of eh.drops) {
+      if (!d.got && p.mode === 'normal' && Math.abs(d.x - p.x) < 52 && d.y > p.y - 160 && d.y < p.y + 20) {
+        d.got = true; d.fly = 0; d.fx = d.x; d.fy = d.y;
+        floatText(pick(['Een kleur!', 'Mooi!', 'Hup!']), d.x, d.y - 40);
+      }
+      if (d.got && d.fly < 1) {
+        d.fly = Math.min(1, d.fly + dt * 1.5);
+        const u = d.fly, tx = eh.ux, ty = FLOOR - 160;
+        d.g.setAttribute('transform', `translate(${(d.fx + (tx - d.fx) * u).toFixed(1)} ${(d.fy + (ty - d.fy) * u - Math.sin(u * Math.PI) * 140).toFixed(1)}) scale(${(1 - u * .6).toFixed(2)})`);
+        if (d.fly >= 1) {
+          d.g.setAttribute('opacity', 0);
+          eh.got++;
+          for (const side of eh.u.wings) side[d.i].setAttribute('stroke', EH_COLORS[d.i]);
+          eh.u.mane[d.i].setAttribute('stroke', EH_COLORS[d.i]);
+          puffs(eh.ux, FLOOR - 170, 1.2, 6, EH_COLORS[d.i], lvlFx);
+          if (eh.got === 5) {
+            eh.helped = true; eh.dia = 'drop'; eh.diaT = 0;
+            eh.u.horn.setAttribute('fill', '#ffd43b');
+            eh.u.sad.setAttribute('opacity', 0); eh.u.happy.removeAttribute('opacity');
+            $('pTimer').hidden = true;
+            floatText('Hiiihaaa!', eh.ux, FLOOR - 300);
+            toast('De eenhoorn heeft haar kleuren terug! Pak de diamant.');
+            eh.diaG.replaceChildren();
+            drawDiamond(el('g', { class: 'wandstar' }, eh.diaG));
+          }
+        }
+      }
+    }
+    // de diamant zakt uit de hoorn naar beneden, en wie hem pakt krijgt vleugels
+    if (eh.dia === 'drop' || eh.dia === 'wait') {
+      eh.diaT += dt;
+      const u = clamp(eh.diaT / 1.2, 0, 1), x = eh.ux - 150 * u, y = FLOOR - 330 + 190 * u + Math.sin(eh.diaT * 3) * 8;
+      eh.diaG.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      if (u >= 1) eh.dia = 'wait';
+      if (eh.dia === 'wait' && p.mode === 'normal' && Math.abs(p.x - x) < 55 && y > p.y - 175 && y < p.y + 25) {
+        eh.dia = 'got';
+        eh.diaG.replaceChildren();
+        p.wings = true;
+        for (const c of EH_COLORS) puffs(p.x, p.y - 90, 1.2, 4, c, lvlFx);
+        setBarrier(eh.barrier, true);
+        toast('Je hebt vleugels! Vlieg naar huis: tik steeds op ↑ (of spatie) om te fladderen.');
+      }
+    }
+    // vleugels krijg je terug als je in het slijm viel, en aan het eind van de kamer gaan ze weer weg
+    if (eh.dia === 'got' && p.mode === 'normal' && inRoom && p.x < eh.px1 && !p.wings) p.wings = true;
+    if (p.wings && p.onGround && p.x > eh.px1 + 20) p.wings = false;
+  }
+}
+
+// 2. REGENBOOG: de kleuren van de regenboog zitten door elkaar. Zet ze op de goede volgorde!
+// tik op een streep en dan op een andere, dan wisselen ze; of ▲ ▼ om te kiezen en ◀ ▶ om te pakken en neer te leggen
+const RB_ORDER = ['#ff5f3a', '#ffa94d', '#ffe066', '#2f9e44', '#4dabf7', '#7048e8', '#f3a6d3'];
+const RB_NAMES = ['rood', 'oranje', 'geel', 'groen', 'blauw', 'paars', 'roze'];
+const RB_BW = 44, RB_R0 = 410;
+BUILDERS.kleuren = function (L, bg, dyn, ox, w, ri) {
+  const cx = ox + w / 2 + 80, cy = FLOOR - 20;
+  // voorbeeldje op de muur: zo hoort het (net als de regenbooghuizen)
+  const ex = el('g', { transform: `translate(${ox + 230} 440)` }, bg);
+  el('rect', { x: -95, y: -80, width: 190, height: 118, rx: 10, fill: '#fff6e3', stroke: '#c99a06', 'stroke-width': 7 }, ex);
+  RB_ORDER.forEach((c, i) => P(ex, `M${-70 + i * 8} 20 A${70 - i * 8} ${70 - i * 8} 0 0 1 ${70 - i * 8} 20`, { stroke: c, 'stroke-width': 8, fill: 'none' }));
+  txt(ex, 0, 66, 'zo hoort het', 30, WALL_TEXT);
+  const kr = { room: ri, ox, w, cx, cy, startX: ox + 330, standX: cx - RB_R0 - 70, g: el('g', {}, dyn), fx: el('g', {}, dyn) };
+  kr.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(kr.barrier);
+  L.kleuren.push(kr);
+  resetKleuren(kr);
+};
+const rbR = i => RB_R0 - RB_BW / 2 - i * RB_BW;
+function resetKleuren(kr) {
+  Object.assign(kr, { active: false, done: false, cur: 0, picked: null, winT: 0, shown: null });
+  // de kleuren door elkaar, zoals in de tekening (minstens 4 op de verkeerde plek)
+  let order;
+  do order = RB_ORDER.map((_, i) => i).sort(() => Math.random() - .5);
+  while (order.filter((c, i) => c === i).length > 3);
+  kr.order = order;
+  kr.g.replaceChildren(); kr.fx.replaceChildren();
+  kr.bands = order.map((c, i) => {
+    const r = rbR(i), d = `M${kr.cx - r} ${kr.cy} A${r} ${r} 0 0 1 ${kr.cx + r} ${kr.cy}`;
+    const g = el('g', {}, kr.g);
+    P(g, d, { stroke: '#2a1846', 'stroke-width': RB_BW, fill: 'none' });
+    const band = P(g, d, { stroke: RB_ORDER[c], 'stroke-width': RB_BW - 7, fill: 'none' });
+    const mark = P(g, d, { stroke: '#fff', 'stroke-width': 5, fill: 'none', 'stroke-dasharray': '16 12', opacity: 0 });
+    tapZone(g, () => tapBand(kr, i));
+    return { g, band, mark, d };
+  });
+  drawBands(kr);
+  setBarrier(kr.barrier, false);
+}
+function drawBands(kr) {
+  kr.bands.forEach((b, i) => {
+    b.band.setAttribute('stroke', RB_ORDER[kr.order[i]]);
+    const on = kr.active && !kr.done && (i === kr.cur || i === kr.picked);
+    b.mark.setAttribute('opacity', on ? 1 : 0);
+    b.mark.setAttribute('stroke', i === kr.picked ? '#fff3bf' : '#fff');
+    b.g.setAttribute('transform', i === kr.picked ? 'translate(0 -10)' : '');
+  });
+  const good = kr.order.filter((c, i) => c === i).length;
+  if (kr.active && !kr.done && good !== kr.shown) { kr.shown = good; showPTimer('goed', `${good}/7`, '', false); }
+}
+function tapBand(kr, i) {
+  if (IN.p.spel !== kr || kr.done) return;
+  kr.cur = i;
+  pickBand(kr);
+}
+// pakken, of wisselen met de streep die je al vasthad
+function pickBand(kr) {
+  const i = kr.cur;
+  if (kr.picked == null) kr.picked = i;
+  else if (kr.picked === i) kr.picked = null;
+  else {
+    const a = kr.picked;
+    [kr.order[a], kr.order[i]] = [kr.order[i], kr.order[a]];
+    kr.picked = null;
+    for (const j of [a, i]) puffs(kr.cx, kr.cy - rbR(j), .8, 4, RB_ORDER[kr.order[j]], lvlFx);
+    if (kr.order.every((c, j) => c === j)) winKleuren(kr);
+  }
+  drawBands(kr);
+}
+function updateKleurenSpel(kr, dt) {
+  spelWalk(dt);
+  if (kr.done) {
+    // de diamant zweeft uit de regenboog naar je toe, dan gaat het hek open
+    kr.winT += dt;
+    const u = clamp(kr.winT / 1.4, 0, 1), p = IN.p;
+    const x = kr.cx + (p.x - kr.cx) * u, y = kr.cy - RB_R0 - 30 + (p.y - 200 - (kr.cy - RB_R0 - 30)) * u - Math.sin(u * Math.PI) * 120;
+    kr.dia.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    if (u >= 1 && kr.dia.parentNode) {
+      kr.dia.remove();
+      for (const c of RB_ORDER) puffs(p.x, p.y - 160, 1, 3, c, lvlFx);
+      setBarrier(kr.barrier, true);
+      setPad4(false);
+      $('pTimer').hidden = true;
+      endSpel();
+      toast('Je hebt de diamant! Het hek is open.');
+    }
+    return;
+  }
+  for (const d of IN.taps) {
+    if (d === 'up') kr.cur = Math.max(0, kr.cur - 1);
+    else if (d === 'down') kr.cur = Math.min(6, kr.cur + 1);
+    else pickBand(kr);
+    drawBands(kr);
+    if (kr.done) break;
+  }
+}
+function winKleuren(kr) {
+  kr.done = true; kr.winT = 0;
+  IN.p.cheerT = 1.6;
+  floatText('Gelukt! De regenboog is weer goed!', kr.cx, kr.cy - RB_R0 - 60);
+  for (let i = 0; i < 7; i++) puffs(kr.cx + rnd(-300, 300), kr.cy - rnd(150, 380), 1, 4, RB_ORDER[i], lvlFx);
+  kr.dia = el('g', {}, kr.fx);
+  drawDiamond(el('g', { class: 'wandstar' }, kr.dia));
+}
+function updateKleuren(dt) {
+  const p = IN.p;
+  for (const kr of IN.L.kleuren) if (!kr.active && !kr.done && p.mode === 'normal' && p.onGround && Math.abs(p.x - kr.startX) < 60) {
+    kr.active = true;
+    startSpel(kr, p.x, kr.cx - 60);
+    p.goX = kr.standX;
+    setPad4(true);
+    drawBands(kr);
+    toast('Zet de regenboog goed! Tik op twee strepen om ze te wisselen (of ▲ ▼ kiezen, ◀ ▶ pakken).');
+  }
+  if (p.mode === 'spel' && IN.L.kleuren.includes(p.spel)) updateKleurenSpel(p.spel, dt);
+}
+
+// 3. OUTFIT: vijf keer twee dichte dozen, links en rechts. Je ziet niet wat erin zit!
+// Wat je kiest trek je aan: gezicht, broek, shirt, haar en ketting
+const OUTFIT_CATS = [
+  { key: 'gezicht', name: 'gezicht', c: [0, -62], k: 4.4, items: [
+    { name: 'een zonnebril', draw(g) { P(g, 'M-11 -65 h8 v6 h-8 Z M3 -65 h8 v6 h-8 Z M-3 -63 h6', { fill: '#212529', stroke: '#212529', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }); P(g, 'M-9 -64 l3 0', { stroke: '#fff', 'stroke-width': 1 }); } },
+    { name: 'een rood masker', draw(g) { P(g, 'M-15 -67 Q0 -71 15 -67 L14 -58 Q0 -61 -14 -58 Z', { fill: '#e03131', stroke: '#a61e1e', 'stroke-width': 1 }); el('ellipse', { cx: -5, cy: -63, rx: 2.6, ry: 1.8, fill: '#fff' }, g); el('ellipse', { cx: 5, cy: -63, rx: 2.6, ry: 1.8, fill: '#fff' }, g); } },
+    { name: 'een snor', draw(g) { P(g, 'M0 -57 q-4 -3 -9 0 q-3 2 -5 -1 q2 5 7 4 q4 -1 7 -3 q3 2 7 3 q5 1 7 -4 q-2 3 -5 1 q-5 -3 -9 0 Z', { fill: '#5c3311' }); } },
+    { name: 'een clownsneus', draw(g) { el('circle', { cx: 0, cy: -59.5, r: 3.6, fill: '#f03e3e', stroke: '#a61e1e', 'stroke-width': .8 }, g); el('circle', { cx: -1, cy: -60.6, r: 1, fill: '#fff' }, g); } },
+    { name: 'vampiertandjes', draw(g) { P(g, 'M-4 -56 l1.5 4 l1.5 -3.6 Z M1 -55.6 l1.5 3.6 l1.5 -4 Z', { fill: '#fff', stroke: '#495057', 'stroke-width': .7, 'stroke-linejoin': 'round' }); el('circle', { cx: 3, cy: -50.6, r: 1, fill: '#c92a2a' }, g); } },
+    { name: 'sterretjes op je wangen', draw(g) { for (const x of [-8.5, 8.5]) P(g, starD(x, -57.5, 3.4, 1.4), { fill: '#fcc419', stroke: '#e67700', 'stroke-width': .6 }); } },
+  ] },
+  { key: 'broek', name: 'broek', c: [0, -14], legs: true, k: 3.2, items: [
+    { name: 'een blauwe broek', col: '#1971c2', draw: pantsDraw('#1971c2') },
+    { name: 'een streepjesbroek', col: '#fff', draw: pantsDraw('#fff', '#e03131') },
+    { name: 'een hartjesbroek', col: '#ffc9de', draw: pantsDraw('#ffc9de', null, '#e64980') },
+    { name: 'een korte groene broek', col: '#40c057', draw: pantsDraw('#40c057', null, null, true) },
+    { name: 'een glitterbroek', col: '#9775fa', draw: pantsDraw('#9775fa', null, '#fff3bf') },
+  ] },
+  { key: 'shirt', name: 'shirt', c: [0, -42], k: 4, items: [
+    { name: 'een blauw shirt', draw: shirtDraw('#1c7ed6') },
+    { name: 'een regenboogshirt', draw(g) { shirtDraw('#ff6b6b')(g); ['#ffa94d', '#ffd43b', '#69db7c', '#4dabf7'].forEach((c, i) => el('rect', { x: -10.5, y: -46 + i * 3.6, width: 21, height: 3.6, fill: c }, g)); } },
+    { name: 'een hartjesshirt', draw(g) { shirtDraw('#fff')(g); drawHeart(g, 0, -44, 1.3, '#e03131'); } },
+    { name: 'een doodskopshirt', draw(g) { shirtDraw('#212529')(g); el('circle', { cx: 0, cy: -44, r: 4, fill: '#fff' }, g); P(g, 'M-1.6 -44 h.1 M1.6 -44 h.1', { stroke: '#212529', 'stroke-width': 1.6, 'stroke-linecap': 'round' }); P(g, 'M-2 -40 v2 M0 -40 v2 M2 -40 v2', { stroke: '#fff', 'stroke-width': 1 }); } },
+    { name: 'een sterrenshirt', draw(g) { shirtDraw('#7048e8')(g); for (const [x, y] of [[-5, -46], [4, -42], [-2, -37]]) P(g, starD(x, y, 2.6, 1.1), { fill: '#ffe066' }); } },
+  ] },
+  { key: 'haar', name: 'haar', c: [0, -70], k: 3.4, items: [
+    { name: 'blauwe krullen', draw(g) { for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) el('circle', { cx: sx * (15 + i * 1.2), cy: -72 + i * 6, r: 5.2, fill: 'none', stroke: '#15aabf', 'stroke-width': 2.4 }, g); P(g, 'M-14 -66 Q-14 -80 0 -80 Q14 -80 14 -66', { stroke: '#15aabf', 'stroke-width': 4, fill: 'none' }); } },
+    { name: 'groene stekels', draw(g) { P(g, 'M-14 -66 L-15 -80 L-9 -73 L-6 -86 L-2 -74 L2 -88 L5 -74 L10 -84 L10 -72 L16 -78 L14 -66 Q0 -74 -14 -66 Z', { fill: '#40c057', stroke: '#2b8a3e', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }); } },
+    { name: 'regenbooghaar', draw(g) { ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa'].forEach((c, i) => P(g, `M${-15 + i} -62 Q${-16 + i} ${-82 + i * 1.5} 0 ${-82 + i * 1.5} Q${16 - i} ${-82 + i * 1.5} ${15 - i} -62`, { stroke: c, 'stroke-width': 2.6, fill: 'none' })); } },
+    { name: 'een kaal hoofd met één haartje', draw(g) { P(g, 'M-13.6 -64 Q-14 -76.5 0 -76.5 Q14 -76.5 13.6 -64 Q0 -70 -13.6 -64 Z', { fill: SKIN, stroke: SKIN_LINE, 'stroke-width': 1 }); P(g, 'M0 -76 q-3 -6 2 -9 q3 -2 1 -5', { stroke: '#212529', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round' }); } },
+    { name: 'een afro', draw(g) { el('circle', { cx: 0, cy: -72, r: 19, fill: '#7048e8' }, g); for (let a = 0; a < 6.28; a += .5) el('circle', { cx: (Math.cos(a) * 17).toFixed(1), cy: (-72 + Math.sin(a) * 17).toFixed(1), r: 4.4, fill: '#7048e8' }, g); P(g, 'M-12 -62 Q-13 -72 0 -72 Q13 -72 12 -62 Q8 -68 0 -67 Q-8 -68 -12 -62 Z', { fill: SKIN }); } },
+  ] },
+  { key: 'ketting', name: 'ketting', c: [0, -46], k: 6.5, items: [
+    { name: 'een parelketting', draw(g) { for (let i = -4; i <= 4; i++) el('circle', { cx: i * 2.2, cy: -48.5 + Math.abs(i) * -.6 + 3, r: 1.5, fill: '#fff', stroke: '#adb5bd', 'stroke-width': .5 }, g); } },
+    { name: 'een hartjesketting', draw(g) { P(g, 'M-7 -50 Q0 -42 7 -50', { stroke: '#fab005', 'stroke-width': 1, fill: 'none' }); drawHeart(g, 0, -45.5, .9, '#e03131'); } },
+    { name: 'een diamantketting', draw(g) { P(g, 'M-7 -50 Q0 -42 7 -50', { stroke: '#adb5bd', 'stroke-width': 1, fill: 'none' }); P(g, 'M-3 -45 L-1.6 -47 H1.6 L3 -45 L0 -41 Z', { fill: '#a5d8ff', stroke: '#1971c2', 'stroke-width': .7 }); } },
+    { name: 'een snoepketting', draw(g) { ['#ff8cc6', '#74c0fc', '#ffd43b', '#8ce99a', '#ff8cc6', '#b197fc', '#ffa94d'].forEach((c, i) => el('circle', { cx: -6 + i * 2, cy: -48 + Math.sin(i / 6 * Math.PI) * 3, r: 1.5, fill: c }, g)); } },
+    { name: 'een knoflookketting', draw(g) { P(g, 'M-7 -50 Q0 -42 7 -50', { stroke: '#868e96', 'stroke-width': .8, fill: 'none' }); for (const x of [-4, 0, 4]) { P(g, `M${x} ${-47 + (x ? 0 : 2)} c-2.4 0 -2.6 3.4 0 3.4 c2.6 0 2.4 -3.4 0 -3.4 Z`, { fill: '#fff', stroke: '#ced4da', 'stroke-width': .6 }); } } },
+  ] },
+];
+function pantsDraw(col, stripe, dots, short) {
+  return (g, legs) => {
+    el('rect', { x: -9.5, y: -33, width: 19, height: 10, rx: 2, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
+    for (const l of legs) {
+      el('rect', { x: -3.6, y: -1, width: 7.2, height: short ? 8 : 18, rx: 1.6, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, l);
+      if (stripe) for (let y = 2; y < 16; y += 4) el('rect', { x: -3.6, y, width: 7.2, height: 1.8, fill: stripe }, l);
+      if (dots) for (const y of [3, 10]) el('circle', { cx: 0, cy: y, r: 1.4, fill: dots }, l);
+    }
+    if (stripe) for (const x of [-6, 0, 6]) el('rect', { x: x - 1, y: -33, width: 2, height: 10, fill: stripe }, g);
+  };
+}
+function shirtDraw(col) {
+  return g => {
+    el('circle', { cx: -10.5, cy: -48.5, r: 4, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
+    el('circle', { cx: 10.5, cy: -48.5, r: 4, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
+    el('rect', { x: -10.5, y: -51, width: 21, height: 21, rx: 3, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
+  };
+}
+// een kledingstuk tekenen: op het poppetje (met de beentjes erbij) of los in een doos
+function drawItem(cat, item, g, legs) {
+  if (!legs) {   // los: zelf twee beentjes maken waar de broek omheen gaat
+    const lg = [el('g', { transform: 'translate(-4.5 -24)' }, g), el('g', { transform: 'translate(4.5 -24)' }, g)];
+    item.draw(g, lg);
+  } else item.draw(g, legs);
+}
+// het icoontje van elke soort, zoals onderin de tekening
+function catIcon(g, key) {
+  const S = { stroke: '#15aabf', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+  if (key === 'gezicht') { P(g, 'M-9 -6 h.1 M9 -6 h.1', { ...S, 'stroke-width': 6 }); P(g, 'M-8 6 q8 8 16 0', S); }
+  else if (key === 'broek') P(g, 'M-12 -10 H12 V12 H4 V0 H-4 V12 H-12 Z', { ...S, fill: '#15aabf' });
+  else if (key === 'shirt') P(g, 'M-14 -8 L-6 -12 H6 L14 -8 L10 0 L8 -2 V12 H-8 V-2 L-10 0 Z', { ...S, fill: '#15aabf' });
+  else if (key === 'haar') P(g, 'M-10 12 V-4 Q-10 -12 0 -12 Q10 -12 10 -4 V12', S);
+  else P(g, 'M-10 -10 Q0 8 10 -10 M0 0 v6', S);
+}
+BUILDERS.outfit = function (L, bg, dyn, ox, w, ri) {
+  const cx = ox + w / 2 + 60;
+  const or = { room: ri, ox, w, cx, startX: ox + 300, zoom: 1.9, boxes: [], icons: [], nodes: [], fx: el('g', {}, dyn) };
+  // de rij met de vijf soorten
+  OUTFIT_CATS.forEach((c, i) => {
+    const g = el('g', { transform: `translate(${cx - 240 + i * 120} 420)` }, dyn);
+    const box = el('rect', { x: -44, y: -40, width: 88, height: 80, rx: 8, fill: '#fff', stroke: '#15aabf', 'stroke-width': 5 }, g);
+    const ic = el('g', {}, g);
+    catIcon(ic, c.key);
+    const tick = P(g, 'M18 22 l8 8 l14 -18', { stroke: '#2f9e44', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', opacity: 0 });
+    or.icons.push({ g, box, ic, tick });
+  });
+  // de twee dichte dozen, links en rechts
+  for (const side of [-1, 1]) {
+    const x = cx + side * 330, g = el('g', {}, dyn);
+    el('rect', { x: x - 80, y: FLOOR - 70, width: 160, height: 70, fill: '#d0bfff', stroke: '#5f3dc4', 'stroke-width': 4 }, g);   // een krukje
+    const body = el('g', {}, g);
+    el('rect', { x: x - 65, y: FLOOR - 190, width: 130, height: 120, rx: 6, fill: side < 0 ? '#ff8cc6' : '#74c0fc', stroke: '#2a1846', 'stroke-width': 4 }, body);
+    el('rect', { x: x - 10, y: FLOOR - 190, width: 20, height: 120, fill: '#ffe066' }, body);
+    const lid = el('g', {}, g);
+    el('rect', { x: x - 74, y: FLOOR - 216, width: 148, height: 30, rx: 6, fill: side < 0 ? '#f06595' : '#4dabf7', stroke: '#2a1846', 'stroke-width': 4 }, lid);
+    el('rect', { x: x - 10, y: FLOOR - 216, width: 20, height: 30, fill: '#ffe066' }, lid);
+    P(lid, `M${x} ${FLOOR - 216} q-26 -30 -32 -6 q6 10 32 6 q26 4 32 -6 q-6 -24 -32 6`, { fill: '#ffe066', stroke: '#2a1846', 'stroke-width': 3 });
+    const q = txt(body, x, FLOOR - 112, '?', 70, { fill: '#fff', stroke: '#2a1846', 'stroke-width': 6, 'paint-order': 'stroke' });
+    drawArrow(el('g', { transform: `translate(${x} ${FLOOR - 35})` }, g), side < 0 ? 'left' : 'right', 50, '#5f3dc4', 9);
+    const item = el('g', {}, g);   // wat erin zat springt eruit, boven de doos
+    tapZone(g, () => pickOutfit(or, side));
+    or.boxes.push({ side, x, g, lid, item, q });
+  }
+  or.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(or.barrier);
+  L.outfits.push(or);
+  resetOutfit(or);
+};
+function resetOutfit(or) {
+  for (const n of or.nodes) n.remove();
+  Object.assign(or, { active: false, done: false, cat: 0, phase: 'idle', t: 0, nodes: [], winT: 0 });
+  or.fx.replaceChildren();
+  or.icons.forEach(ic => { ic.box.setAttribute('fill', '#fff'); ic.tick.setAttribute('opacity', 0); });
+  for (const b of or.boxes) { b.lid.removeAttribute('transform'); b.item.replaceChildren(); b.q.removeAttribute('opacity'); }
+  setBarrier(or.barrier, false);
+}
+function outfitRound(or) {
+  const c = OUTFIT_CATS[or.cat];
+  const a = pick(c.items);
+  let b;
+  do b = pick(c.items); while (b === a);
+  or.opts = { '-1': a, '1': b };
+  or.phase = 'choose'; or.t = 0;
+  for (const bx of or.boxes) { bx.lid.removeAttribute('transform'); bx.item.replaceChildren(); bx.q.removeAttribute('opacity'); }
+  or.icons.forEach((ic, i) => ic.box.setAttribute('fill', i === or.cat ? '#fff3bf' : '#fff'));
+  showPTimer(c.name, `${or.cat + 1}/5`, '', false);
+}
+function pickOutfit(or, side) {
+  if (IN.p.spel !== or || or.phase !== 'choose') return;
+  const c = OUTFIT_CATS[or.cat];
+  or.phase = 'open'; or.t = 0; or.side = side;
+  // beide dozen gaan open: in de ene zat wat jij kreeg, in de andere wat je had kunnen krijgen
+  for (const bx of or.boxes) {
+    bx.lid.setAttribute('transform', `translate(${bx.side * 40} -70) rotate(${bx.side * 30} ${bx.x} ${FLOOR - 200})`);
+    bx.q.setAttribute('opacity', 0);
+    const it = or.opts[bx.side];
+    const k = c.k;
+    drawItem(c, it, el('g', { transform: `translate(${bx.x} ${FLOOR - 300}) scale(${k}) translate(${-c.c[0]} ${-c.c[1]})`, opacity: bx.side === side ? 1 : .5 }, bx.item));
+    puffs(bx.x, FLOOR - 160, 1, 6, bx.side === side ? '#ffe066' : '#dee2e6', lvlFx);
+  }
+  // het gekozen ding trek je meteen aan
+  const it = or.opts[side], f = IN.fig.f;
+  const g = el('g', {}, IN.fig.body);
+  const legs = [f.legL, f.legR].filter(Boolean).map(l => el('g', {}, l));
+  or.nodes.push(g, ...legs);
+  drawItem(c, it, g, legs.length === 2 ? legs : null);
+  IN.p.cheerT = 1;
+  floatText(it.name[0].toUpperCase() + it.name.slice(1) + '!', IN.p.x, IN.p.y - 330);
+  or.icons[or.cat].tick.setAttribute('opacity', 1);
+}
+function updateOutfitSpel(or, dt) {
+  const p = IN.p;
+  spelWalk(dt);
+  or.t += dt;
+  if (or.phase === 'choose') {
+    for (const d of IN.taps) if (d === 'left' || d === 'right') { pickOutfit(or, d === 'left' ? -1 : 1); break; }
+  } else if (or.phase === 'open' && or.t > 2) {
+    or.cat++;
+    if (or.cat < OUTFIT_CATS.length) outfitRound(or);
+    else {
+      or.phase = 'done'; or.done = true; or.t = 0;
+      $('pTimer').hidden = true;
+      p.cheerT = 2;
+      floatText('Wat een outfit!', p.x, p.y - 380);
+      or.dia = el('g', {}, or.fx);
+      drawDiamond(el('g', { class: 'wandstar' }, or.dia));
+    }
+  } else if (or.phase === 'done') {
+    // de diamant zweeft naar je toe, dan gaat het hek open
+    const u = clamp(or.t / 1.4, 0, 1), x = or.cx, y = CEIL + 80 + (p.y - 300 - CEIL - 80) * u;
+    or.dia.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    if (u >= 1 && or.dia.parentNode) {
+      or.dia.remove();
+      for (const c of ['#ff8cc6', '#74c0fc', '#ffe066']) puffs(p.x, p.y - 260, 1.2, 4, c, lvlFx);
+      setBarrier(or.barrier, true);
+      endSpel();
+      toast('Je hebt de diamant! Het hek is open. Je outfit mag je houden.');
+    }
+  }
+}
+function updateOutfits(dt) {
+  const p = IN.p;
+  for (const or of IN.L.outfits) if (!or.active && !or.done && p.mode === 'normal' && p.onGround && Math.abs(p.x - or.startX) < 60) {
+    or.active = true;
+    startSpel(or, p.x, or.cx);
+    p.goX = or.cx;
+    outfitRound(or);
+    toast('Kies ◀ of ▶ (of tik op een doos). Je ziet niet wat erin zit!');
+  }
+  if (p.mode === 'spel' && IN.L.outfits.includes(p.spel)) updateOutfitSpel(p.spel, dt);
+}
+
 /* ---------- toverhek: dicht tot je de kamer hebt opgelost ---------- */
 function makeBarrier(dyn, x) {
   const g = el('g', {}, dyn);
@@ -5124,7 +5587,7 @@ function spiderHit(p) {
 
 function buildLevel(h) {
   lvlBg.replaceChildren(); lvlDyn.replaceChildren(); lvlFx.replaceChildren(); lvlFront.replaceChildren();
-  const L = { pits: [], balls: [], tramps: [], planks: [], ropes: [], spiders: [], swings: [], scissors: [], hats: [], girls: [], potions: [], prooms: [], fris: [], scheet: [], teken: [], mazes: [], dansen: [], noedels: [], demons: [], gerechten: [], stemmen: [], barriers: [], checkpoints: [{ x: 300, room: -1 }], rooms: [] };
+  const L = { pits: [], balls: [], tramps: [], planks: [], ropes: [], spiders: [], swings: [], scissors: [], hats: [], girls: [], potions: [], prooms: [], fris: [], scheet: [], teken: [], mazes: [], dansen: [], noedels: [], demons: [], gerechten: [], stemmen: [], wolkjes: [], eenhoorns: [], kleuren: [], outfits: [], barriers: [], checkpoints: [{ x: 300, room: -1 }], rooms: [] };
   const START_W = 800, END_W = 1000;
   L.width = START_W + h.rooms.reduce((a, k) => a + ROOMS[k].width, 0) + END_W;
   drawShell(lvlBg, L.width, h.wall);
@@ -5168,10 +5631,18 @@ addEventListener('resize', () => { if (IN.active) fitInside(); });
 function makePlayerFigure() {
   lvlPlayer.replaceChildren();
   const g = el('g', {}, lvlPlayer);
-  const lift = el('g', {}, g), rot = el('g', {}, lift), body = el('g', {}, rot);
+  const lift = el('g', {}, g), rot = el('g', {}, lift);
+  // rode vleugels (van de diamant), achter het poppetje
+  const wings = el('g', { opacity: 0 }, rot), wl = el('g', {}, wings), wr = el('g', {}, wings);
+  for (const [wg, sx] of [[wl, -1], [wr, 1]]) {
+    const inner = el('g', { transform: `scale(${sx} 1)` }, wg);
+    P(inner, 'M4 -44 C28 -72 46 -52 30 -40 C46 -32 34 -14 8 -32 Z', { fill: 'rgba(255,135,135,.55)', stroke: '#e03131', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+    P(inner, 'M10 -40 Q24 -52 32 -46 M10 -36 Q24 -30 30 -28', { stroke: '#e03131', 'stroke-width': 1.6, fill: 'none' });
+  }
+  const body = el('g', {}, rot);
   const f = {};
   LOOKS[state.avatars[worldOf(IN.h)]](body, f);
-  IN.fig = { g, lift, rot, body, f };
+  IN.fig = { g, lift, rot, body, f, wings, wl, wr };
 }
 function renderAvatars() {
   const box = $('avatars');
@@ -5265,6 +5736,9 @@ function resetPlanks(fromRoom = -1) {
   for (const dr of L.demons) if (dr.room >= fromRoom) resetDemon(dr);
   for (const gr of L.gerechten) if (gr.room >= fromRoom) resetGerecht(gr);
   for (const st of L.stemmen) if (st.room >= fromRoom) resetStem(st);
+  for (const eh of L.eenhoorns) if (eh.room >= fromRoom) resetEenhoorn(eh, fromRoom < 0);
+  for (const kr of L.kleuren) if (kr.room >= fromRoom) resetKleuren(kr);
+  for (const or of L.outfits) if (or.room >= fromRoom) resetOutfit(or);
   for (const s of IN.L.planks) { s.state = 'ok'; s.dy = 0; s.vy = 0; s.rot = 0; s.g.removeAttribute('transform'); s.g.removeAttribute('opacity'); }
   for (const s of IN.L.swings) { s.cut = false; s.boarded = false; s.timer = 0; s.rot = 0; }
   for (const sc of IN.L.scissors) { sc.state = 'idle'; sc.bub.replaceChildren(); }
@@ -5305,6 +5779,7 @@ function supports(x) {
     for (const s of IN.L.planks) if ((s.state === 'ok' || s.state === 'shake') && x >= s.x0 - 3 && x <= s.x1 + 3) { out.push({ y: FLOOR, type: 'plank', ref: s }); break; }
   }
   for (const s of IN.L.swings) if (!s.cut && Math.abs(x - s.x) < s.w / 2 + 4) out.push({ y: s.y, type: 'swing', ref: s });
+  for (const c of IN.L.wolkjes) if (x >= c.x0 && x <= c.x1) out.push({ y: c.y, type: 'ledge' });
   for (const tk of IN.L.teken) {
     if (x >= tk.lx0 && x <= tk.lx1) out.push({ y: tk.ly, type: 'ledge' });
     for (const g of tk.segs) if (x >= g.x0 && x <= g.x1) out.push({ y: g.y0 + (g.y1 - g.y0) * (x - g.x0) / (g.x1 - g.x0), type: 'ink' });
@@ -5421,11 +5896,14 @@ function updateNormal(dt) {
   if (IN.jumpBuf > 0 && (p.onGround || p.coyote > 0)) {
     if (p.onGround && p.ground.type === 'swing') p.carry = p.ground.ref.vx * 0.8;
     p.vy = -JUMP_V; p.onGround = false; p.coyote = 0; IN.jumpBuf = 0;
+  } else if (IN.jumpBuf > 0 && p.wings && !p.onGround) {   // met vleugels kun je in de lucht fladderen
+    p.vy = Math.min(p.vy, -720); IN.jumpBuf = 0; p.flapT = .35;
   }
   if (!p.onGround) {
     p.coyote -= dt;
     if (!keys.jump && !p.highBounce && p.vy < -480) p.vy = -480;   // kort tikken = klein sprongetje
-    p.vy = Math.min(p.vy + GRAV * dt, 1700);
+    p.vy = p.wings ? Math.min(p.vy + GRAV * .5 * dt, 380) : Math.min(p.vy + GRAV * dt, 1700);
+    if (p.wings && p.y + p.vy * dt < CEIL + 170) { p.y = Math.max(p.y, CEIL + 170); p.vy = Math.max(p.vy, 0); }   // niet door het plafond vliegen
     const ny = p.y + p.vy * dt;
     if (p.vy < 0) {
       for (const pot of L.potions) {
@@ -5540,12 +6018,21 @@ function renderPlayer(dt) {
     applyPose(f, sw, -sw, f.armBase - sw * .5, -f.armBase - sw * .5);
     lift = walking ? -Math.abs(Math.sin(p.phase)) * 3 : 0;
   }
+  IN.fig.wings.setAttribute('opacity', p.wings ? 1 : 0);
+  if (p.wings) {   // fladderen: snel als je in de lucht bent
+    p.flapT = Math.max(0, (p.flapT || 0) - dt);
+    const fl = p.onGround ? Math.sin(IN.t * 3) * 6 : Math.sin(IN.t * (p.flapT > 0 ? 30 : 12)) * 22;
+    IN.fig.wl.setAttribute('transform', `rotate(${fl.toFixed(1)} -4 -38)`);
+    IN.fig.wr.setAttribute('transform', `rotate(${(-fl).toFixed(1)} 4 -38)`);
+  }
   IN.fig.lift.setAttribute('transform', `translate(0 ${lift.toFixed(1)})`);
   const tilt = p.mode === 'fartfly' && p.fly.t >= p.fly.rumble ? 28 : p.mode === 'dans' ? danceTilt(p) : p.lean * 38;
   IN.fig.rot.setAttribute('transform', `rotate(${tilt.toFixed(1)})`);
   IN.fig.body.setAttribute('transform', `scale(${p.dir} 1)`);
   const fat = 1 + (p.bloat || 0) * .4;   // van al die frisdrank word je dikker
-  IN.fig.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(PS * fat).toFixed(3)} ${PS})`);
+  // bij het aankleden word je even groot, zodat je alles goed ziet
+  p.zoom = (p.zoom || 1) + ((p.mode === 'spel' && p.spel && p.spel.zoom || 1) - (p.zoom || 1)) * Math.min(1, dt * 4);
+  IN.fig.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(PS * fat * p.zoom).toFixed(3)} ${(PS * p.zoom).toFixed(3)})`);
 }
 
 function updateInside(dt) {
@@ -5617,6 +6104,9 @@ function updateInside(dt) {
   updateMazes(dt);
   updateDansen(dt);
   updateKpopRooms(dt);
+  updateEenhoorns(dt);
+  updateKleuren(dt);
+  updateOutfits(dt);
   IN.taps.length = 0;
   for (const r of L.ropes) {
     const on = IN.p.mode === 'rope' && IN.p.rope === r;
@@ -5984,7 +6474,7 @@ if (!state.kpopDemo) {
 if (!state.boogDemo) {
   // het regenbooghuis uit de tekening, met de deur, het hartje en nummer 68
   const d = newHouse(760, 650, 'boog');
-  Object.assign(d, { name: 'Huize Lief-en-eng', num: 68, wall: '#faa2c1', roof: '#a61e4d', door: '#ffffff', rooms: ['trampoline'] });
+  Object.assign(d, { name: 'Huize Lief-en-eng', num: 68, wall: '#faa2c1', roof: '#a61e4d', door: '#ffffff', rooms: ['eenhoorn'] });
   state.houses.push(d);
   state.boogDemo = true;
   save();

@@ -37,8 +37,8 @@ Na de eerste keer werkt het ook zonder internet.
   in de WC Poepier Wereld het meisje, de jongen, de ballerina, de hond, de kat en de drolletjemeneer
   (de meisjes, de hond en de kat dragen een haarband met een poepje erop);
   in Snoepland voorlopig dezelfde bezoekers als in de Trolwereld;
-  in de Regenboogwereld het meisje in het rood (rood is haar lievelingskleur en ze houdt van smerig bloed: als ze getrold wordt,
-  spettert het rood), en verder voorlopig de bezoekers uit de Trolwereld;
+  in de Regenboogwereld alleen het meisje in het rood (rood is haar lievelingskleur en ze houdt van smerig bloed: als ze getrold wordt,
+  spettert het rood);
   in de K-popwereld drie meisjes met een lichtblauw zwaard: het meisje met de lange paarse vlecht en paarse tekens
   op haar lijf, het stoere meisje met het roze haar en het meisje met de bruine knotjes en een waaier van zwaardjes;
   in de Vastzitwereld de tweeling (elk met een vlecht; hun blauwe en paarse paardenstaarten zijn in elkaar gedraaid, met een hartje erboven),
@@ -72,6 +72,9 @@ Na de eerste keer werkt het ook zonder internet.
 | Demon | 6 $ | je staat op een rooster boven het vuur tussen twee deuren; achter één deur zit de slechte demon met zijn zwaard. Kies 3 keer de goede kant (tip: bij de demon gluren soms twee rode oogjes onder de deur door) |
 | Gerecht | 4 $ | het meisje met het lange paarse haar houdt een dienblad met een deksel vast. Kies eerst ja of nee, dan gaat het deksel eraf: ja en iets lekkers = smullen, nee en iets vies = gelukkig. Ja en iets vies moet je opeten, nee en iets lekkers is jammer. 3 keer goed kiezen. Lekker en vies komen eerlijk door elkaar: van elke vier gerechten zijn er twee lekker en twee vies |
 | Stem | 8 $ | het meisje met de microfoon zingt een liedje van 3, 4 en dan 5 woordjes: la la la, na na, oe oe, mi mi, hey hey, ja ja, jo jo, sa rang hae, ba na na of dum di dum. Zing het na en de microfoon luistert. Daarna hoor je jezelf terug, terwijl een bolletje over jouw roze lijn loopt. Het gaat om omhoog en omlaag, niet om hoe hoog je stem is, en wie in de buurt van de noot zingt, zingt hem goed (na het zingen springt je lijn naar de noten); vanaf 60% goed mag je door. Geen microfoon? Tik het liedje na: ▲ hoog, ◀ of ▶ midden, ▼ laag |
+| Eenhoorn | 10 $ | alleen in de Regenboogwereld. De eenhoorn is verdrietig, haar kleuren zijn weg. Pak de 5 gekleurde druppels (spring over de wolkjes), dan krijgt ze haar kleuren terug en krijg jij de diamant: daarmee krijg je rode vleugels en vlieg je over het slijm naar huis (tik steeds op ↑ om te fladderen) |
+| Regenboog | 8 $ | alleen in de Regenboogwereld. De kleuren van een grote regenboog zitten door elkaar: zet ze op de goede volgorde (rood, oranje, geel, groen, blauw, paars, roze, net als op het voorbeeldje). Tik op twee strepen om ze te wisselen, of kies met ▲ ▼ en pak met ◀ ▶. Dan zweeft er een diamant naar je toe en gaat het hek open |
+| Outfit | 6 $ | alleen in de Regenboogwereld. Vijf keer staan er links en rechts twee dichte cadeaudozen: kies ◀ of ▶ (of tik op een doos) zonder te zien wat erin zit. Wat je kiest trek je meteen aan: een gezicht, een broek, een shirt, haar en een ketting (van zonnebril en vampiertandjes tot een knoflookketting). De andere doos laat zien wat je had kunnen krijgen. Daarna krijg je de diamant en mag je je outfit houden |
 | Scheten | 15 $ | op de grote drol zitten en zo snel mogelijk op spatie of 💨 drukken: elke scheet blaast de vliegende poepjes terug, jaag er 12 weg |
 
 ## Tekeningen
@@ -90,6 +93,9 @@ Na de eerste keer werkt het ook zonder internet.
 - `personen-schets5-kpopwereld.jpg`: de bezoekers van de K-popwereld (ligt op zijn kop)
 - `wereld-huis-schets7(regenboogwereld).jpg`: de Regenboogwereld met het regenbooghuis en de bloemballon (ligt op zijn kant)
 - `personen-schets6-regenboogwereld.jpg`: het meisje in het rood uit de Regenboogwereld
+- `kamers-schets7(regenboogwereld).jpg`: de eerste kamer van de Regenboogwereld, het meisje helpt de eenhoorn (ligt op zijn kant)
+- `kamers-schets8(regenboogwereld).jpg`: de tweede kamer van de Regenboogwereld, zet de regenboog goed (ligt op zijn kant)
+- `kamers-schets9(regenboogwereld).jpg`: de derde kamer van de Regenboogwereld, de outfit uit twee dozen (ligt op zijn kant)
 - `kamers-schets6(kpopwereld).jpg`: de kamers Noedels, Demon, Gerecht en Stem (ligt op zijn kop)
 
 ## Nieuwe versie uitbrengen
