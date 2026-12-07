@@ -2701,9 +2701,11 @@ const ROOMS = {
   eenhoorn:   { name: 'Eenhoorn',   price: 10, desc: 'Help de eenhoorn en vlieg naar huis!', width: 2750, world: 'boog', deco: { window: false, picture: false } },
   kleuren:    { name: 'Regenboog',  price: 8,  desc: 'Zet de kleuren van de regenboog op de goede volgorde', width: 1700, world: 'boog', deco: { window: false, picture: false } },
   outfit:     { name: 'Outfit',     price: 6,  desc: 'Links of rechts? Je ziet niet wat er in de doos zit!', width: 1700, world: 'boog', deco: { window: false, picture: false } },
+  klimmen:    { name: 'Klimmen',    price: 6,  desc: 'Klim snel omhoog, het gemene regenboogje trekt je naar beneden!', width: 1500, world: 'boog', deco: { window: false, picture: false } },
+  split:      { name: 'Gemene hartjes', price: 8, desc: 'De gemene hartjes willen dat je de split doet: mep ze weg met ↑!', width: 1700, world: 'boog', deco: { window: false, picture: false } },
   stem:       { name: 'Stem',       price: 8,  desc: 'Zing het liedje zo goed mogelijk na', width: 1500, deco: { window: false, picture: false } },
 };
-const ROOM_ORDER = ['hindernis', 'trampoline', 'weg', 'touw', 'spinnen', 'schommel', 'hoed', 'ogen', 'drank', 'pballon', 'fris', 'scheet', 'teken', 'doolhof', 'dans', 'noedels', 'demon', 'gerecht', 'stem', 'eenhoorn', 'kleuren', 'outfit'];
+const ROOM_ORDER = ['hindernis', 'trampoline', 'weg', 'touw', 'spinnen', 'schommel', 'hoed', 'ogen', 'drank', 'pballon', 'fris', 'scheet', 'teken', 'doolhof', 'dans', 'noedels', 'demon', 'gerecht', 'stem', 'eenhoorn', 'kleuren', 'outfit', 'klimmen', 'split'];
 const ROOM_ICONS = {
   hindernis: '<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="none" stroke="#7048e8" stroke-width="3"><circle cx="9" cy="19" r="7"/><circle cx="24" cy="18" r="8"/><circle cx="39" cy="19" r="7"/><circle cx="53" cy="20" r="6"/></g><path d="M0 28 H60" stroke="#7048e8" stroke-width="2.5"/></svg>',
   trampoline: '<svg viewBox="0 0 60 30" aria-hidden="true"><g stroke="#7048e8" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M23 0 V17 M37 0 V17"/><path d="M12 9 H4 l4 -4 M4 9 l4 4 M48 9 H56 l-4 -4 M56 9 l-4 4"/></g><rect x="16" y="16" width="28" height="7" rx="3.5" fill="#5f3dc4"/></svg>',
@@ -2722,6 +2724,8 @@ const ROOM_ICONS = {
   eenhoorn: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M14 10 C20 2 30 4 27 11 C32 12 30 18 23 17 Z" fill="#ffd43b" stroke="#868e96" stroke-width="1.2"/><path d="M8 28 V18 M14 28 V18" stroke="#f3a6d3" stroke-width="3" stroke-linecap="round"/><rect x="5" y="12" width="12" height="9" rx="4" fill="#f8c3e4" stroke="#e64980" stroke-width="1.2"/><circle cx="11" cy="8" r="5.5" fill="#f8c3e4" stroke="#e64980" stroke-width="1.2"/><path d="M10 3 L11 -3 L12.5 3 Z" fill="#ffd43b" stroke="#495057" stroke-width=".8"/><path d="M38 10 L42 5 H50 L54 10 L46 20 Z" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.4" stroke-linejoin="round"/><path d="M34 26 q6 -6 12 -2 q6 -6 12 -1" stroke="#e03131" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   kleuren: '<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="none" stroke-width="3.4"><path d="M8 29 A22 22 0 0 1 52 29" stroke="#ffe066"/><path d="M12 29 A18 18 0 0 1 48 29" stroke="#ff5f3a"/><path d="M16 29 A14 14 0 0 1 44 29" stroke="#4dabf7"/><path d="M20 29 A10 10 0 0 1 40 29" stroke="#2f9e44"/></g><path d="M24 4 q6 -5 12 0 M34 1 l2 3 l-3 1" stroke="#7048e8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   outfit: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="2" y="10" width="18" height="16" rx="2" fill="#ff8cc6" stroke="#2a1846" stroke-width="1.4"/><text x="11" y="23" font-size="13" text-anchor="middle" fill="#fff" font-family="Gochi Hand, Patrick Hand, cursive">?</text><rect x="40" y="10" width="18" height="16" rx="2" fill="#74c0fc" stroke="#2a1846" stroke-width="1.4"/><text x="49" y="23" font-size="13" text-anchor="middle" fill="#fff" font-family="Gochi Hand, Patrick Hand, cursive">?</text><path d="M24 8 L28 6 H32 L36 8 L35 12 L34 11 V22 H26 V11 L25 12 Z" fill="#15aabf"/><path d="M26 3 q4 -4 8 0" stroke="#7048e8" stroke-width="2" fill="none"/></svg>',
+  klimmen: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 0 V26" stroke="#8a5a2b" stroke-width="3"/><circle cx="30" cy="12" r="4" fill="#f7c08f"/><path d="M27 6 L30 2 M33 6 L30 2 M30 16 V22 M30 22 l-3 5 M30 22 l3 5" stroke="#e03131" stroke-width="2" stroke-linecap="round"/><path d="M14 30 A12 10 0 0 1 38 30" stroke="#ff5f3a" stroke-width="3" fill="none"/><path d="M18 30 A8 6 0 0 1 34 30" stroke="#ffe066" stroke-width="3" fill="none"/><path d="M44 18 L50 10 L56 18" stroke="#8a5a2b" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+  split: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="16" y="26" width="28" height="4" fill="#a0662f"/><circle cx="30" cy="7" r="4" fill="#f7c08f"/><path d="M30 11 V18 L20 26 M30 18 L40 26" stroke="#e03131" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 14 C6 10 1 11 2 15 C3 18 6 19 8 21 C10 19 13 18 14 15 C15 11 10 10 8 14 Z M52 14 C50 10 45 11 46 15 C47 18 50 19 52 21 C54 19 57 18 58 15 C59 11 54 10 52 14 Z" fill="#9c36b5"/><path d="M12 20 L19 25 M48 20 L41 25" stroke="#862e9c" stroke-width="2"/></svg>',
   noedels: '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 13 L40 1 M33 14 L44 4" stroke="#c08a4a" stroke-width="2" stroke-linecap="round"/><path d="M19 13 q2.5 -6 5 0 q2.5 -6 5 0 q2.5 -6 5 0 q2.5 -6 5 0" stroke="#f2c14e" stroke-width="2.6" fill="none"/><path d="M16 13 L20 29 H40 L44 13 Z" fill="#fff" stroke="#f783ac" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="20" r="3.5" fill="#f9b98c"/><path d="M6 4 v8 M3 9 l3 3 l3 -3 M54 6 v8 M51 11 l3 3 l3 -3" stroke="#7048e8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   demon: '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="0" y="0" width="60" height="30" rx="5" fill="#1c3f9e"/><path d="M5 29 V12 Q5 4 13 4 Q21 4 21 12 V29 Z M39 29 V12 Q39 4 47 4 Q55 4 55 12 V29 Z" fill="#7048e8" stroke="#2b1a66" stroke-width="1.5"/><circle cx="44" cy="26" r="1.6" fill="#ff2a2a"/><circle cx="50" cy="26" r="1.6" fill="#ff2a2a"/><path d="M26 15 H34 M29 12 L26 15 L29 18 M31 12 L34 15 L31 18" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M25 29 q2 -6 5 -9 q3 3 5 9 Z" fill="#fd7e14"/></svg>',
   gerecht: '<svg viewBox="0 0 60 30" aria-hidden="true"><text x="7" y="13" font-size="11" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#7048e8" text-anchor="middle">nee</text><text x="53" y="13" font-size="11" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#7048e8" text-anchor="middle">ja</text><rect x="15" y="22" width="30" height="7" rx="1.5" fill="#c08a4a" stroke="#8d5524" stroke-width="1.2"/><path d="M18 22 Q18 7 30 7 Q42 7 42 22 Z" fill="#ced4da" stroke="#495057" stroke-width="1.6"/><circle cx="30" cy="5" r="2.2" fill="#364fc7"/><text x="30" y="20" font-size="10" text-anchor="middle" font-family="Gochi Hand, Patrick Hand, Comic Sans MS, cursive" fill="#495057">?</text></svg>',
@@ -5297,6 +5301,286 @@ function updateOutfits(dt) {
   if (p.mode === 'spel' && IN.L.outfits.includes(p.spel)) updateOutfitSpel(p.spel, dt);
 }
 
+// 4. KLIMMEN: je hangt aan een touw. Klim snel omhoog (tik steeds op ↑), want een gemeen regenboogje trekt je naar beneden!
+const KL_TOP = CEIL + 270;
+BUILDERS.klimmen = function (L, bg, dyn, ox, w, ri) {
+  const cx = ox + w / 2;
+  // de balk aan het plafond met het touw
+  el('rect', { x: cx - 110, y: CEIL - 4, width: 220, height: 34, rx: 6, fill: '#8a5a2b', stroke: '#4a2c12', 'stroke-width': 4 }, bg);
+  P(bg, `M${cx} ${CEIL + 26} V${FLOOR - 30}`, { stroke: '#8a5a2b', 'stroke-width': 11, 'stroke-linecap': 'round' });
+  P(bg, `M${cx} ${CEIL + 30} V${FLOOR - 34}`, { stroke: '#d9a066', 'stroke-width': 4, 'stroke-dasharray': '7 9' });
+  // het grote ↑-knopje uit de tekening: daar kun je ook op tikken
+  const kl = { room: ri, ox, w, cx, startX: cx - 110, H: FLOOR - KL_TOP, g: el('g', {}, dyn), fx: el('g', {}, dyn) };
+  const btn = el('g', { transform: `translate(${cx + 330} ${FLOOR - 190})` }, dyn);
+  el('circle', { r: 62, fill: '#fff4e6', stroke: '#8a5a2b', 'stroke-width': 7 }, btn);
+  P(btn, 'M-24 14 L0 -18 L24 14', { stroke: '#8a5a2b', 'stroke-width': 11, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  txt(btn, 0, 100, 'tik snel!', 32, WALL_TEXT);
+  kl.btn = btn;
+  tapZone(btn, () => { if (IN.p.spel === kl) climbTap(kl); });
+  // de diamant bovenin, naast het touw
+  kl.dia = el('g', { transform: `translate(${cx + 62} ${KL_TOP - 30})` }, dyn);
+  drawDiamond(el('g', { class: 'wandstar' }, kl.dia));
+  // het gemene regenboogje onderaan
+  const rb = el('g', { transform: `translate(${cx + 30} ${FLOOR}) scale(1.45)` }, dyn);
+  ['#ff5f3a', '#ffa94d', '#ffe066', '#69db7c'].forEach((c, i) => P(rb, `M${-70 + i * 13} 0 A${70 - i * 13} ${62 - i * 11} 0 0 1 ${70 - i * 13} 0`, { stroke: c, 'stroke-width': 13, fill: 'none' }));
+  kl.angry = el('g', {}, rb);
+  P(kl.angry, 'M-22 -36 L-8 -30 M22 -36 L8 -30', { stroke: '#1971c2', 'stroke-width': 4.5, 'stroke-linecap': 'round' });
+  el('circle', { cx: -14, cy: -22, r: 4.5, fill: '#1971c2' }, kl.angry);
+  el('circle', { cx: 14, cy: -22, r: 4.5, fill: '#1971c2' }, kl.angry);
+  P(kl.angry, 'M-14 -6 L-9 -12 L-4 -6 L1 -12 L6 -6 L11 -12 L15 -6', { stroke: '#1971c2', 'stroke-width': 3.5, fill: 'none', 'stroke-linejoin': 'round' });
+  kl.sad = el('g', { opacity: 0 }, rb);
+  P(kl.sad, 'M-22 -28 L-8 -34 M22 -28 L8 -34', { stroke: '#1971c2', 'stroke-width': 4.5, 'stroke-linecap': 'round' });
+  el('circle', { cx: -14, cy: -22, r: 4.5, fill: '#1971c2' }, kl.sad);
+  el('circle', { cx: 14, cy: -22, r: 4.5, fill: '#1971c2' }, kl.sad);
+  P(kl.sad, 'M-9 -6 q9 -8 18 0', { stroke: '#1971c2', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' });
+  kl.rb = rb;
+  // de regenboogarm die aan je voeten trekt
+  kl.arm = el('g', {}, dyn);
+  kl.armP = ['#ff5f3a', '#ffe066', '#4dabf7'].map(c => P(kl.arm, 'M0 0', { stroke: c, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }));
+  kl.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(kl.barrier);
+  L.klimmen.push(kl);
+  resetKlimmen(kl);
+};
+function resetKlimmen(kl) {
+  Object.assign(kl, { active: false, done: false, y: 0, t: 0, pull: 60, yank: 3, help: 1.5, high: 0 });
+  kl.dia.removeAttribute('opacity');
+  kl.angry.removeAttribute('opacity'); kl.sad.setAttribute('opacity', 0);
+  kl.arm.setAttribute('opacity', 0);
+  setBarrier(kl.barrier, false);
+}
+function climbTap(kl) {
+  if (kl.done || !kl.active) return;
+  kl.y = Math.min(kl.H, kl.y + 34);
+  IN.p.climbT = .18; IN.p.climbSide = -(IN.p.climbSide || 1);
+}
+function updateKlimmenSpel(kl, dt) {
+  const p = IN.p;
+  if (kl.done) return;
+  spelWalk(dt);
+  kl.t += dt;
+  for (const d of IN.taps) if (d === 'up') climbTap(kl);
+  if (kl.y >= kl.H) { winKlimmen(kl); return; }
+  // het regenboogje trekt steeds harder, en soms geeft het een ruk
+  if (kl.t > 1) {
+    kl.pull = Math.min(150, 60 + (kl.t - 1) * 7);
+    kl.y -= kl.pull * dt;
+    kl.yank -= dt;
+    if (kl.yank <= 0) {
+      kl.yank = rnd(2.2, 3.6);
+      kl.y -= 55;
+      floatText(pick(['Haha!', 'Naar beneden jij!', 'Hihihi!']), kl.cx + 30, FLOOR - 120);
+      replay(kl.rb, 'cardshake');
+    }
+  }
+  kl.high = Math.max(kl.high, kl.y);
+  if (kl.y <= 0) {
+    kl.y = 0;
+    if (kl.high > 60) {   // helemaal naar beneden getrokken: opnieuw
+      IN.falls++; kl.high = 0; kl.t = 0; kl.yank = 3;
+      setFace(IN.fig.f, true); p.scareT = .8;
+      toast('Het gemene regenboogje trok je naar beneden! Klim sneller!');
+      setTimeout(() => setFace(IN.fig.f, false), 800);
+    }
+  }
+  kl.help -= dt;
+  if (kl.help <= 0 && kl.y < kl.H * .4 && kl.t > 1) { kl.help = rnd(2, 3.2); floatText('Help!', kl.cx - 90, p.y - 200); }
+  p.x = kl.cx; p.y = FLOOR - kl.y;
+  // de regenboogarm van het regenboogje naar je voeten
+  kl.arm.setAttribute('opacity', kl.t > 1 ? 1 : 0);
+  kl.armP.forEach((a, i) => {
+    const o = (i - 1) * 4.5, x0 = kl.cx + 30 + o, y0 = FLOOR - 88, x1 = kl.cx + 6 + o, y1 = p.y - 6;
+    a.setAttribute('d', `M${x0} ${y0} C${x0 + 40} ${(y0 + y1) / 2 + 20} ${x1 + 40} ${(y0 + y1) / 2 - 20} ${x1} ${y1}`);
+  });
+  showPTimer('hoogte', `${Math.round(kl.y / kl.H * 100)}%`, '', kl.y < kl.H * .25 && kl.t > 2);
+  if (kl.y >= kl.H) winKlimmen(kl);
+}
+function winKlimmen(kl) {
+  const p = IN.p;
+  kl.done = true; kl.active = false;
+  kl.dia.setAttribute('opacity', 0);
+  kl.arm.setAttribute('opacity', 0);
+  kl.angry.setAttribute('opacity', 0); kl.sad.removeAttribute('opacity');
+  for (const c of ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa']) puffs(kl.cx + 60, KL_TOP - 30, 1.2, 4, c, lvlFx);
+  floatText('Je hebt de diamant!', kl.cx, KL_TOP - 90);
+  floatText('Ohhh...', kl.cx + 30, FLOOR - 130);
+  $('pTimer').hidden = true;
+  setBarrier(kl.barrier, true);
+  setPad4(false);
+  endSpel();
+  Object.assign(p, { y: FLOOR - kl.H, onGround: false, vy: 0, climb: false });   // je laat je naar beneden vallen
+  toast('Gelukt! Het regenboogje kon je niet tegenhouden. Het hek is open.');
+}
+function updateKlimmen(dt) {
+  const p = IN.p;
+  for (const kl of IN.L.klimmen) if (!kl.active && !kl.done && p.mode === 'normal' && p.onGround && Math.abs(p.x - kl.startX) < 60) {
+    kl.active = true; kl.t = 0;
+    startSpel(kl, p.x, kl.cx);
+    p.goX = kl.cx;
+    p.climb = true;
+    toast('Klim snel omhoog! Tik steeds op ↑ (of spatie, of de grote knop).');
+  }
+  if (p.mode === 'spel' && IN.L.klimmen.includes(p.spel)) {
+    const kl = p.spel;
+    if (p.goX != null) { spelWalk(dt); kl.t = 0; IN.taps.length = 0; return; }   // eerst naar het touw lopen
+    updateKlimmenSpel(kl, dt);
+  }
+}
+
+// 5. GEMENE HARTJES: de gemene hartjes haken aan je benen en willen dat je de split doet. Weg ermee met ↑!
+const SPLIT_NEED = 15, SPLIT_MAX = 72;
+function drawMeanHeart(g) {
+  P(g, 'M0 -10 C-8 -28 -34 -22 -30 -2 C-27 12 -10 20 0 30 C10 20 27 12 30 -2 C34 -22 8 -28 0 -10 Z', { fill: '#9c36b5', stroke: '#5f3dc4', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  P(g, 'M-14 -4 L-5 0 M14 -4 L5 0', { stroke: '#2a1846', 'stroke-width': 3, 'stroke-linecap': 'round' });
+  el('circle', { cx: -9, cy: 4, r: 3, fill: '#2a1846' }, g);
+  el('circle', { cx: 9, cy: 4, r: 3, fill: '#2a1846' }, g);
+  P(g, 'M-7 16 q7 -7 14 0', { stroke: '#2a1846', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' });
+}
+BUILDERS.split = function (L, bg, dyn, ox, w, ri) {
+  const cx = ox + w / 2;
+  // de houten plank uit de tekening
+  const plank = el('g', {}, dyn);
+  el('rect', { x: cx - 170, y: FLOOR - 6, width: 340, height: 26, rx: 4, fill: '#a0662f', stroke: '#5a3416', 'stroke-width': 4 }, plank);
+  let d = `M${cx - 160} ${FLOOR + 14}`;
+  for (let x = cx - 160; x < cx + 160; x += 20) d += ` L${x + 10} ${FLOOR} L${x + 20} ${FLOOR + 14}`;
+  P(plank, d, { stroke: '#5a3416', 'stroke-width': 3, fill: 'none', 'stroke-linejoin': 'round' });
+  // het ↑-knopje: daar kun je ook op tikken
+  const sp = { room: ri, ox, w, cx, startX: cx - 120, zoom: 1.6, hearts: [], g: el('g', {}, dyn), fx: el('g', {}, dyn) };
+  const btn = el('g', { transform: `translate(${cx + 430} ${FLOOR - 200})` }, dyn);
+  el('circle', { r: 58, fill: '#fff4e6', stroke: '#862e9c', 'stroke-width': 7 }, btn);
+  P(btn, 'M0 32 V-26 M-22 -4 L0 -28 L22 -4', { stroke: '#862e9c', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  txt(btn, 0, 96, 'weg ermee!', 30, WALL_TEXT);
+  tapZone(btn, () => { if (IN.p.spel === sp) splitTap(sp); });
+  sp.barrier = makeBarrier(dyn, ox + w - 60);
+  L.barriers.push(sp.barrier);
+  L.splits.push(sp);
+  resetSplit(sp);
+};
+function resetSplit(sp) {
+  Object.assign(sp, { active: false, done: false, removed: 0, aL: 0, aR: 0, spawn: .8, pause: 0, t: 0, winT: 0, shown: null });
+  sp.g.replaceChildren(); sp.fx.replaceChildren();
+  sp.hearts = [];
+  setBarrier(sp.barrier, false);
+}
+// waar je voet is (daar haakt het hartje zijn stokje aan)
+function splitFoot(sp, side) {
+  const p = IN.p, S = PS * (p.zoom || 1), a = (side < 0 ? sp.aL : sp.aR) * Math.PI / 180, lift = splitLift(sp);
+  return { x: p.x + side * (4.5 + 21 * Math.sin(a)) * S, y: p.y + (lift - 24 + 21 * Math.cos(a)) * S };
+}
+const splitLift = sp => 21 * (1 - Math.cos(Math.max(sp.aL, sp.aR) * Math.PI / 180));
+function spawnHeart(sp) {
+  const side = Math.random() < .5 ? -1 : 1;
+  const g = el('g', {}, sp.g);
+  const stick = P(g, 'M0 0', { stroke: '#862e9c', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' });
+  const hg = el('g', {}, g);
+  drawMeanHeart(el('g', { transform: `scale(${side < 0 ? 1 : -1} 1)` }, hg));
+  const h = { side, g, stick, hg, x: sp.cx + side * rnd(650, 760), y: rnd(380, 640), state: 'fly', t: 0, hold: 0, off: rnd(70, 110), dy: rnd(-90, -30), ph: rnd(0, 6) };
+  h.fx = h.x; h.fy = h.y;
+  sp.hearts.push(h);
+}
+function splitTap(sp) {
+  if (sp.done || !sp.active || sp.pause > 0) return;
+  // eerst het hartje dat al het langst trekt, anders het dichtstbijzijnde
+  const on = sp.hearts.filter(h => h.state === 'pull').sort((a, b) => b.hold - a.hold);
+  const fly = sp.hearts.filter(h => h.state === 'fly').sort((a, b) => b.t - a.t);
+  const h = on[0] || fly[0];
+  IN.p.cheerT = .25;
+  if (!h) return;
+  h.state = 'gone'; h.t = 0; h.vx = h.side * rnd(260, 420); h.vy = -rnd(500, 700);
+  sp.removed++;
+  floatText(sp.removed >= SPLIT_NEED ? 'Yay, joepie!' : pick(['Weg!', 'Hup, weg!', 'Ga weg!', 'Pfff!']), h.x, h.y - 50);
+  puffs(h.x, h.y, .9, 5, '#e599f7', lvlFx);
+}
+function updateSplitSpel(sp, dt) {
+  const p = IN.p;
+  spelWalk(dt);
+  sp.t += dt;
+  if (sp.done) {
+    // de diamant zweeft naar je toe
+    sp.winT += dt;
+    const u = clamp(sp.winT / 1.3, 0, 1), y = CEIL + 120 + (p.y - 260 - CEIL - 120) * u;
+    sp.dia.setAttribute('transform', `translate(${sp.cx} ${y.toFixed(1)})`);
+    sp.aL = Math.max(0, sp.aL - 60 * dt); sp.aR = Math.max(0, sp.aR - 60 * dt);
+    if (u >= 1 && sp.dia.parentNode) {
+      sp.dia.remove();
+      for (const c of ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa']) puffs(p.x, p.y - 150, 1.2, 4, c, lvlFx);
+      $('pTimer').hidden = true;
+      setBarrier(sp.barrier, true);
+      p.split = false;
+      endSpel();
+      toast('Yay, joepie! Alle gemene hartjes zijn weg. Het hek is open.');
+    }
+    return;
+  }
+  for (const d of IN.taps) if (d === 'up') splitTap(sp);
+  if (sp.pause > 0) {   // even bijkomen na de split
+    sp.pause -= dt;
+    sp.aL = Math.max(0, sp.aL - 50 * dt); sp.aR = Math.max(0, sp.aR - 50 * dt);
+  } else if (sp.removed < SPLIT_NEED) {
+    // steeds meer hartjes, steeds sneller
+    sp.spawn -= dt;
+    const busy = sp.hearts.filter(h => h.state !== 'gone').length;
+    if (sp.spawn <= 0 && busy + sp.removed < SPLIT_NEED + 3 && busy < 6) { spawnHeart(sp); sp.spawn = Math.max(.55, 1.3 - sp.removed * .05); }
+  }
+  // de benen: elk hartje dat trekt doet de split een beetje verder, losgelaten veren ze terug
+  for (const side of [-1, 1]) {
+    const n = sp.hearts.filter(h => h.state === 'pull' && h.side === side).length, k = side < 0 ? 'aL' : 'aR';
+    sp[k] = n ? Math.min(SPLIT_MAX, sp[k] + n * 15 * dt) : Math.max(0, sp[k] - 35 * dt);
+  }
+  for (const h of sp.hearts) {
+    h.t += dt; h.ph += dt;
+    const foot = splitFoot(sp, h.side);
+    if (h.state === 'fly') {
+      const tx = foot.x + h.side * h.off, ty = foot.y + h.dy, u = clamp(h.t / 1.3, 0, 1);
+      h.x = h.fx + (tx - h.fx) * u; h.y = h.fy + (ty - h.fy) * u - Math.sin(u * Math.PI) * 60;
+      if (u >= 1) { h.state = 'pull'; h.hold = 0; }
+    } else if (h.state === 'pull') {
+      h.hold += dt;
+      h.x = foot.x + h.side * h.off + Math.sin(h.ph * 9) * 3; h.y = foot.y + h.dy;
+    } else {
+      h.vy += 1400 * dt; h.x += h.vx * dt; h.y += h.vy * dt;
+      h.g.setAttribute('opacity', Math.max(0, 1 - h.t * 1.4).toFixed(2));
+    }
+    h.hg.setAttribute('transform', `translate(${h.x.toFixed(1)} ${h.y.toFixed(1)}) rotate(${h.state === 'gone' ? (h.t * 400 * h.side).toFixed(0) : (Math.sin(h.ph * 3) * 8).toFixed(1)})`);
+    h.stick.setAttribute('d', h.state === 'pull' ? `M${h.x.toFixed(1)} ${(h.y + 20).toFixed(1)} Q${((h.x + foot.x) / 2).toFixed(1)} ${(foot.y + 10).toFixed(1)} ${foot.x.toFixed(1)} ${foot.y.toFixed(1)}` : `M${h.x.toFixed(1)} ${(h.y + 22).toFixed(1)} l${-h.side * 26} 30`);
+  }
+  sp.hearts = sp.hearts.filter(h => h.state !== 'gone' || h.t < .8 || (h.g.remove(), false));
+  // te ver: de split!
+  if (sp.pause <= 0 && (sp.aL >= SPLIT_MAX || sp.aR >= SPLIT_MAX)) {
+    sp.aL = sp.aR = SPLIT_MAX;
+    sp.pause = 1.4;
+    IN.falls++;
+    floatText('Au! De split!', p.x, p.y - 230);
+    toast('Au! De gemene hartjes lieten je de split doen. Sneller wegmeppen met ↑!');
+    setFace(IN.fig.f, true); setTimeout(() => setFace(IN.fig.f, false), 1200);
+    for (const h of sp.hearts) if (h.state !== 'gone') { h.state = 'gone'; h.t = 0; h.vx = h.side * 300; h.vy = -500; }
+  }
+  const key = `${sp.removed}`;
+  if (key !== sp.shown) { sp.shown = key; showPTimer('weggemept', `${Math.min(sp.removed, SPLIT_NEED)}/${SPLIT_NEED}`, '', false); }
+  if (sp.removed >= SPLIT_NEED && !sp.hearts.some(h => h.state !== 'gone')) {
+    sp.done = true; sp.winT = 0;
+    p.cheerT = 1.5;
+    for (const h of sp.hearts) h.g.remove();
+    sp.hearts = [];
+    sp.dia = el('g', {}, sp.fx);
+    drawDiamond(el('g', { class: 'wandstar' }, sp.dia));
+  }
+}
+function updateSplits(dt) {
+  const p = IN.p;
+  for (const sp of IN.L.splits) if (!sp.active && !sp.done && p.mode === 'normal' && p.onGround && Math.abs(p.x - sp.startX) < 60) {
+    sp.active = true;
+    startSpel(sp, p.x, sp.cx);
+    p.goX = sp.cx; p.split = true;
+    toast('De gemene hartjes willen dat je de split doet! Mep ze weg met ↑ (of de grote knop).');
+  }
+  if (p.mode === 'spel' && IN.L.splits.includes(p.spel)) {
+    const sp = p.spel;
+    if (p.goX != null) { spelWalk(dt); IN.taps.length = 0; return; }
+    updateSplitSpel(sp, dt);
+  }
+}
+
 /* ---------- toverhek: dicht tot je de kamer hebt opgelost ---------- */
 function makeBarrier(dyn, x) {
   const g = el('g', {}, dyn);
@@ -5709,7 +5993,7 @@ function spiderHit(p) {
 
 function buildLevel(h) {
   lvlBg.replaceChildren(); lvlDyn.replaceChildren(); lvlFx.replaceChildren(); lvlFront.replaceChildren();
-  const L = { pits: [], balls: [], tramps: [], planks: [], ropes: [], spiders: [], swings: [], scissors: [], hats: [], girls: [], potions: [], prooms: [], fris: [], scheet: [], teken: [], mazes: [], dansen: [], noedels: [], demons: [], gerechten: [], stemmen: [], wolkjes: [], eenhoorns: [], kleuren: [], outfits: [], barriers: [], checkpoints: [{ x: 300, room: -1 }], rooms: [] };
+  const L = { pits: [], balls: [], tramps: [], planks: [], ropes: [], spiders: [], swings: [], scissors: [], hats: [], girls: [], potions: [], prooms: [], fris: [], scheet: [], teken: [], mazes: [], dansen: [], noedels: [], demons: [], gerechten: [], stemmen: [], wolkjes: [], eenhoorns: [], kleuren: [], outfits: [], klimmen: [], splits: [], barriers: [], checkpoints: [{ x: 300, room: -1 }], rooms: [] };
   const START_W = 800, END_W = 1000;
   L.width = START_W + h.rooms.reduce((a, k) => a + ROOMS[k].width, 0) + END_W;
   drawShell(lvlBg, L.width, h.wall);
@@ -5861,6 +6145,8 @@ function resetPlanks(fromRoom = -1) {
   for (const eh of L.eenhoorns) if (eh.room >= fromRoom) resetEenhoorn(eh, fromRoom < 0);
   for (const kr of L.kleuren) if (kr.room >= fromRoom) resetKleuren(kr);
   for (const or of L.outfits) if (or.room >= fromRoom) resetOutfit(or);
+  for (const kl of L.klimmen) if (kl.room >= fromRoom) resetKlimmen(kl);
+  for (const sp of L.splits) if (sp.room >= fromRoom) resetSplit(sp);
   for (const s of IN.L.planks) { s.state = 'ok'; s.dy = 0; s.vy = 0; s.rot = 0; s.g.removeAttribute('transform'); s.g.removeAttribute('opacity'); }
   for (const s of IN.L.swings) { s.cut = false; s.boarded = false; s.timer = 0; s.rot = 0; }
   for (const sc of IN.L.scissors) { sc.state = 'idle'; sc.bub.replaceChildren(); }
@@ -6111,6 +6397,16 @@ function renderPlayer(dt) {
       applyPose(f, 0, 0, f.armBase, -f.armBase);
       lift = -Math.abs(Math.sin(t * 4)) * 4;
     }
+  } else if (p.mode === 'spel' && p.split && p.walkT <= 0) {
+    // de gemene hartjes trekken je benen uit elkaar; bij ↑ gaan je armen omhoog
+    const sp = p.spel, wv = Math.sin(IN.t * 14) * 10, up = p.cheerT > 0;
+    applyPose(f, sp.aL, -sp.aR, up ? 160 : 75 + wv, up ? -160 : -75 + wv);
+    lift = splitLift(sp);
+  } else if (p.mode === 'spel' && p.climb && p.walkT <= 0) {
+    // aan het touw: armen omhoog, en bij elke tik een greep hoger
+    p.climbT = Math.max(0, (p.climbT || 0) - dt);
+    const a = p.climbT > 0 ? (p.climbSide || 1) * 16 : 0;
+    applyPose(f, 14 + a * .6, -14 + a * .6, 168 - a, -168 - a);
   } else if (p.mode === 'spel') {
     if (p.walkT > 0) {
       p.phase += dt * 12;
@@ -6229,6 +6525,8 @@ function updateInside(dt) {
   updateEenhoorns(dt);
   updateKleuren(dt);
   updateOutfits(dt);
+  updateKlimmen(dt);
+  updateSplits(dt);
   IN.taps.length = 0;
   for (const r of L.ropes) {
     const on = IN.p.mode === 'rope' && IN.p.rope === r;

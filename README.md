@@ -75,6 +75,8 @@ Na de eerste keer werkt het ook zonder internet.
 | Eenhoorn | 10 $ | alleen in de Regenboogwereld. De eenhoorn is verdrietig, haar kleuren zijn weg. Pak de 5 gekleurde druppels (spring over de wolkjes), dan krijgt ze haar kleuren terug en krijg jij de diamant: daarmee krijg je rode vleugels en vlieg je over het slijm naar huis (tik steeds op ↑ om te fladderen) |
 | Regenboog | 8 $ | alleen in de Regenboogwereld. De kleuren van een grote regenboog zitten door elkaar: zet ze op de goede volgorde (rood, oranje, geel, groen, blauw, paars, roze, net als op het voorbeeldje). Tik op twee strepen om ze te wisselen, of kies met ▲ ▼ en pak met ◀ ▶. Dan zweeft er een diamant naar je toe en gaat het hek open |
 | Outfit | 6 $ | alleen in de Regenboogwereld. Vijf keer staan er links en rechts twee dichte cadeaudozen: kies ◀ of ▶ (of tik op een doos) zonder te zien wat erin zit. Wat je kiest trek je meteen aan, in plaats van wat je aanhad (het rode jurkje, de tutu en het haar worden geruild): een gezicht (blosjes en lipgloss, wimpers, een hartjesbril, glitter, een vlinder of een hartje op je wang), een broek of rokje (spijkerbroek, roze tutu, glitterrokje, sterrenlegging, hartjesbroekje), een shirt of jurk (roze baljurk, blauwe prinsessenjurk, glittertopje, eenhoorn-shirt, regenboogtruitje), haar (lange blonde golven, regenbooghaar, zwart haar met een bloem, een prinsessenknot met kroontje, staartjes met strikken, paarse krullen) en een ketting. De andere doos laat zien wat je had kunnen krijgen. Daarna krijg je de diamant en mag je je outfit houden |
+| Klimmen | 6 $ | alleen in de Regenboogwereld. Je hangt aan een touw: tik steeds snel op ↑ (of spatie, of de grote ↑-knop) om omhoog te klimmen. Een gemeen regenboogje onderaan trekt je met een regenboogarm steeds harder naar beneden en geeft soms een ruk. Word je helemaal naar beneden getrokken, dan begin je opnieuw. Bovenin pak je de diamant |
+| Gemene hartjes | 8 $ | alleen in de Regenboogwereld. Je staat op een plank en van links en rechts komen steeds meer gemene paarse hartjes aan een stokje: ze haken aan je benen en trekken je in de split. Mep ze één voor één weg met ↑ (of spatie, of de grote knop). Gaan je benen te ver uit elkaar, dan doe je de split (au!). Na 15 weggemepte hartjes: yay, joepie, de diamant |
 | Scheten | 15 $ | op de grote drol zitten en zo snel mogelijk op spatie of 💨 drukken: elke scheet blaast de vliegende poepjes terug, jaag er 12 weg |
 
 ## Tekeningen
@@ -96,6 +98,8 @@ Na de eerste keer werkt het ook zonder internet.
 - `kamers-schets7(regenboogwereld).jpg`: de eerste kamer van de Regenboogwereld, het meisje helpt de eenhoorn (ligt op zijn kant)
 - `kamers-schets8(regenboogwereld).jpg`: de tweede kamer van de Regenboogwereld, zet de regenboog goed (ligt op zijn kant)
 - `kamers-schets9(regenboogwereld).jpg`: de derde kamer van de Regenboogwereld, de outfit uit twee dozen (ligt op zijn kant)
+- `kamers-schets10(regenboogwereld).jpg`: de vierde kamer van de Regenboogwereld, klimmen aan het touw (ligt op zijn kant)
+- `kamers-schets11(regenboogwereld).jpg`: de vijfde kamer van de Regenboogwereld, de gemene hartjes en de split (ligt op zijn kant)
 - `kamers-schets6(kpopwereld).jpg`: de kamers Noedels, Demon, Gerecht en Stem (ligt op zijn kop)
 
 ## Nieuwe versie uitbrengen
