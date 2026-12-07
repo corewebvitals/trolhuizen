@@ -813,6 +813,11 @@ body.pad4 .touch .dnbtn{display:block}
     </symbol>
 
     <!-- Regenboogwereld: roze lucht, paars gras, en ballonnen die op een bloem lijken -->
+    <!-- mooie stoffen voor de kamer Outfit -->
+    <linearGradient id="gownPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdeeb"/><stop offset="1" stop-color="#f783ac"/></linearGradient>
+    <linearGradient id="gownBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f5ff"/><stop offset="1" stop-color="#74c0fc"/></linearGradient>
+    <linearGradient id="hairRainbow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa8c5"/><stop offset=".22" stop-color="#ffd8a8"/><stop offset=".42" stop-color="#ffec99"/><stop offset=".62" stop-color="#b2f2bb"/><stop offset=".82" stop-color="#a5d8ff"/><stop offset="1" stop-color="#d0bfff"/></linearGradient>
+    <linearGradient id="stripesRainbow" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#ffc9de"/><stop offset=".2" stop-color="#ffd8a8"/><stop offset=".4" stop-color="#ffd8a8"/><stop offset=".4" stop-color="#ffec99"/><stop offset=".6" stop-color="#ffec99"/><stop offset=".6" stop-color="#b2f2bb"/><stop offset=".8" stop-color="#b2f2bb"/><stop offset=".8" stop-color="#a5d8ff"/></linearGradient>
     <linearGradient id="boogSkyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-600" x2="0" y2="380">
       <stop offset="0" stop-color="#f783ac"/><stop offset=".55" stop-color="#ffc2dc"/><stop offset="1" stop-color="#fff0f6"/>
     </linearGradient>
@@ -1989,33 +1994,39 @@ const LOOKS = {
   // REGENBOOGWERELD (personen-schets 6): het meisje in het rood, haar lievelingskleur. Ze houdt van smerig bloed!
   roodmeisje(b, w) {
     const RED = '#e03131', DARK = '#c92a2a';
+    // (de stukjes heten haar, broek en shirt: in de kamer Outfit kun je ze ruilen)
+    const hairBack = el('g', {}, b), tutu = el('g', {}, b), dress = el('g', {}, b), hairTop = el('g', {}, b);
+    w.parts = { haar: [hairBack, hairTop], broek: [tutu], shirt: [dress] };
     // lange rode haren tot op de grond, over het blonde haar heen
-    P(b, 'M-5 -78 Q-20 -64 -23 -40 Q-26 -14 -31 4', { stroke: RED, 'stroke-width': 4.6, fill: 'none', 'stroke-linecap': 'round' });
-    P(b, 'M5 -78 Q19 -64 22 -46 Q25 -30 33 -24', { stroke: RED, 'stroke-width': 4.6, fill: 'none', 'stroke-linecap': 'round' });
-    P(b, 'M26 -29 l4 -3', { stroke: RED, 'stroke-width': 2.4, 'stroke-linecap': 'round' });
-    P(b, 'M-12.5 -66 L-14 -42 M12.5 -66 L14.5 -42', { stroke: '#fcc419', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    P(hairBack, 'M-5 -78 Q-20 -64 -23 -40 Q-26 -14 -31 4', { stroke: RED, 'stroke-width': 4.6, fill: 'none', 'stroke-linecap': 'round' });
+    P(hairBack, 'M5 -78 Q19 -64 22 -46 Q25 -30 33 -24', { stroke: RED, 'stroke-width': 4.6, fill: 'none', 'stroke-linecap': 'round' });
+    P(hairBack, 'M26 -29 l4 -3', { stroke: RED, 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+    P(hairBack, 'M-12.5 -66 L-14 -42 M12.5 -66 L14.5 -42', { stroke: '#fcc419', 'stroke-width': 5, 'stroke-linecap': 'round' });
     legs(b, w, '#f9b98c');
+    b.appendChild(tutu);
     // het rode tutu-rokje met puntjes alle kanten op
     let d = 'M0 -33';
     for (let i = 0; i <= 12; i++) {
       const a = Math.PI * (1.04 + i * .0767), r = i % 2 ? 12 : 25;
       d += ` L${(Math.cos(a) * r * 1.2).toFixed(1)} ${(-32 - Math.sin(a) * r * .8).toFixed(1)}`;
     }
-    P(b, d + ' Z', { fill: RED, stroke: DARK, 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
-    P(b, 'M-6 -31 L-19 -17 M-2 -31 L-7 -12 M2 -31 L7 -12 M6 -31 L19 -17', { stroke: DARK, 'stroke-width': 1.6, 'stroke-linecap': 'round' });
+    P(tutu, d + ' Z', { fill: RED, stroke: DARK, 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+    P(tutu, 'M-6 -31 L-19 -17 M-2 -31 L-7 -12 M2 -31 L7 -12 M6 -31 L19 -17', { stroke: DARK, 'stroke-width': 1.6, 'stroke-linecap': 'round' });
     arms(b, w, SKIN);
     for (const a of [w.armL, w.armR]) P(a, 'M-3.5 16.5 L3.5 16.5 M0 16 V19.5', { stroke: SKIN, 'stroke-width': 2.4, 'stroke-linecap': 'round' });   // handjes
     // het rode jurkje met strepen
-    el('rect', { x: -8.5, y: -50, width: 17, height: 19, rx: 2.5, fill: RED }, b);
-    P(b, 'M-4.5 -49 V-32 M0 -50 V-31 M4.5 -49 V-32', { stroke: DARK, 'stroke-width': 1.6 });
+    b.appendChild(dress);
+    el('rect', { x: -8.5, y: -50, width: 17, height: 19, rx: 2.5, fill: RED }, dress);
+    P(dress, 'M-4.5 -49 V-32 M0 -50 V-31 M4.5 -49 V-32', { stroke: DARK, 'stroke-width': 1.6 });
     head(b); face(b, w);
     // rode lachoogjes en een rode mond
     w.eyesHappy.setAttribute('stroke', RED); w.eyesHappy.setAttribute('stroke-width', 2);
     w.calmMouth = 'M-5 -57 q5 4.5 10 0';
     w.mouth.setAttribute('d', w.calmMouth); w.mouth.setAttribute('stroke', RED); w.mouth.setAttribute('stroke-width', 2.2);
-    P(b, 'M-13 -64 Q-14 -77 0 -78 Q14 -77 13 -64', { stroke: '#fcc419', 'stroke-width': 3, fill: 'none' });
+    b.appendChild(hairTop);
+    P(hairTop, 'M-13 -64 Q-14 -77 0 -78 Q14 -77 13 -64', { stroke: '#fcc419', 'stroke-width': 3, fill: 'none' });
     // de rode plukken die bovenop omhoog steken
-    P(b, 'M-4 -77 L-10 -91 M-1 -78 L-4 -93 M2 -78 L6 -93 M5 -77 L11 -90', { stroke: RED, 'stroke-width': 3.6, 'stroke-linecap': 'round' });
+    P(hairTop, 'M-4 -77 L-10 -91 M-1 -78 L-4 -93 M2 -78 L6 -93 M5 -77 L11 -90', { stroke: RED, 'stroke-width': 3.6, 'stroke-linecap': 'round' });
   },
   // K-POPWERELD (personen-schets 5): het meisje met de lange paarse vlecht en paarse tekens op haar lijf, met een zwaard
   paarsevlecht(b, w) {
@@ -4985,64 +4996,171 @@ function updateKleuren(dt) {
 
 // 3. OUTFIT: vijf keer twee dichte dozen, links en rechts. Je ziet niet wat erin zit!
 // Wat je kiest trek je aan: gezicht, broek, shirt, haar en ketting
+// mooie kleren: een schaduwrandje, een glimlijntje en glitter
+const ED = { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+function sparkles(g, pts, col = '#fff') { for (const [x, y, r] of pts) P(g, starD(x, y, r || 1.6, (r || 1.6) * .4), { fill: col }); }
+// lange haren achter je rug (een mooie vorm met golfjes onderaan)
+const LONG_BACK = 'M-13 -71 Q-20 -60 -19.5 -46 Q-21 -37 -18 -30 Q-15 -27 -13 -31 Q-11 -27 -9 -33 L-10 -52 H10 L9 -33 Q11 -27 13 -31 Q15 -27 18 -30 Q21 -37 19.5 -46 Q20 -60 13 -71 Q0 -83 -13 -71 Z';
+const FRINGE2 = 'M-14 -60 Q-16 -80 0 -80.5 Q15.5 -80 14.5 -61 Q12 -69 6 -71 Q1 -66 -6 -70 Q-11 -67 -14 -60 Z';
+function hairLong(fill, edge, shine = 'rgba(255,255,255,.45)') {
+  return {
+    back(g) {
+      P(g, LONG_BACK, { fill, stroke: edge, 'stroke-width': 1, ...ED });
+      P(g, 'M-15 -60 Q-17 -48 -15 -35 M15 -60 Q17 -48 15 -35', { stroke: shine, 'stroke-width': 1.4, fill: 'none', ...ED });
+    },
+    draw(g) {
+      P(g, FRINGE2, { fill, stroke: edge, 'stroke-width': 1, ...ED });
+      P(g, 'M-8 -76 Q-2 -79 5 -77', { stroke: shine, 'stroke-width': 1.4, fill: 'none', ...ED });
+    },
+  };
+}
 const OUTFIT_CATS = [
   { key: 'gezicht', name: 'gezicht', c: [0, -62], k: 4.4, items: [
-    { name: 'een zonnebril', draw(g) { P(g, 'M-11 -65 h8 v6 h-8 Z M3 -65 h8 v6 h-8 Z M-3 -63 h6', { fill: '#212529', stroke: '#212529', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }); P(g, 'M-9 -64 l3 0', { stroke: '#fff', 'stroke-width': 1 }); } },
-    { name: 'een rood masker', draw(g) { P(g, 'M-15 -67 Q0 -71 15 -67 L14 -58 Q0 -61 -14 -58 Z', { fill: '#e03131', stroke: '#a61e1e', 'stroke-width': 1 }); el('ellipse', { cx: -5, cy: -63, rx: 2.6, ry: 1.8, fill: '#fff' }, g); el('ellipse', { cx: 5, cy: -63, rx: 2.6, ry: 1.8, fill: '#fff' }, g); } },
-    { name: 'een snor', draw(g) { P(g, 'M0 -57 q-4 -3 -9 0 q-3 2 -5 -1 q2 5 7 4 q4 -1 7 -3 q3 2 7 3 q5 1 7 -4 q-2 3 -5 1 q-5 -3 -9 0 Z', { fill: '#5c3311' }); } },
-    { name: 'een clownsneus', draw(g) { el('circle', { cx: 0, cy: -59.5, r: 3.6, fill: '#f03e3e', stroke: '#a61e1e', 'stroke-width': .8 }, g); el('circle', { cx: -1, cy: -60.6, r: 1, fill: '#fff' }, g); } },
-    { name: 'vampiertandjes', draw(g) { P(g, 'M-4 -56 l1.5 4 l1.5 -3.6 Z M1 -55.6 l1.5 3.6 l1.5 -4 Z', { fill: '#fff', stroke: '#495057', 'stroke-width': .7, 'stroke-linejoin': 'round' }); el('circle', { cx: 3, cy: -50.6, r: 1, fill: '#c92a2a' }, g); } },
-    { name: 'sterretjes op je wangen', draw(g) { for (const x of [-8.5, 8.5]) P(g, starD(x, -57.5, 3.4, 1.4), { fill: '#fcc419', stroke: '#e67700', 'stroke-width': .6 }); } },
+    { name: 'roze blosjes en lipgloss', draw(g) {
+      for (const x of [-8, 8]) el('ellipse', { cx: x, cy: -57.5, rx: 3, ry: 1.9, fill: '#f783ac', opacity: .7 }, g);
+      P(g, 'M-4 -56.5 q4 3.6 8 0', { stroke: '#e64980', 'stroke-width': 2.4, fill: 'none', ...ED });
+      P(g, 'M-1.5 -55.2 h1.6', { stroke: '#fff', 'stroke-width': .8, ...ED });
+    } },
+    { name: 'lange wimpers', draw(g) {
+      for (const sx of [-1, 1]) P(g, `M${sx * 2.2} -62.6 l${sx * .2} -2.2 M${sx * 4} -63.2 l${sx * .6} -2.2 M${sx * 5.8} -63 l${sx * 1.2} -1.9 M${sx * 7} -62.4 l${sx * 1.6} -1.3`, { stroke: '#212529', 'stroke-width': .9, ...ED });
+      for (const x of [-8.5, 8.5]) el('ellipse', { cx: x, cy: -57.5, rx: 2.6, ry: 1.6, fill: '#ffa8c5', opacity: .6 }, g);
+    } },
+    { name: 'een hartjesbril', draw(g) {
+      for (const x of [-5.5, 5.5]) { const h = el('g', {}, g); drawHeart(h, x, -64.5, 1.2, '#f06595'); drawHeart(h, x, -63.8, .75, '#ffdeeb'); }
+      P(g, 'M-1.6 -62.6 Q0 -63.8 1.6 -62.6 M-11.5 -62.5 L-13.4 -63.5 M11.5 -62.5 L13.4 -63.5', { stroke: '#c2255c', 'stroke-width': 1, fill: 'none', ...ED });
+    } },
+    { name: 'glitter rond je ogen', draw(g) {
+      sparkles(g, [[-9, -66, 1.5], [-10.5, -61.5, 1.1], [-7, -68.5, 1], [9, -66, 1.5], [10.5, -61.5, 1.1], [7, -68.5, 1]], '#da77f2');
+      sparkles(g, [[-11.5, -64.5, .9], [11.5, -64.5, .9], [0, -70, 1.2]], '#fcc419');
+    } },
+    { name: 'een vlinder op je wang', draw(g) {
+      const v = el('g', { transform: 'translate(8.5 -57)' }, g);
+      el('ellipse', { cx: -1.8, cy: -1.2, rx: 1.9, ry: 1.5, fill: '#cc5de8', transform: 'rotate(-30 -1.8 -1.2)' }, v);
+      el('ellipse', { cx: 1.8, cy: -1.2, rx: 1.9, ry: 1.5, fill: '#cc5de8', transform: 'rotate(30 1.8 -1.2)' }, v);
+      el('ellipse', { cx: -1.4, cy: 1.2, rx: 1.3, ry: 1, fill: '#74c0fc' }, v);
+      el('ellipse', { cx: 1.4, cy: 1.2, rx: 1.3, ry: 1, fill: '#74c0fc' }, v);
+      P(v, 'M0 -2 V2.4', { stroke: '#5f3dc4', 'stroke-width': .7, ...ED });
+      el('ellipse', { cx: -8.5, cy: -57.5, rx: 2.6, ry: 1.6, fill: '#ffa8c5', opacity: .6 }, g);
+    } },
+    { name: 'een hartje op je wang', draw(g) {
+      drawHeart(g, -8.5, -58.6, .8, '#f03e3e');
+      sparkles(g, [[-11.5, -60.5, .9]], '#fcc419');
+      el('ellipse', { cx: 8.5, cy: -57.5, rx: 2.6, ry: 1.6, fill: '#ffa8c5', opacity: .6 }, g);
+    } },
   ] },
-  { key: 'broek', name: 'broek', c: [0, -14], legs: true, k: 3.2, items: [
-    { name: 'een blauwe broek', col: '#1971c2', draw: pantsDraw('#1971c2') },
-    { name: 'een streepjesbroek', col: '#fff', draw: pantsDraw('#fff', '#e03131') },
-    { name: 'een hartjesbroek', col: '#ffc9de', draw: pantsDraw('#ffc9de', null, '#e64980') },
-    { name: 'een korte groene broek', col: '#40c057', draw: pantsDraw('#40c057', null, null, true) },
-    { name: 'een glitterbroek', col: '#9775fa', draw: pantsDraw('#9775fa', null, '#fff3bf') },
+  { key: 'broek', name: 'broek of rokje', c: [0, -16], legs: true, k: 3.2, items: [
+    { name: 'een spijkerbroek', draw(g, legs) {
+      P(g, 'M-10 -33 H10 L10.6 -22 H-10.6 Z', { fill: '#4dabf7', stroke: '#1864ab', 'stroke-width': .9, ...ED });
+      P(g, 'M-10 -31 H10 M0 -31 V-24', { stroke: '#1864ab', 'stroke-width': .7 });
+      el('circle', { cx: 0, cy: -32, r: .9, fill: '#fcc419' }, g);
+      for (const l of legs) { P(l, 'M-4.2 -2 H4.2 L4.9 19.5 H-4.9 Z', { fill: '#4dabf7', stroke: '#1864ab', 'stroke-width': .9, ...ED }); P(l, 'M-4.9 17 H4.9 M1.5 0 V16', { stroke: '#1864ab', 'stroke-width': .6, opacity: .7 }); }
+    } },
+    { name: 'een roze tutu', draw(g) {
+      P(g, 'M-9 -33 H9 L9.5 -30 H-9.5 Z', { fill: '#f783ac' });
+      for (const [y, rx, col] of [[-25.5, 20, '#ffc9de'], [-24, 16, '#ffdeeb']]) {
+        const n = Math.round(rx * 2 / 5), step = rx * 2 / n;
+        let d = `M-9.5 -30.5 L${-rx} ${y}`;
+        for (let i = 0; i < n; i++) d += ` q${(step / 2).toFixed(2)} 4 ${step.toFixed(2)} 0`;
+        P(g, d + ' L9.5 -30.5 Z', { fill: col, stroke: '#f783ac', 'stroke-width': .8, ...ED });
+      }
+      sparkles(g, [[-10, -27.5, 1.1], [4, -26, 1], [12, -28, .9]], '#fff');
+    } },
+    { name: 'een glitterrokje', draw(g) {
+      P(g, 'M-9 -33 H9 L15 -19 Q0 -16 -15 -19 Z', { fill: '#9775fa', stroke: '#6741d9', 'stroke-width': .9, ...ED });
+      sparkles(g, [[-7, -27, 1.2], [3, -29, 1], [8, -22, 1.2], [-2, -21.5, 1], [-11, -21, .9]], '#fff3bf');
+    } },
+    { name: 'een legging met sterretjes', draw(g, legs) {
+      P(g, 'M-10 -33 H10 L10.4 -24 H-10.4 Z', { fill: '#364fc7', stroke: '#1c3f9e', 'stroke-width': .9, ...ED });
+      for (const l of legs) { P(l, 'M-3.9 -2 H3.9 L3.4 20.5 H-3.4 Z', { fill: '#364fc7', stroke: '#1c3f9e', 'stroke-width': .8, ...ED }); sparkles(l, [[-1, 3, 1.1], [1.2, 9, 1], [-1, 15, 1.1]], '#ffd43b'); }
+    } },
+    { name: 'een kort broekje met hartjes', draw(g, legs) {
+      P(g, 'M-10 -33 H10 L10.6 -24 H-10.6 Z', { fill: '#fff', stroke: '#f783ac', 'stroke-width': .9, ...ED });
+      for (const l of legs) { P(l, 'M-4.4 -2 H4.4 L5 6 H-5 Z', { fill: '#fff', stroke: '#f783ac', 'stroke-width': .9, ...ED }); drawHeart(l, 0, 1.5, .55, '#f06595'); }
+      drawHeart(g, -5, -29.5, .55, '#f06595'); drawHeart(g, 5, -29.5, .55, '#f06595');
+    } },
   ] },
-  { key: 'shirt', name: 'shirt', c: [0, -42], k: 4, items: [
-    { name: 'een blauw shirt', draw: shirtDraw('#1c7ed6') },
-    { name: 'een regenboogshirt', draw(g) { shirtDraw('#ff6b6b')(g); ['#ffa94d', '#ffd43b', '#69db7c', '#4dabf7'].forEach((c, i) => el('rect', { x: -10.5, y: -46 + i * 3.6, width: 21, height: 3.6, fill: c }, g)); } },
-    { name: 'een hartjesshirt', draw(g) { shirtDraw('#fff')(g); drawHeart(g, 0, -44, 1.3, '#e03131'); } },
-    { name: 'een doodskopshirt', draw(g) { shirtDraw('#212529')(g); el('circle', { cx: 0, cy: -44, r: 4, fill: '#fff' }, g); P(g, 'M-1.6 -44 h.1 M1.6 -44 h.1', { stroke: '#212529', 'stroke-width': 1.6, 'stroke-linecap': 'round' }); P(g, 'M-2 -40 v2 M0 -40 v2 M2 -40 v2', { stroke: '#fff', 'stroke-width': 1 }); } },
-    { name: 'een sterrenshirt', draw(g) { shirtDraw('#7048e8')(g); for (const [x, y] of [[-5, -46], [4, -42], [-2, -37]]) P(g, starD(x, y, 2.6, 1.1), { fill: '#ffe066' }); } },
+  { key: 'shirt', name: 'shirt of jurk', c: [0, -30], k: 2.6, items: [
+    { name: 'een roze baljurk', draw(g) {
+      // een grote rok tot op de grond, met ruches en glitter
+      P(g, 'M-8 -32 Q-22 -14 -27 -1 Q0 4 27 -1 Q22 -14 8 -32 Z', { fill: 'url(#gownPink)', stroke: '#e64980', 'stroke-width': 1, ...ED });
+      P(g, 'M-26 -2 q3.4 3 6.8 0 q3.4 3 6.8 0 q3.4 3 6.8 0 q3.4 3 6.8 0 q3.4 3 6.8 0 q3.4 3 6.8 0 q3.4 3 6.8 0 q3.4 3 6.8 0', { stroke: '#f06595', 'stroke-width': 1.2, fill: 'none', ...ED });
+      P(g, 'M-16 -12 Q0 -8 16 -12', { stroke: '#faa2c1', 'stroke-width': 1.2, fill: 'none', ...ED });
+      sparkles(g, [[-12, -8, 1.3], [5, -18, 1.1], [14, -6, 1.2], [-3, -4, 1.1], [-6, -22, 1], [10, -14, 1]], '#fff');
+      // het lijfje met een hartjes-halslijn en pofmouwtjes
+      for (const sx of [-1, 1]) el('circle', { cx: sx * 10.5, cy: -48.5, r: 4.2, fill: '#ffc9de', stroke: '#e64980', 'stroke-width': .9 }, g);
+      P(g, 'M-9.5 -48 Q-5 -51.5 0 -47.5 Q5 -51.5 9.5 -48 L8.5 -32 H-8.5 Z', { fill: '#f783ac', stroke: '#e64980', 'stroke-width': .9, ...ED });
+      P(g, 'M-8.6 -33 Q0 -30 8.6 -33', { stroke: '#fff0f6', 'stroke-width': 1.6, fill: 'none' });
+      drawHeart(g, 0, -34.2, .55, '#fff0f6');
+    } },
+    { name: 'een blauwe prinsessenjurk', draw(g) {
+      P(g, 'M-8 -32 Q-20 -14 -24 -1 Q0 3 24 -1 Q20 -14 8 -32 Z', { fill: 'url(#gownBlue)', stroke: '#339af0', 'stroke-width': 1, ...ED });
+      P(g, 'M-6 -30 Q-14 -15 -16 -1 M6 -30 Q14 -15 16 -1', { stroke: 'rgba(255,255,255,.55)', 'stroke-width': 1.2, fill: 'none', ...ED });
+      sparkles(g, [[-10, -10, 1.4], [6, -20, 1.2], [12, -7, 1.4], [-3, -15, 1.1], [0, -4, 1.2]], '#fff');
+      P(g, 'M-9.5 -49 Q0 -46 9.5 -49 L8.5 -32 H-8.5 Z', { fill: '#a5d8ff', stroke: '#339af0', 'stroke-width': .9, ...ED });
+      P(g, 'M-13 -47 Q-10 -51 -8 -48 M13 -47 Q10 -51 8 -48', { stroke: '#d0ebff', 'stroke-width': 3, fill: 'none', ...ED });
+      sparkles(g, [[-4, -43, 1], [4, -38, 1]], '#fff');
+    } },
+    { name: 'een glittertopje', draw(g) {
+      P(g, 'M-8.5 -49 Q0 -46 8.5 -49 L9.5 -31 H-9.5 Z', { fill: '#d0bfff', stroke: '#9775fa', 'stroke-width': .9, ...ED });
+      P(g, 'M-6 -49.6 V-52 M6 -49.6 V-52', { stroke: '#9775fa', 'stroke-width': 1.2, ...ED });
+      for (let y = -46; y < -32; y += 3.4) for (let x = -7 + (y % 2 ? 1.7 : 0); x < 8; x += 3.4) el('circle', { cx: x, cy: y, r: .8, fill: '#fff', opacity: .85 }, g);
+    } },
+    { name: 'een eenhoorn-shirt', draw(g) {
+      P(g, 'M-8 -50.5 Q0 -47 8 -50.5 L13 -47.5 L11 -42.5 L9.6 -43.4 L10 -30 H-10 L-9.6 -43.4 L-11 -42.5 L-13 -47.5 Z', { fill: '#fff', stroke: '#ced4da', 'stroke-width': .9, ...ED });
+      el('circle', { cx: 0, cy: -39, r: 4, fill: '#f8c3e4', stroke: '#e64980', 'stroke-width': .6 }, g);
+      P(g, 'M-1 -42.6 L0 -47.5 L1 -42.6 Z', { fill: '#ffd43b' });
+      P(g, 'M-3.8 -41 q-1.6 2 -.6 4.4', { stroke: '#9775fa', 'stroke-width': 1.2, fill: 'none', ...ED });
+      P(g, 'M-1.8 -39 h.1 M1.8 -39 h.1', { stroke: '#212529', 'stroke-width': 1, ...ED });
+    } },
+    { name: 'een regenboogtruitje', draw(g) {
+      P(g, 'M-8 -50.5 Q0 -47 8 -50.5 L13 -47.5 L11 -42.5 L9.6 -43.4 L10 -30 H-10 L-9.6 -43.4 L-11 -42.5 L-13 -47.5 Z', { fill: 'url(#stripesRainbow)', stroke: '#f783ac', 'stroke-width': .9, ...ED });
+      P(g, 'M-4 -49.6 Q0 -46.4 4 -49.6', { stroke: '#f783ac', 'stroke-width': .9, fill: 'none' });
+    } },
   ] },
-  { key: 'haar', name: 'haar', c: [0, -70], k: 3.4, items: [
-    { name: 'blauwe krullen', draw(g) { for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) el('circle', { cx: sx * (15 + i * 1.2), cy: -72 + i * 6, r: 5.2, fill: 'none', stroke: '#15aabf', 'stroke-width': 2.4 }, g); P(g, 'M-14 -66 Q-14 -80 0 -80 Q14 -80 14 -66', { stroke: '#15aabf', 'stroke-width': 4, fill: 'none' }); } },
-    { name: 'groene stekels', draw(g) { P(g, 'M-14 -66 L-15 -80 L-9 -73 L-6 -86 L-2 -74 L2 -88 L5 -74 L10 -84 L10 -72 L16 -78 L14 -66 Q0 -74 -14 -66 Z', { fill: '#40c057', stroke: '#2b8a3e', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }); } },
-    { name: 'regenbooghaar', draw(g) { ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa'].forEach((c, i) => P(g, `M${-15 + i} -62 Q${-16 + i} ${-82 + i * 1.5} 0 ${-82 + i * 1.5} Q${16 - i} ${-82 + i * 1.5} ${15 - i} -62`, { stroke: c, 'stroke-width': 2.6, fill: 'none' })); } },
-    { name: 'een kaal hoofd met één haartje', draw(g) { P(g, 'M-13.6 -64 Q-14 -76.5 0 -76.5 Q14 -76.5 13.6 -64 Q0 -70 -13.6 -64 Z', { fill: SKIN, stroke: SKIN_LINE, 'stroke-width': 1 }); P(g, 'M0 -76 q-3 -6 2 -9 q3 -2 1 -5', { stroke: '#212529', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round' }); } },
-    { name: 'een afro', draw(g) { el('circle', { cx: 0, cy: -72, r: 19, fill: '#7048e8' }, g); for (let a = 0; a < 6.28; a += .5) el('circle', { cx: (Math.cos(a) * 17).toFixed(1), cy: (-72 + Math.sin(a) * 17).toFixed(1), r: 4.4, fill: '#7048e8' }, g); P(g, 'M-12 -62 Q-13 -72 0 -72 Q13 -72 12 -62 Q8 -68 0 -67 Q-8 -68 -12 -62 Z', { fill: SKIN }); } },
+  { key: 'haar', name: 'haar', c: [0, -60], k: 2.6, items: [
+    { name: 'lange golvende blonde haren', ...hairLong('#ffd43b', '#e8a400') },
+    { name: 'lang regenbooghaar', ...hairLong('url(#hairRainbow)', '#da77f2') },
+    { name: 'lang zwart haar met een bloem', back: hairLong('#343a40', '#212529', 'rgba(255,255,255,.25)').back, draw(g) {
+      hairLong('#343a40', '#212529', 'rgba(255,255,255,.25)').draw(g);
+      for (let a = 0; a < 6.28; a += 1.257) el('circle', { cx: (10 + Math.cos(a) * 2.6).toFixed(1), cy: (-74 + Math.sin(a) * 2.6).toFixed(1), r: 2.2, fill: '#f783ac' }, g);
+      el('circle', { cx: 10, cy: -74, r: 1.4, fill: '#ffd43b' }, g);
+    } },
+    { name: 'een prinsessenknot met een kroontje', draw(g) {
+      el('circle', { cx: 0, cy: -81, r: 7, fill: '#a0522d', stroke: '#6b3e16', 'stroke-width': .9 }, g);
+      P(g, FRINGE2, { fill: '#a0522d', stroke: '#6b3e16', 'stroke-width': .9, ...ED });
+      P(g, 'M-9 -75 L-8 -81 L-4.5 -77 L0 -84 L4.5 -77 L8 -81 L9 -75 Q0 -77 -9 -75 Z', { fill: '#ffd43b', stroke: '#e8a400', 'stroke-width': .8, ...ED });
+      el('circle', { cx: 0, cy: -79.5, r: 1.3, fill: '#f06595' }, g);
+      sparkles(g, [[-8, -82, .8], [8, -82, .8]], '#fff');
+    } },
+    { name: 'twee staartjes met strikken', back(g) {
+      for (const sx of [-1, 1]) P(g, `M${sx * 13} -70 Q${sx * 24} -62 ${sx * 21} -46 Q${sx * 19} -40 ${sx * 17} -46 Q${sx * 19} -58 ${sx * 12} -64 Z`, { fill: '#8d5524', stroke: '#6b3e16', 'stroke-width': .9, ...ED });
+    }, draw(g) {
+      P(g, FRINGE2, { fill: '#8d5524', stroke: '#6b3e16', 'stroke-width': .9, ...ED });
+      for (const sx of [-1, 1]) {
+        P(g, `M${sx * 13} -70 l${sx * 5} -4 l0 7 Z M${sx * 13} -70 l${-sx * 2} -6 l${sx * 5} 1 Z`, { fill: '#f06595', stroke: '#c2255c', 'stroke-width': .6, ...ED });
+        el('circle', { cx: sx * 13, cy: -70, r: 1.4, fill: '#c2255c' }, g);
+      }
+    } },
+    { name: 'paarse krullen', back(g) {
+      for (const [x, y] of [[-15, -70], [-17, -63], [-18, -56], [-17, -49], [-15, -43], [15, -70], [17, -63], [18, -56], [17, -49], [15, -43], [-10, -77], [0, -80], [10, -77]]) el('circle', { cx: x, cy: y, r: 5.2, fill: '#9775fa', stroke: '#7048e8', 'stroke-width': .9 }, g);
+    }, draw(g) {
+      P(g, FRINGE2, { fill: '#9775fa', stroke: '#7048e8', 'stroke-width': .9, ...ED });
+      P(g, 'M-9 -73 q2 -3 4 0 M-2 -76 q2 -3 4 0 M5 -73 q2 -3 4 0', { stroke: '#d0bfff', 'stroke-width': 1, fill: 'none', ...ED });
+    } },
   ] },
   { key: 'ketting', name: 'ketting', c: [0, -46], k: 6.5, items: [
-    { name: 'een parelketting', draw(g) { for (let i = -4; i <= 4; i++) el('circle', { cx: i * 2.2, cy: -48.5 + Math.abs(i) * -.6 + 3, r: 1.5, fill: '#fff', stroke: '#adb5bd', 'stroke-width': .5 }, g); } },
-    { name: 'een hartjesketting', draw(g) { P(g, 'M-7 -50 Q0 -42 7 -50', { stroke: '#fab005', 'stroke-width': 1, fill: 'none' }); drawHeart(g, 0, -45.5, .9, '#e03131'); } },
-    { name: 'een diamantketting', draw(g) { P(g, 'M-7 -50 Q0 -42 7 -50', { stroke: '#adb5bd', 'stroke-width': 1, fill: 'none' }); P(g, 'M-3 -45 L-1.6 -47 H1.6 L3 -45 L0 -41 Z', { fill: '#a5d8ff', stroke: '#1971c2', 'stroke-width': .7 }); } },
-    { name: 'een snoepketting', draw(g) { ['#ff8cc6', '#74c0fc', '#ffd43b', '#8ce99a', '#ff8cc6', '#b197fc', '#ffa94d'].forEach((c, i) => el('circle', { cx: -6 + i * 2, cy: -48 + Math.sin(i / 6 * Math.PI) * 3, r: 1.5, fill: c }, g)); } },
-    { name: 'een knoflookketting', draw(g) { P(g, 'M-7 -50 Q0 -42 7 -50', { stroke: '#868e96', 'stroke-width': .8, fill: 'none' }); for (const x of [-4, 0, 4]) { P(g, `M${x} ${-47 + (x ? 0 : 2)} c-2.4 0 -2.6 3.4 0 3.4 c2.6 0 2.4 -3.4 0 -3.4 Z`, { fill: '#fff', stroke: '#ced4da', 'stroke-width': .6 }); } } },
+    { name: 'een parelketting', draw(g) { for (let i = -5; i <= 5; i++) { const x = i * 1.5; el('circle', { cx: x, cy: -50 + 4.2 * (1 - (x / 8) ** 2), r: 1.25, fill: '#fff', stroke: '#ced4da', 'stroke-width': .4 }, g); } } },
+    { name: 'een gouden hartjesketting', draw(g) { P(g, 'M-7.5 -50.5 Q0 -43 7.5 -50.5', { stroke: '#fab005', 'stroke-width': .8, fill: 'none' }); drawHeart(g, 0, -46, 1, '#e03131'); P(g, 'M-1.6 -45.3 l.8 -.6', { stroke: '#fff', 'stroke-width': .5 }); } },
+    { name: 'een diamantketting', draw(g) { P(g, 'M-7.5 -50.5 Q0 -43 7.5 -50.5', { stroke: '#ced4da', 'stroke-width': .8, fill: 'none' }); P(g, 'M-3 -45.6 L-1.7 -47.6 H1.7 L3 -45.6 L0 -41.6 Z', { fill: '#a5d8ff', stroke: '#1971c2', 'stroke-width': .6, ...ED }); sparkles(g, [[3.6, -47.8, .9]], '#fff'); } },
+    { name: 'een sterrenketting', draw(g) { P(g, 'M-7.5 -50.5 Q0 -43 7.5 -50.5', { stroke: '#fab005', 'stroke-width': .8, fill: 'none' }); P(g, starD(0, -45, 3, 1.3), { fill: '#ffd43b', stroke: '#e8a400', 'stroke-width': .5 }); } },
+    { name: 'een regenboogkralenketting', draw(g) { ['#ff8787', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa', '#f783ac'].forEach((c, i) => { const x = -6 + i * 2; el('circle', { cx: x, cy: -50 + 3.6 * (1 - (x / 7.5) ** 2), r: 1.15, fill: c }, g); }); } },
   ] },
 ];
-function pantsDraw(col, stripe, dots, short) {
-  return (g, legs) => {
-    el('rect', { x: -9.5, y: -33, width: 19, height: 10, rx: 2, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
-    for (const l of legs) {
-      el('rect', { x: -3.6, y: -1, width: 7.2, height: short ? 8 : 18, rx: 1.6, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, l);
-      if (stripe) for (let y = 2; y < 16; y += 4) el('rect', { x: -3.6, y, width: 7.2, height: 1.8, fill: stripe }, l);
-      if (dots) for (const y of [3, 10]) el('circle', { cx: 0, cy: y, r: 1.4, fill: dots }, l);
-    }
-    if (stripe) for (const x of [-6, 0, 6]) el('rect', { x: x - 1, y: -33, width: 2, height: 10, fill: stripe }, g);
-  };
-}
-function shirtDraw(col) {
-  return g => {
-    el('circle', { cx: -10.5, cy: -48.5, r: 4, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
-    el('circle', { cx: 10.5, cy: -48.5, r: 4, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
-    el('rect', { x: -10.5, y: -51, width: 21, height: 21, rx: 3, fill: col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': .8 }, g);
-  };
-}
 // een kledingstuk tekenen: op het poppetje (met de beentjes erbij) of los in een doos
-function drawItem(cat, item, g, legs) {
+function drawItem(cat, item, g, legs, back) {
+  if (item.back) item.back(back || g);   // haar dat achter je langs valt
+  // los in een doos: haar en gezichtjes op een hoofdje, dan zie je beter wat het is
+  if (!legs && (cat.key === 'haar' || cat.key === 'gezicht')) { head(g); face(g, {}); }
   if (!legs) {   // los: zelf twee beentjes maken waar de broek omheen gaat
     const lg = [el('g', { transform: 'translate(-4.5 -24)' }, g), el('g', { transform: 'translate(4.5 -24)' }, g)];
     item.draw(g, lg);
@@ -5093,7 +5211,8 @@ BUILDERS.outfit = function (L, bg, dyn, ox, w, ri) {
 };
 function resetOutfit(or) {
   for (const n of or.nodes) n.remove();
-  Object.assign(or, { active: false, done: false, cat: 0, phase: 'idle', t: 0, nodes: [], winT: 0 });
+  for (const n of or.hidden || []) n.removeAttribute('display');
+  Object.assign(or, { active: false, done: false, cat: 0, phase: 'idle', t: 0, nodes: [], hidden: [], winT: 0 });
   or.fx.replaceChildren();
   or.icons.forEach(ic => { ic.box.setAttribute('fill', '#fff'); ic.tick.setAttribute('opacity', 0); });
   for (const b of or.boxes) { b.lid.removeAttribute('transform'); b.item.replaceChildren(); b.q.removeAttribute('opacity'); }
@@ -5123,12 +5242,15 @@ function pickOutfit(or, side) {
     drawItem(c, it, el('g', { transform: `translate(${bx.x} ${FLOOR - 300}) scale(${k}) translate(${-c.c[0]} ${-c.c[1]})`, opacity: bx.side === side ? 1 : .5 }, bx.item));
     puffs(bx.x, FLOOR - 160, 1, 6, bx.side === side ? '#ffe066' : '#dee2e6', lvlFx);
   }
-  // het gekozen ding trek je meteen aan
-  const it = or.opts[side], f = IN.fig.f;
-  const g = el('g', {}, IN.fig.body);
+  // het gekozen ding trek je meteen aan, in plaats van wat je aanhad (het rode jurkje, de tutu, het haar)
+  const it = or.opts[side], f = IN.fig.f, body = IN.fig.body;
+  if (f.parts && f.parts[c.key]) for (const n of f.parts[c.key]) { n.setAttribute('display', 'none'); or.hidden.push(n); }
+  const back = el('g', {});
+  body.insertBefore(back, body.firstChild);
+  const g = el('g', {}, body);
   const legs = [f.legL, f.legR].filter(Boolean).map(l => el('g', {}, l));
-  or.nodes.push(g, ...legs);
-  drawItem(c, it, g, legs.length === 2 ? legs : null);
+  or.nodes.push(g, back, ...legs);
+  drawItem(c, it, g, legs.length === 2 ? legs : null, back);
   IN.p.cheerT = 1;
   floatText(it.name[0].toUpperCase() + it.name.slice(1) + '!', IN.p.x, IN.p.y - 330);
   or.icons[or.cat].tick.setAttribute('opacity', 1);
@@ -6180,7 +6302,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
   });
 }
 
-if (location.search.includes('debug')) window.__trol = { enterHouse, select, boogBalloons, IN, keys, LOOKS, applyPose, el, inSvg, VB_PAD, FLOOR, DIRS, get state() { return state; } };
+if (location.search.includes('debug')) window.__trol = { enterHouse, select, boogBalloons, OUTFIT_CATS, drawItem, IN, keys, LOOKS, applyPose, el, inSvg, VB_PAD, FLOOR, DIRS, get state() { return state; } };
 
 /* ---------- Vastzitwereld: kettingen tussen de huisjes, en het meisje dat nergens aan vastzit ---------- */
 const VAST = { sig: '', bridges: [], girl: null };
